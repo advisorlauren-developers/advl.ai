@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "commit-message": {
+      "commit": "2a15eed223d0de9a479fec386c0ad11e2cda94ba",
+      "computedHash": "52c63cda6e82d5d4c1fcc3be2e90ac2f5bb3705ed2cf262fad4d351ef834d848",
+      "skillPath": "skills/commit-message/SKILL.md",
+      "source": "ujon/skills",
+      "sourceType": "github"
+    },
+    "css-design-system": {
+      "commit": "2a15eed223d0de9a479fec386c0ad11e2cda94ba",
+      "computedHash": "4f29c98d4f24ba6633ee5e3632af41a872fa9c736ac59c656434d788a71403e2",
+      "skillPath": "skills/css-design-system/SKILL.md",
+      "source": "ujon/skills",
+      "sourceType": "github"
+    },
+    "svelte-code-writer": {
+      "commit": "32e081d9b0e5f444bbdfda1cdad6a67a57275692",
+      "computedHash": "8eccb2e23091d482aeaca1c95db6c5aa34d055ac2d0c9797efbbecbe5a8e4fd0",
+      "skillPath": "tools/skills/svelte-code-writer/SKILL.md",
+      "source": "sveltejs/ai-tools",
+      "sourceType": "github"
+    },
+    "svelte-core-bestpractices": {
+      "commit": "32e081d9b0e5f444bbdfda1cdad6a67a57275692",
+      "computedHash": "32070b91f54f92dba3f6e1739d82bf944c14e7a4a75cfe609a59bf1117c34338",
+      "skillPath": "tools/skills/svelte-core-bestpractices/SKILL.md",
+      "source": "sveltejs/ai-tools",
+      "sourceType": "github"
+    },
+    "svelte-mcp-feedback": {
+      "commit": "32e081d9b0e5f444bbdfda1cdad6a67a57275692",
+      "computedHash": "f2b1f2873f394611c8c39567e982523c6dbf9a018125f92a3fb501eeca027248",
+      "skillPath": "tools/skills/svelte-mcp-feedback/SKILL.md",
+      "source": "sveltejs/ai-tools",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

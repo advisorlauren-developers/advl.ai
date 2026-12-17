@@ -1,0 +1,79 @@
+/* Standalone link, usually with a trailing icon. */
+.link {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-md);
+	width: fit-content;
+	min-height: var(--control-sm);
+	font-size: var(--text-md);
+	font-weight: var(--weight-semibold);
+}
+
+.link svg {
+	transition: transform var(--transition);
+}
+
+.link:hover svg {
+	transform: translateX(3px);
+}
+
+/* Rule under the whole link. */
+.link.underline {
+	gap: var(--space-xl);
+	border-bottom: var(--border-width) solid;
+}
+
+/* Large link for a single key action, such as a contact email. */
+.link.display {
+	border-bottom: var(--border-width) solid;
+	font-size: clamp(25px, 3vw, 54px);
+	font-weight: 400;
+	letter-spacing: var(--tracking-heading);
+}
+
+.link.display svg {
+	width: 1em;
+	height: 1em;
+}
+
+.link.display:hover {
+	text-decoration: underline;
+	text-underline-offset: 5px;
+}
+
+/* Link inside running text. */
+.link.text {
+	display: inline;
+	min-height: 0;
+	font-size: inherit;
+	font-weight: inherit;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* First focusable element on the page; hidden until it receives focus. */
+.skip-link {
+	position: fixed;
+	top: var(--space-sm);
+	left: var(--space-sm);
+	z-index: 99;
+	padding: 10px;
+	background: var(--bg-elevated);
+	color: var(--fg);
+	transform: translateY(-140%);
+}
+
+.skip-link:focus {
+	transform: none;
+}
+
+@media (max-width: 600px) {
+	.link {
+		gap: var(--space-sm);
+		font-size: var(--text-sm);
+	}
+
+	.link.underline {
+		gap: var(--space-lg);
+	}
+}

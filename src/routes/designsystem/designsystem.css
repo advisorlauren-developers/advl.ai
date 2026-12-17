@@ -1,0 +1,663 @@
+/*
+ * Design system page (/designsystem/): a bar at the top and slides side by side under it. Only
+ * this page loads this file. It uses the site's tokens, so it follows the theme picked in the bar.
+ */
+.ds {
+	display: flex;
+	flex-direction: column;
+	height: 100svh;
+	background: var(--bg);
+	color: var(--fg);
+}
+
+/* The name, a button for each slide, the theme and the arrows. */
+.ds-bar {
+	display: flex;
+	align-items: center;
+	gap: var(--space-sm) var(--space-lg);
+	padding: 10px var(--page-pad);
+	border-bottom: var(--border-width) solid var(--border);
+}
+
+.ds-brand {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 12px;
+	font-size: var(--text-sm);
+	font-weight: var(--weight-bold);
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.ds-brand svg {
+	width: 86px;
+	height: auto;
+}
+
+.ds-brand span {
+	padding-left: 12px;
+	border-left: var(--border-width) solid var(--border);
+}
+
+/* The slide buttons scroll sideways when they do not fit. */
+.ds-tabs {
+	display: flex;
+	flex: 1;
+	gap: 2px;
+	min-width: 0;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.ds-tabs button {
+	flex: none;
+	padding: 8px 10px;
+	border-radius: var(--radius-sm);
+	color: var(--fg-muted);
+	font-size: var(--text-sm);
+	font-weight: var(--weight-medium);
+	white-space: nowrap;
+	transition:
+		color var(--transition),
+		background var(--transition);
+}
+
+.ds-tabs small {
+	margin-right: 6px;
+	font: var(--text-xs) var(--font-mono);
+}
+
+.ds-tabs button:hover,
+.ds-tabs button[aria-current='true'] {
+	color: var(--fg);
+}
+
+.ds-tabs button[aria-current='true'] {
+	background: var(--bg-muted);
+}
+
+.ds-tools {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--space-md);
+}
+
+/* The view switch holds icons; here its buttons hold words. */
+.ds-theme button {
+	width: auto;
+	padding: 0 10px;
+	font-size: var(--text-sm);
+	font-weight: var(--weight-medium);
+}
+
+.ds-pager {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font: var(--text-xs) var(--font-mono);
+	white-space: nowrap;
+}
+
+.ds-pager button {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 36px;
+	border: var(--border-width) solid var(--border);
+	border-radius: var(--radius-sm);
+	transition: background var(--transition);
+}
+
+.ds-pager button:hover {
+	background: var(--bg-muted);
+}
+
+.ds-pager button:disabled {
+	opacity: 0.35;
+	pointer-events: none;
+}
+
+/* The icon set has one arrow, so the back button turns it around. */
+.ds-pager button:first-child svg {
+	transform: scaleX(-1);
+}
+
+/* Slides side by side. Each swipe stops at the next one; the edges do not swipe the browser back. */
+.ds-track {
+	display: flex;
+	flex: 1;
+	min-height: 0;
+	overflow: auto hidden;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.ds-track::-webkit-scrollbar {
+	display: none;
+}
+
+/* Positioned, so hidden labels and menus inside are placed and clipped by their slide, not the page. */
+.ds-slide {
+	position: relative;
+	flex: 0 0 100%;
+	min-width: 0;
+	overflow-y: auto;
+	padding: clamp(32px, 4vw, 72px) var(--page-pad) 120px;
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
+}
+
+.ds-slide-head {
+	display: grid;
+	gap: 18px;
+	margin-bottom: clamp(48px, 5vw, 96px);
+}
+
+.ds-slide-head h2 {
+	font-size: var(--text-heading);
+	font-weight: var(--weight-heavy);
+	letter-spacing: var(--tracking-display);
+}
+
+.ds-slide-head .lede {
+	max-width: 34em;
+}
+
+/* One topic on a slide, under a rule. */
+.ds-block + .ds-block {
+	margin-top: clamp(56px, 6vw, 112px);
+}
+
+.ds-block-title {
+	padding-top: 14px;
+	border-top: var(--border-width) solid var(--border-strong);
+	font-size: clamp(20px, 1.6vw, 30px);
+	letter-spacing: var(--tracking-heading);
+}
+
+.ds-block-note {
+	max-width: 46em;
+	margin-top: 8px;
+	color: var(--fg-muted);
+	font-size: var(--text-sm);
+	line-height: 1.6;
+}
+
+.ds-block-body {
+	margin-top: var(--space-lg);
+}
+
+.ds-subtitle {
+	margin: var(--space-xl) 0 var(--space-md);
+	color: var(--fg-muted);
+	font: var(--weight-semibold) var(--text-xs) / 1.4 var(--font-mono);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+}
+
+.ds-block-body > .ds-subtitle:first-child {
+	margin-top: 0;
+}
+
+.ds code {
+	font-size: 12px;
+	letter-spacing: 0;
+}
+
+.ds-muted {
+	color: var(--fg-muted);
+}
+
+/* Live examples, each over a caption with its name in code. */
+.ds-specimens {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+	gap: var(--gutter);
+}
+
+.ds-specimen {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	border: var(--border-width) solid var(--border);
+}
+
+.ds-specimen.wide {
+	grid-column: 1 / -1;
+}
+
+.ds-specimen-stage {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	min-height: 140px;
+	padding: 28px;
+	background: var(--bg);
+	color: var(--fg);
+}
+
+/* Wide examples are blocks of a page, so they take the whole width. */
+.ds-specimen.wide .ds-specimen-stage {
+	display: block;
+}
+
+.ds-specimen-stage.subtle {
+	background: var(--bg-subtle);
+}
+
+/* Outline buttons are made to sit on a photo or video. */
+.ds-specimen-stage.photo {
+	background:
+		linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.45)),
+		url('../../lib/assets/home/hero-poster.webp') center / cover;
+}
+
+.ds-specimen-stage > .ds-stack {
+	width: 100%;
+}
+
+.ds-specimen figcaption {
+	display: grid;
+	gap: 2px;
+	padding: 10px 14px;
+	border-top: var(--border-width) solid var(--border);
+	color: var(--fg-muted);
+	font-size: var(--text-xs);
+	line-height: 1.5;
+}
+
+.ds-specimen figcaption code {
+	color: var(--fg);
+}
+
+.ds-stack {
+	display: grid;
+	gap: var(--space-md);
+	min-width: 0;
+}
+
+/* Overview: facts about the system, then a card for each slide. */
+.ds-facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+	gap: var(--gutter);
+	margin: 0;
+}
+
+.ds-facts div {
+	padding: 18px 20px;
+	background: var(--bg-subtle);
+}
+
+.ds-facts dt {
+	color: var(--fg-muted);
+	font: var(--weight-semibold) var(--text-xs) / 1.4 var(--font-mono);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+}
+
+.ds-facts dd {
+	margin: 8px 0 0;
+	font-size: var(--text-lg);
+	font-weight: var(--weight-semibold);
+	letter-spacing: var(--tracking-heading);
+}
+
+.ds-contents {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	gap: var(--gutter);
+	padding: 0;
+	list-style: none;
+}
+
+.ds-contents button {
+	display: grid;
+	align-content: start;
+	gap: 10px;
+	width: 100%;
+	height: 100%;
+	padding: 20px 20px 24px;
+	border: var(--border-width) solid var(--border);
+	text-align: left;
+	transition: border-color var(--transition);
+}
+
+.ds-contents button:hover {
+	border-color: var(--border-strong);
+}
+
+.ds-contents strong {
+	font-size: clamp(20px, 1.6vw, 28px);
+	letter-spacing: var(--tracking-heading);
+}
+
+.ds-contents span {
+	color: var(--fg-muted);
+	font-size: var(--text-sm);
+	line-height: 1.55;
+}
+
+.ds-hint {
+	margin-top: var(--space-xl);
+	color: var(--fg-muted);
+	font-size: var(--text-sm);
+}
+
+.ds-hint kbd {
+	padding: 1px 6px;
+	border: var(--border-width) solid var(--border);
+	border-radius: var(--radius-sm);
+	font: var(--text-xs) var(--font-mono);
+}
+
+/* Color: a chip of each raw color, then a table of the theme tokens in both themes. */
+.ds-swatches {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+	gap: var(--space-lg) var(--gutter);
+	padding: 0;
+	list-style: none;
+}
+
+.ds-swatches li {
+	display: grid;
+	gap: 2px;
+	font-size: var(--text-xs);
+}
+
+.ds-chip {
+	display: block;
+	aspect-ratio: 4 / 3;
+	margin-bottom: 8px;
+	border-radius: var(--radius-sm);
+	/* Light chips stay visible on a light page, and dark ones on a dark page. */
+	box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.3);
+}
+
+.ds-chip.small {
+	flex: none;
+	width: 40px;
+	height: 28px;
+	margin: 0;
+	aspect-ratio: auto;
+}
+
+.ds-table-wrap {
+	overflow-x: auto;
+}
+
+.ds-table {
+	width: 100%;
+	min-width: 640px;
+	border-collapse: collapse;
+	font-size: var(--text-sm);
+}
+
+.ds-table caption {
+	padding-bottom: 10px;
+	font-weight: var(--weight-bold);
+	text-align: left;
+}
+
+.ds-table + .ds-table {
+	margin-top: var(--space-xl);
+}
+
+.ds-table th {
+	padding: 8px 12px 8px 0;
+	border-bottom: var(--border-width) solid var(--border-strong);
+	color: var(--fg-muted);
+	font: var(--weight-semibold) var(--text-xs) / 1.4 var(--font-mono);
+	letter-spacing: var(--tracking-label);
+	text-align: left;
+	text-transform: uppercase;
+}
+
+.ds-table td {
+	padding: 8px 12px 8px 0;
+	border-bottom: var(--border-width) solid var(--border);
+	vertical-align: middle;
+}
+
+.ds-table td:first-child {
+	width: 34%;
+}
+
+.ds-table td p {
+	margin-top: 4px;
+	color: var(--fg-muted);
+	font-size: var(--text-xs);
+	line-height: 1.5;
+}
+
+/* Each cell takes its theme's surface and text, so a dark chip is seen on a dark page. */
+.ds-theme-cell {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 12px;
+	background: var(--bg);
+	color: var(--fg);
+}
+
+.ds-theme-cell code,
+.ds-theme-cell small {
+	display: block;
+}
+
+.ds-theme-cell small {
+	color: var(--fg-muted);
+	font: var(--text-xs) var(--font-mono);
+}
+
+/* Rows of tokens: the name and value on the left, an example on the right. */
+.ds-rows {
+	display: grid;
+}
+
+.ds-row {
+	display: grid;
+	grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr);
+	align-items: center;
+	gap: var(--space-md) var(--space-lg);
+	padding: 16px 0;
+	border-bottom: var(--border-width) solid var(--border);
+}
+
+.ds-row:first-child {
+	border-top: var(--border-width) solid var(--border);
+}
+
+.ds-token {
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+}
+
+.ds-token span,
+.ds-token small {
+	color: var(--fg-muted);
+	font: var(--text-xs) / 1.5 var(--font-mono);
+}
+
+/* Type samples stay on one line; the largest sizes are cut off at the edge. */
+.ds-type-sample {
+	overflow: hidden;
+	line-height: 1.2;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Space: a bar as wide as the token, a box as tall, a corner as round. */
+.ds-measure {
+	height: 14px;
+	background: var(--accent);
+}
+
+.ds-control {
+	display: flex;
+	align-items: center;
+	width: min(100%, 260px);
+	padding: 0 14px;
+	border: var(--border-width) dashed var(--border-strong);
+	font-size: var(--text-xs);
+}
+
+.ds-corner {
+	width: 72px;
+	aspect-ratio: 1;
+	border: 2px solid var(--fg);
+}
+
+.ds-line {
+	width: min(100%, 260px);
+	background: var(--fg);
+}
+
+/* Hovering the track moves the square at the token's speed and easing. */
+.ds-motion {
+	position: relative;
+	width: min(100%, 320px);
+	height: 44px;
+	border: var(--border-width) solid var(--border);
+	border-radius: var(--radius-md);
+}
+
+.ds-motion span {
+	position: absolute;
+	top: 5px;
+	left: 5px;
+	width: 32px;
+	height: 32px;
+	border-radius: var(--radius-sm);
+	background: var(--accent);
+}
+
+.ds-motion:is(:hover, :focus-visible) span {
+	left: calc(100% - 37px);
+}
+
+.ds-shadows {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	gap: var(--gutter);
+}
+
+.ds-shadow {
+	padding: 36px 28px;
+	background: var(--bg-subtle);
+	color: var(--fg);
+}
+
+.ds-shadow > div {
+	display: grid;
+	place-items: center;
+	height: 96px;
+	border-radius: var(--radius-md);
+	background: var(--bg-elevated);
+	font: var(--text-xs) var(--font-mono);
+}
+
+/* Icons: each one in a cell with its name. */
+.ds-icons {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr));
+	gap: var(--gutter);
+	padding: 0;
+	list-style: none;
+}
+
+.ds-icons li {
+	display: grid;
+	justify-items: center;
+	gap: 10px;
+	padding: 26px 10px 14px;
+	border: var(--border-width) solid var(--border);
+	font-size: var(--text-xs);
+	text-align: center;
+}
+
+.ds-icons li small {
+	color: var(--fg-muted);
+}
+
+.ds-logos {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+	gap: var(--gutter);
+}
+
+.ds-logos > div {
+	display: grid;
+	place-items: center;
+	min-height: 200px;
+	padding: 32px;
+	background: var(--bg);
+	color: var(--fg);
+	box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.ds-logos svg {
+	width: min(100%, 240px);
+	height: auto;
+}
+
+.ds-logos img {
+	width: 96px;
+	height: 96px;
+}
+
+/* Cards: papers' drawn covers in each tone. */
+.ds-covers {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	gap: var(--gutter);
+	width: 100%;
+}
+
+@media (max-width: 940px) {
+	.ds-bar {
+		flex-wrap: wrap;
+	}
+
+	/* The slide buttons get a row of their own under the name and tools. */
+	.ds-tabs {
+		flex-basis: 100%;
+		order: 3;
+	}
+
+	.ds-tools {
+		margin-left: auto;
+	}
+}
+
+@media (max-width: 700px) {
+	.ds-brand span {
+		display: none;
+	}
+
+	.ds-theme button {
+		padding: 0 7px;
+		font-size: var(--text-xs);
+	}
+
+	/* Phones swipe, so the arrows give their room to the name and theme on one row. */
+	.ds-pager button {
+		display: none;
+	}
+
+	.ds-row {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 10px;
+	}
+
+	.ds-specimen-stage {
+		padding: 20px;
+	}
+}

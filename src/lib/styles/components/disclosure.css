@@ -1,0 +1,77 @@
+/* Collapsible block built on <details>. Stack several to form an accordion. */
+.disclosure {
+	border-top: var(--border-width) solid var(--border);
+}
+
+.disclosure:last-child {
+	border-bottom: var(--border-width) solid var(--border);
+}
+
+.disclosure > summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-md);
+	padding: var(--space-md) 0;
+	font-size: 17px;
+	font-weight: var(--weight-semibold);
+	letter-spacing: -0.04em;
+}
+
+.disclosure > summary:hover {
+	color: var(--accent-strong);
+}
+
+/* Plus sign drawn from two bars; the vertical bar goes away when open. */
+.disclosure > summary::after {
+	--bar: linear-gradient(currentColor, currentColor) no-repeat center;
+
+	content: '';
+	flex: none;
+	width: 22px;
+	height: 22px;
+	background:
+		var(--bar) / 100% 1.6px,
+		var(--bar) / 1.6px 100%;
+}
+
+.disclosure[open] > summary::after {
+	background: var(--bar) / 100% 1.6px;
+}
+
+.disclosure-body {
+	padding: 0 var(--space-lg) var(--space-lg) 0;
+	color: var(--fg-muted);
+}
+
+.disclosure-body > * + * {
+	margin-top: var(--space-sm);
+}
+
+/* Small variant for secondary notes: the plus sits next to the label. */
+.disclosure.compact {
+	font-size: var(--text-sm);
+}
+
+.disclosure.compact:last-child {
+	border-bottom: 0;
+}
+
+.disclosure.compact > summary {
+	justify-content: flex-start;
+	gap: 18px;
+	width: fit-content;
+	min-height: var(--control-lg);
+	padding: 0;
+	font-size: inherit;
+	letter-spacing: inherit;
+}
+
+.disclosure.compact > summary::after {
+	width: 13px;
+	height: 13px;
+}
+
+.disclosure.compact > .disclosure-body {
+	padding: 0 0 var(--space-sm);
+}

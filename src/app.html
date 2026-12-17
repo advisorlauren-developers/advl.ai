@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="%lang%" data-theme="system">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<script>
+			// The home page is in English. Before it shows, send a visitor there to the home
+			// page of their language: the one they picked (saved in a cookie), or else the first
+			// browser language the site has. A static host cannot do this on the server.
+			// Keep `locales`, `defaultLocale` and the cookie name in step with src/lib/i18n/locales.ts.
+			(() => {
+				// The folder the site lives in, such as "/advl.ai" on GitHub Pages, or "" at the root of
+				// a domain. `paths.assets` is not set, so SvelteKit fills this in with `paths.base`.
+				const base = '%sveltekit.assets%';
+				if (location.pathname !== `${base}/`) return;
+
+				const locales = ['en', 'ko'];
+				const defaultLocale = 'en';
+
+				const saved = document.cookie.match(/(?:^|; )locale=([^;]+)/)?.[1];
+				const preferred = locales.includes(saved) ? [saved] : navigator.languages;
+				// Compare by language only, so `ko-KR` matches `ko`.
+				const codes = preferred.map((tag) => tag.toLowerCase().split('-')[0]);
+				const locale = codes.find((code) => locales.includes(code));
+
+				if (locale && locale !== defaultLocale) location.replace(`${base}/${locale}/`);
+			})();
+		</script>
+		<script>
+			// Lay out the newsroom or publications list in the view last picked on that page before it
+			// shows, so it does not jump from the page's own layout. Keep the key, page names and view
+			// names in step with src/lib/components/FeedViewPicker.svelte.
+			try {
+				const page = /\/(newsroom|publications)\/$/.exec(location.pathname)?.[1];
+				const view = page && localStorage.getItem(`feed-view:${page}`);
+				if (['grid', 'list', 'simple'].includes(view))
+					document.documentElement.dataset.feedView = view;
+			} catch {
+				// Storage can be blocked; each page shows its own layout.
+			}
+		</script>
+		<script>
+			// The page follows the device's light or dark setting (data-theme="system" above) until a
+			// visitor picks one with the theme switch, which saves it in a cookie. Apply that choice
+			// before the page paints, so it does not show the other theme first. Keep the cookie name
+			// and values in step with src/lib/components/ThemeToggle.svelte.
+			(() => {
+				const theme = document.cookie.match(/(?:^|; )theme=([^;]+)/)?.[1];
+				if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+			})();
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

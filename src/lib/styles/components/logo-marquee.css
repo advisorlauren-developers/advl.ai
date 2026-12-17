@@ -1,0 +1,88 @@
+/* Rows of logos that slide on their own. */
+.logo-marquee {
+	display: grid;
+	gap: var(--space-sm);
+}
+
+/* Fading both edges lets logos slide in and out instead of being cut off. */
+.logo-marquee-viewport {
+	overflow: hidden;
+	mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.logo-marquee-track {
+	display: flex;
+	width: max-content;
+	/* Time per logo, so the speed stays the same however many logos there are. */
+	animation: logo-marquee calc(var(--logo-count) * 3.5s) linear infinite;
+}
+
+.logo-marquee-track.reverse {
+	animation-direction: reverse;
+}
+
+/* Hovering holds every row still, so a logo can be read. */
+@media (hover: hover) {
+	.logo-marquee:hover .logo-marquee-track {
+		animation-play-state: paused;
+	}
+}
+
+/* Each copy ends with a gap, so moving the track by half lines the second copy up with the first. */
+@keyframes logo-marquee {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+.logo-marquee-list {
+	display: flex;
+	gap: var(--space-sm);
+	padding: 0 var(--space-sm) 0 0;
+}
+
+.logo-marquee-tile {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: clamp(148px, 12vw, 208px);
+	height: clamp(84px, 6.4vw, 112px);
+	padding: var(--space-md);
+	background: var(--bg-logo);
+}
+
+/*
+ * Wide logos get shorter and compact ones taller, so each covers about the same area.
+ * Multiply drops any white backdrop into the light tile and keeps the brand colors.
+ */
+.logo-marquee-logo {
+	width: auto;
+	height: calc(clamp(52px, 4.2vw, 72px) / sqrt(var(--logo-ratio)));
+	max-width: 100%;
+	object-fit: contain;
+	mix-blend-mode: multiply;
+}
+
+/* Without motion, every logo shows at once in wrapping rows. */
+@media (prefers-reduced-motion: reduce) {
+	.logo-marquee-viewport {
+		mask-image: none;
+	}
+
+	.logo-marquee-track {
+		display: block;
+		width: auto;
+	}
+
+	.logo-marquee-list {
+		flex-wrap: wrap;
+		padding: 0;
+	}
+
+	/* Only the first pass of each row, without its repeats. */
+	.logo-marquee-list + .logo-marquee-list,
+	.logo-marquee-tile.repeat {
+		display: none;
+	}
+}

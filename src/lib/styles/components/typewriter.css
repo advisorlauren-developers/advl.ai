@@ -1,0 +1,71 @@
+/*
+ * Text typed out letter by letter behind a cursor bar. Every letter holds its place from the
+ * start, so nothing shifts while it types. Set --typewriter-start and --typewriter-speed to time it.
+ */
+.typewriter {
+	--typewriter-start: 0s;
+	--typewriter-speed: 55ms;
+}
+
+.typewriter-word {
+	white-space: nowrap;
+}
+
+.typewriter-letter {
+	position: relative;
+}
+
+/* The cursor, a bar after the letter typed last. Hidden unless the typing plays. */
+.typewriter-letter::after {
+	content: '';
+	position: absolute;
+	top: 0.14em;
+	bottom: 0.12em;
+	left: calc(100% + 0.06em);
+	width: 0.07em;
+	background: var(--fg);
+	opacity: 0;
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.typewriter-letter {
+		animation: typewriter-type 1ms
+			calc(var(--typewriter-start) + var(--order) * var(--typewriter-speed)) backwards;
+	}
+
+	/* The cursor shows after each letter until the next one appears. */
+	.typewriter-letter::after {
+		animation: typewriter-cursor calc(var(--hold, 1) * var(--typewriter-speed))
+			calc(var(--typewriter-start) + var(--order) * var(--typewriter-speed));
+	}
+
+	/* After the last letter it blinks for four seconds, then goes. */
+	.typewriter-letter.last::after {
+		animation: typewriter-blink 0.8s step-end
+			calc(var(--typewriter-start) + var(--order) * var(--typewriter-speed)) 5;
+	}
+}
+
+@keyframes typewriter-type {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes typewriter-cursor {
+	from,
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes typewriter-blink {
+	0% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0;
+	}
+}

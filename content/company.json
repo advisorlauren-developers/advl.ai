@@ -1,0 +1,13 @@
+{
+	"email": "contact@advl.ai",
+	"phone": "02-2088-4050",
+	"businessNumber": "786-86-03255",
+	"address": {
+		"ko": "서울특별시 서초구 서초대로77길 55 에이프로 스퀘어 7층",
+		"en": "7F, A-Pro Square, 55 Seocho-daero 77-gil, Seocho-gu, Seoul, Korea"
+	},
+	"maps": {
+		"naver": "https://map.naver.com/p/search/서울특별시 서초구 서초대로77길 55",
+		"google": "https://www.google.com/maps/search/?api=1&query=서울특별시 서초구 서초대로77길 55"
+	}
+}

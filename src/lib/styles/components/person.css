@@ -1,0 +1,188 @@
+/* Grid of people, each with a portrait, a name, a role and a short bio. */
+.people {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(40px, 4.5vw, 88px) var(--gutter);
+	padding: 0;
+	list-style: none;
+}
+
+/* Portraits are 4:5; a photo with another shape is cropped to fit. */
+.person-photo {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	background: var(--bg-muted);
+}
+
+/* Under the portrait: the name over the role, and the profile link at the end of the row. */
+.person-info {
+	display: flex;
+	align-items: start;
+	justify-content: space-between;
+	gap: var(--space-sm);
+	margin-top: var(--space-md);
+	font-size: clamp(22px, 2.1vw, 36px);
+}
+
+.person-name {
+	font-size: inherit;
+	letter-spacing: -0.05em;
+	line-height: 1.25;
+}
+
+/* Smaller and quieter than the name. */
+.person-role {
+	margin-top: 4px;
+	color: var(--fg-muted);
+	font-size: clamp(14px, 1.05vw, 18px);
+	font-weight: var(--weight-medium);
+	letter-spacing: 0;
+	line-height: 1.4;
+}
+
+/* The person's profiles on other sites, such as LinkedIn and Google Scholar, side by side. */
+.person-links {
+	display: flex;
+	flex: none;
+	gap: 0.55em;
+}
+
+/*
+ * Each link is the brand icon alone, quieter than the name. It is one name line tall, so the icon
+ * stays level with the first line, and an invisible margin around it makes it easier to tap.
+ * Between two icons the margin is halved, so neither covers the other.
+ */
+.person-link {
+	position: relative;
+	display: flex;
+	align-items: center;
+	height: 1.25em;
+	color: var(--fg-muted);
+	transition: color var(--transition);
+}
+
+.person-link::after {
+	content: '';
+	position: absolute;
+	inset: -10px calc(-0.55em / 2);
+}
+
+.person-link:first-child::after {
+	left: -10px;
+}
+
+.person-link:last-child::after {
+	right: -10px;
+}
+
+.person-link svg {
+	width: 1.05em;
+	height: 1.05em;
+}
+
+.person-link:hover {
+	color: var(--accent);
+}
+
+/*
+ * A summary of the person over their career points, under the role where nothing can hover, as on
+ * touch screens.
+ */
+.person-bio {
+	margin-top: var(--space-sm);
+	color: var(--fg-muted);
+	font-size: clamp(14px, 1.05vw, 17px);
+	font-weight: normal;
+	letter-spacing: normal;
+	line-height: 1.6;
+	text-wrap: pretty;
+}
+
+/* The one-line summary stands out from the points below it. */
+.person-summary {
+	color: var(--fg);
+	font-weight: var(--weight-semibold);
+}
+
+.person-points {
+	margin-top: var(--space-xs);
+	padding: 0;
+	list-style: none;
+}
+
+/* Each point starts with a small accent dot, level with its first line. */
+.person-points li {
+	position: relative;
+	padding-left: 0.9em;
+}
+
+.person-points li::before {
+	content: '';
+	position: absolute;
+	top: 0.65em;
+	left: 0;
+	width: 0.3em;
+	height: 0.3em;
+	border-radius: 50%;
+	background: var(--accent);
+}
+
+/*
+ * With a mouse, the bio waits over the portrait instead, on a dark veil, and shows while the
+ * pointer is on the person or the keyboard is on their link. It lets clicks through.
+ */
+@media (hover: hover) and (pointer: fine) {
+	.people > li {
+		position: relative;
+	}
+
+	.person-bio {
+		position: absolute;
+		inset: 0 0 auto;
+		display: flex;
+		flex-direction: column;
+		justify-content: end;
+		aspect-ratio: 4 / 5;
+		margin: 0;
+		padding: clamp(16px, 1.6vw, 30px);
+		background: linear-gradient(to top, rgb(0 0 0 / 0.82), rgb(0 0 0 / 0.5));
+		color: var(--white);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.25s ease;
+	}
+
+	/* On the dark veil the summary keeps the veil's white. */
+	.person-summary {
+		color: inherit;
+	}
+
+	.people > li:hover .person-bio,
+	.people > li:has(:focus-visible) .person-bio {
+		opacity: 1;
+	}
+}
+
+@media (max-width: 940px) {
+	.people {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
+	.person-info {
+		margin-top: 10px;
+		font-size: 20px;
+	}
+
+	.person-role {
+		margin-top: 2px;
+		font-size: 13px;
+	}
+
+	.person-bio {
+		font-size: 13px;
+	}
+}

@@ -1,0 +1,38 @@
+/* Page wrapper: leaves room for the fixed side rail on wide screens. */
+.page {
+	padding: 18px 18px 0 var(--rail);
+}
+
+.section {
+	position: relative;
+	padding: var(--section-pad) var(--page-pad);
+}
+
+.section.subtle {
+	overflow: hidden;
+	background: var(--bg-subtle);
+}
+
+.section-title {
+	margin: 12px 0 var(--space-xl);
+}
+
+/* Links that follow a paragraph or a list need air above them. */
+.section .body-text + .link,
+.section .news-grid + .link,
+.section .paper-list + .link,
+.section .numbered-item + .link {
+	margin-top: var(--space-lg);
+}
+
+@media (max-width: 940px) {
+	.page {
+		padding: 0 2vw;
+	}
+}
+
+@media (max-width: 700px) {
+	.section-title {
+		margin-bottom: 28px;
+	}
+}

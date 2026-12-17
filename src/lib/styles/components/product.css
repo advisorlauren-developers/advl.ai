@@ -1,0 +1,104 @@
+/* Products page: links to each product under the title, then one section per product. */
+.product-jump {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-sm) var(--space-lg);
+	margin-top: var(--space-xl);
+}
+
+.product + .product {
+	border-top: var(--border-width) solid var(--border);
+}
+
+/* Name and introduction beside the image. */
+.product-overview {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+	align-items: center;
+	gap: 4vw;
+}
+
+.product-name {
+	margin: 12px 0 var(--space-lg);
+	font-size: var(--text-heading);
+	overflow-wrap: anywhere;
+}
+
+/* A short line under the product name, after an accent square. */
+.product-status {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	margin-bottom: 12px;
+	font-size: var(--text-sm);
+	font-weight: var(--weight-semibold);
+}
+
+.product-status::before {
+	content: '';
+	width: 8px;
+	height: 8px;
+	background: var(--accent);
+}
+
+.product-image {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+
+/* A titled list, such as key features: two columns, or three when it has exactly three points. */
+.product-group {
+	margin-top: clamp(36px, 4vw, 76px);
+}
+
+.product-group h3 {
+	margin-bottom: 22px;
+	font-size: var(--text-title);
+}
+
+.product-group ul {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 28px 4vw;
+	padding: 0;
+	list-style: none;
+}
+
+.product-group ul:has(> li:nth-child(3):last-child) {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 2.5vw;
+}
+
+.product-group li {
+	padding-top: 18px;
+	border-top: var(--border-width) solid var(--border);
+}
+
+.product-group h4 {
+	margin: 0 0 9px;
+	font-size: clamp(18px, 1.42vw, 30px);
+	letter-spacing: -0.035em;
+	line-height: 1.4;
+}
+
+.product-group p {
+	color: var(--fg-muted);
+	font-size: var(--text-lg);
+}
+
+@media (max-width: 940px) {
+	.product-overview {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-lg);
+	}
+}
+
+@media (max-width: 700px) {
+	.product-group ul,
+	.product-group ul:has(> li:nth-child(3):last-child) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 20px;
+	}
+}

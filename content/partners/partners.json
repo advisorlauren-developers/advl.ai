@@ -1,0 +1,103 @@
+{
+	"backers": [
+		{
+			"name": { "ko": "프라이머", "en": "Primer" },
+			"logo": "primer.webp",
+			"width": 166,
+			"height": 45
+		},
+		{
+			"name": { "ko": "아이티센글로벌", "en": "ITCEN Global" },
+			"logo": "itcen.webp",
+			"width": 480,
+			"height": 55
+		},
+		{
+			"name": { "ko": "Start-up NEST", "en": "Start-up NEST" },
+			"logo": "nest.webp",
+			"width": 480,
+			"height": 146
+		},
+		{
+			"name": { "ko": "IBK창공", "en": "IBK Changgong" },
+			"logo": "ibk.webp",
+			"width": 251,
+			"height": 160
+		},
+		{
+			"name": { "ko": "KB Innovation HUB", "en": "KB Innovation HUB" },
+			"logo": "kb.webp",
+			"width": 397,
+			"height": 107
+		},
+		{
+			"name": { "ko": "오리건 UAS 액셀러레이터", "en": "Oregon UAS Accelerator" },
+			"logo": "oregon.webp",
+			"width": 187,
+			"height": 160
+		}
+	],
+	"partners": [
+		{
+			"name": { "ko": "중소벤처기업부", "en": "Ministry of SMEs and Startups" },
+			"logo": "mss.webp",
+			"width": 235,
+			"height": 160
+		},
+		{ "name": { "ko": "LIG", "en": "LIG" }, "logo": "lig.webp", "width": 363, "height": 160 },
+		{
+			"name": { "ko": "KODATA", "en": "KODATA" },
+			"logo": "kodata.webp",
+			"width": 480,
+			"height": 71
+		},
+		{
+			"name": { "ko": "니어스랩", "en": "Nearthlab" },
+			"logo": "nearthlab.webp",
+			"width": 480,
+			"height": 61
+		},
+		{
+			"name": { "ko": "국방기술진흥연구소", "en": "KRIT" },
+			"logo": "krit.webp",
+			"width": 309,
+			"height": 48
+		},
+		{
+			"name": { "ko": "국토교통부", "en": "Ministry of Land, Infrastructure and Transport" },
+			"logo": "molit.webp",
+			"width": 274,
+			"height": 70
+		},
+		{
+			"name": { "ko": "한국남부발전", "en": "Korea Southern Power" },
+			"logo": "kospo.webp",
+			"width": 451,
+			"height": 49
+		},
+		{
+			"name": { "ko": "대한민국 해군", "en": "Republic of Korea Navy" },
+			"logo": "navy.webp",
+			"width": 474,
+			"height": 160
+		},
+		{
+			"name": { "ko": "한국지능정보사회진흥원", "en": "National Information Society Agency" },
+			"logo": "nia.webp",
+			"width": 365,
+			"height": 42
+		},
+		{
+			"name": { "ko": "국방과학연구소", "en": "Agency for Defense Development" },
+			"logo": "add.webp",
+			"width": 459,
+			"height": 89
+		},
+		{
+			"name": { "ko": "한국거래소", "en": "Korea Exchange" },
+			"logo": "krx.webp",
+			"width": 410,
+			"height": 160
+		}
+	]
+}

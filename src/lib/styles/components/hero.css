@@ -1,0 +1,251 @@
+/* Opening block of a page: optional label row, then the display heading and actions at the bottom. */
+.hero {
+	position: relative;
+	/* Keeps the video and its shade behind the text, inside the hero. */
+	isolation: isolate;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	min-height: clamp(450px, 56svh, 820px);
+	padding: var(--page-pad);
+	background: var(--bg-subtle);
+	/* The hero may set its own theme, so it picks up the text color again. */
+	color: var(--fg);
+}
+
+/* A video hero keeps the size of the photo hero before it, which grew with the photo on wide screens. */
+.hero.video {
+	min-height: max(clamp(450px, 56svh, 820px), 40vw);
+}
+
+.hero-video {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Shade over the video, darkest behind the text, so it stays readable over bright scenes. */
+.hero.video::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background:
+		linear-gradient(to top, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.2) 62%),
+		linear-gradient(rgb(0 0 0 / 0.45), transparent 26%);
+}
+
+.hero-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-md);
+}
+
+/* The heading and the logo share one grid cell, so its height never changes as they take turns. */
+.hero-body {
+	display: grid;
+	margin-top: auto;
+	padding-top: var(--space-xl);
+}
+
+.hero-text,
+.hero-logo {
+	grid-area: 1 / 1;
+}
+
+/* A quarter smaller than other display headings, so the video shows around it. */
+.hero h1 {
+	margin-bottom: 20px;
+	font-size: calc(var(--text-display) * 0.75);
+	text-wrap: balance;
+}
+
+/* The subtitle is one short phrase, so it keeps to one line wherever it fits. */
+.hero .lede {
+	max-width: 32em;
+	text-wrap: balance;
+}
+
+/*
+ * The logo is drawn in the text color, so it turns white over the video. It stays hidden unless
+ * its turn plays, so visitors who ask for less motion see the heading only.
+ */
+.hero-logo {
+	align-self: center;
+	opacity: 0;
+}
+
+.hero-logo svg {
+	width: clamp(200px, 26vw, 400px);
+	height: auto;
+}
+
+/*
+ * One turn of the opening: the heading types itself, the subtitle rises under it, and both leave.
+ * Then the logo draws itself in their place, stays, and fades, and Hero.svelte starts the next turn.
+ */
+.hero {
+	/* Any heading types in this time, whatever its length and language. */
+	--hero-typing: 1.4s;
+	--hero-text-leave: 6s;
+	--hero-logo-start: 6.6s;
+}
+
+.hero .typewriter {
+	--typewriter-start: 0.3s;
+	--typewriter-speed: calc(var(--hero-typing) / var(--typewriter-length));
+}
+
+.hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-sm);
+	margin-top: 18px;
+}
+
+/* The opening plays unless the visitor asks for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+	/* The subtitle rises once the heading is typed. The buttons follow on the first turn only. */
+	.hero .lede,
+	.hero-actions {
+		animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 1.8s both;
+	}
+
+	.hero-actions {
+		animation-delay: 1.95s;
+	}
+
+	.hero-text {
+		animation: hero-text-leave 0.6s ease-in var(--hero-text-leave) forwards;
+	}
+
+	/* The logo shows for its turn and fades at the end. Its end starts the next turn. */
+	.hero-logo {
+		animation: hero-logo-show 3.4s linear var(--hero-logo-start);
+	}
+
+	/*
+	 * The logo draws itself: the slash rises, the L runs down and then along its foot, the dot
+	 * pops in, and the name is uncovered from the left. The parts are named in Logo.svelte.
+	 */
+	.hero-logo .logo-slash {
+		animation: logo-slash 0.45s cubic-bezier(0.6, 0, 0.3, 1) var(--hero-logo-start) backwards;
+	}
+
+	.hero-logo .logo-stem {
+		animation: logo-stem 0.55s cubic-bezier(0.6, 0, 0.3, 1) calc(var(--hero-logo-start) + 0.12s)
+			backwards;
+	}
+
+	.hero-logo .logo-dot {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: logo-dot 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--hero-logo-start) + 0.42s)
+			backwards;
+	}
+
+	.hero-logo .logo-name {
+		animation: logo-name 0.65s cubic-bezier(0.6, 0, 0.3, 1) calc(var(--hero-logo-start) + 0.3s)
+			backwards;
+	}
+
+	/* Every animation comes off for a moment, so the next turn starts over (see Hero.svelte). */
+	.hero-body.restart *,
+	.hero-body.restart *::after {
+		animation: none !important;
+	}
+}
+
+@keyframes hero-rise {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+}
+
+@keyframes hero-text-leave {
+	to {
+		opacity: 0;
+		transform: translateY(-14px);
+	}
+}
+
+@keyframes hero-logo-show {
+	from,
+	85% {
+		opacity: 1;
+	}
+
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes logo-slash {
+	from {
+		clip-path: inset(100% 0 0);
+	}
+
+	to {
+		clip-path: inset(0);
+	}
+}
+
+/* The stem is the left 28% of the L, so the foot stays covered until the stem is down. */
+@keyframes logo-stem {
+	0% {
+		clip-path: inset(0 72% 100% 0);
+	}
+
+	55% {
+		clip-path: inset(0 72% 0 0);
+	}
+
+	100% {
+		clip-path: inset(0);
+	}
+}
+
+@keyframes logo-dot {
+	from {
+		transform: scale(0);
+	}
+}
+
+@keyframes logo-name {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+
+	to {
+		clip-path: inset(0);
+	}
+}
+
+@media (max-width: 700px) {
+	.hero {
+		min-height: 0;
+	}
+
+	/* On phones the photo stood under the text, so the video hero keeps that height. */
+	.hero.video {
+		min-height: calc(100vw + 160px);
+	}
+
+	.hero-top {
+		gap: 5px;
+	}
+
+	.hero h1 {
+		margin-bottom: 14px;
+	}
+
+	.hero-actions {
+		margin-top: var(--space-xs);
+	}
+}

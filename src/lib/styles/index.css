@@ -1,0 +1,5 @@
+/* Design system entry. Import order matters: tokens, themes, base, components. */
+@import './primitives/index.css';
+@import './theme.css';
+@import './base.css';
+@import './components/index.css';

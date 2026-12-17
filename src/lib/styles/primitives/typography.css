@@ -1,0 +1,43 @@
+:root {
+	/* Families */
+	--font-sans:
+		-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic',
+		Arial, sans-serif;
+	--font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+	/* Fixed sizes */
+	--text-xs: 12px;
+	--text-sm: 14px;
+	--text-md: 16px;
+
+	/* Fluid sizes. They grow with the viewport. */
+	--text-lg: clamp(16px, 1.3vw, 22px);
+	--text-title: clamp(25px, 2.7vw, 64px);
+	--text-heading: clamp(42px, 4.7vw, 100px);
+	--text-display: clamp(54px, 5.65vw, 124px);
+
+	/* Weights. Steps between the usual ones need a variable font; others use the nearest step. */
+	--weight-medium: 550;
+	--weight-semibold: 600;
+	--weight-bold: 680;
+	--weight-heavy: 760;
+
+	/* Letter spacing */
+	--tracking-body: -0.025em;
+	--tracking-heading: -0.055em;
+	--tracking-display: -0.075em;
+	--tracking-label: 0.045em;
+}
+
+/* The display size follows the column it sits in once the hero narrows and stacks. */
+@media (max-width: 940px) {
+	:root {
+		--text-display: 6vw;
+	}
+}
+
+@media (max-width: 700px) {
+	:root {
+		--text-display: 11.2vw;
+	}
+}

@@ -1,0 +1,53 @@
+/*
+ * The stages of the development cycle side by side, each pointing to the next; the last loops back.
+ * The page sets --phase-count from the content file.
+ */
+.mission-cycle {
+	display: grid;
+	grid-template-columns: repeat(var(--phase-count, 4), minmax(0, 1fr));
+	gap: var(--space-sm);
+	margin-block: var(--space-xl);
+	padding: 0;
+	list-style: none;
+}
+
+.mission-cycle li {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: var(--space-xl);
+	min-height: clamp(130px, 11vw, 220px);
+	padding: var(--space-md) var(--space-md) var(--space-lg);
+	background: var(--bg-subtle);
+	font-size: clamp(20px, 1.8vw, 36px);
+	font-weight: var(--weight-semibold);
+	letter-spacing: var(--tracking-heading);
+	line-height: 1.2;
+}
+
+.mission-cycle small {
+	color: var(--fg-muted);
+	font: var(--weight-semibold) var(--text-xs) / 1.45 var(--font-mono);
+	letter-spacing: var(--tracking-label);
+}
+
+/* The arrows are drawn, so screen readers skip them; the text says how the stages connect. */
+.mission-cycle li::after {
+	content: '→' / '';
+	position: absolute;
+	top: var(--space-sm);
+	right: var(--space-md);
+	color: var(--accent);
+	font-size: var(--text-lg);
+}
+
+.mission-cycle li:last-child::after {
+	content: '↺' / '';
+}
+
+@media (max-width: 700px) {
+	.mission-cycle {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}

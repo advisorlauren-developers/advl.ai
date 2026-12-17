@@ -1,0 +1,51 @@
+/* Milestones in order: the date on the left, what happened that month on the right. */
+.timeline,
+.timeline ul {
+	padding: 0;
+	list-style: none;
+}
+
+.timeline {
+	border-bottom: var(--border-width) solid var(--border);
+}
+
+.timeline > li {
+	display: grid;
+	grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+	gap: var(--space-sm) 4vw;
+	padding: 26px 0;
+	border-top: var(--border-width) solid var(--border);
+}
+
+.timeline time {
+	padding-top: 0.45em;
+	color: var(--accent-strong);
+	font-size: var(--text-sm);
+	font-variant-numeric: tabular-nums;
+	font-weight: var(--weight-semibold);
+	letter-spacing: 0;
+}
+
+.timeline ul {
+	display: grid;
+	gap: 8px;
+}
+
+.timeline ul li {
+	font-size: clamp(20px, 1.8vw, 36px);
+	font-weight: var(--weight-medium);
+	letter-spacing: -0.044em;
+	line-height: 1.35;
+	/* Short lines like these read better at even lengths, which also keeps names in one piece. */
+	text-wrap: balance;
+}
+
+@media (max-width: 700px) {
+	.timeline > li {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.timeline time {
+		padding-top: 0;
+	}
+}

@@ -1,0 +1,371 @@
+/*
+ * Newsroom and publications: a grid of cards that open the original article or paper, and papers
+ * as a reference list.
+ */
+.news-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 42px 24px;
+	padding: 0;
+	list-style: none;
+}
+
+.news-card {
+	position: relative;
+	min-width: 0;
+}
+
+/* The title link stretches over the whole card, so the cover and byline open the story too. */
+.news-card-link::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: var(--radius-md);
+}
+
+/* The ring shows around the whole card rather than only the title. */
+.news-card-link:focus-visible {
+	outline: 0;
+	box-shadow: none;
+}
+
+.news-card-link:focus-visible::after {
+	outline: 3px solid var(--focus);
+	outline-offset: 6px;
+	box-shadow: 0 0 0 9px var(--focus-halo);
+}
+
+/* Drawn covers size their text to the cover's width. */
+.news-cover {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	container-type: inline-size;
+	aspect-ratio: 16 / 9;
+	border-radius: var(--radius-md);
+	background: var(--bg-subtle);
+}
+
+/* A faint edge keeps white photos apart from the page. */
+.news-cover::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border: var(--border-width) solid rgb(0 0 0 / 7%);
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+.news-cover img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 350ms ease;
+}
+
+.news-card:has(.news-card-link:hover) img {
+	transform: scale(1.035);
+}
+
+/* A cover drawn from words for papers, which have no photo (see PaperCover.svelte). */
+.news-cover.drawn {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 6%;
+	background: #101733;
+	color: var(--white);
+}
+
+.news-cover.drawn.light {
+	background: #e9edf3;
+	color: #101733;
+}
+
+.news-cover.drawn.accent {
+	background: var(--orange-500);
+	color: #131931;
+}
+
+.news-cover.drawn small {
+	font: var(--weight-semibold) 3.2cqw / 1.2 var(--font-mono);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+/* One word per line, without breaking inside a word. */
+.news-cover.drawn strong {
+	width: min-content;
+	overflow-wrap: normal;
+	font-size: 8.4cqw;
+	letter-spacing: -0.065em;
+	line-height: 1;
+}
+
+.news-cover.drawn svg {
+	position: absolute;
+	top: -15%;
+	right: -14%;
+	z-index: -1;
+	width: 74%;
+	height: 130%;
+	opacity: 0.75;
+}
+
+.news-byline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 7px;
+	margin: 16px 0 8px;
+	color: var(--fg-muted);
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.news-byline > * + *::before {
+	content: '·';
+	margin-right: 7px;
+	color: var(--fg-muted);
+	font-weight: normal;
+}
+
+.news-byline time {
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0;
+}
+
+.news-byline b {
+	color: var(--accent-strong);
+	font-weight: var(--weight-semibold);
+}
+
+/* The link opens this outlet's article, so its name stands out from the date. */
+.news-source {
+	color: var(--fg);
+	font-weight: var(--weight-semibold);
+}
+
+.news-title {
+	font-size: clamp(18px, 1.48vw, 30px);
+	letter-spacing: -0.044em;
+	line-height: 1.42;
+	text-wrap: pretty;
+	transition: color var(--transition);
+}
+
+.news-card:has(.news-card-link:hover) .news-title {
+	color: var(--accent-strong);
+}
+
+/* "More related news" under the title. It sits above the stretched title link so it stays clickable. */
+.news-coverage-toggle {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin-top: 6px;
+	padding: 5px 0;
+	color: var(--fg-muted);
+	font-size: var(--text-sm);
+	font-weight: var(--weight-medium);
+	transition: color var(--transition);
+}
+
+.news-coverage-toggle:hover,
+.news-coverage-toggle[aria-expanded='true'] {
+	color: var(--accent-strong);
+}
+
+/* The chevron points up while the list is open. */
+.news-coverage-toggle svg {
+	transition: transform var(--transition);
+}
+
+.news-coverage-toggle[aria-expanded='true'] svg {
+	transform: rotate(180deg);
+}
+
+/*
+ * The other outlets' articles, a row of links under the card once the toggle opens it. Like the
+ * toggle, it sits above the stretched title link.
+ */
+.news-coverage {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 15px;
+	margin-top: 8px;
+	padding: 0;
+	list-style: none;
+	color: var(--fg-muted);
+	font-size: var(--text-sm);
+}
+
+.news-coverage a {
+	display: block;
+	padding: 6px 0;
+	text-decoration: underline;
+	text-decoration-color: var(--border-strong);
+	text-underline-offset: 4px;
+}
+
+.news-coverage a:hover {
+	color: var(--accent-strong);
+	text-decoration-color: currentcolor;
+}
+
+/* The lead story: the cover beside a larger title. */
+.news-card.featured {
+	display: grid;
+	grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+	gap: 0 clamp(20px, 3vw, 56px);
+	align-items: end;
+	margin-bottom: clamp(56px, 6vw, 104px);
+}
+
+/* Opened coverage takes a row below, under the title, so the cover and title do not move. */
+@media (min-width: 941px) {
+	.news-card.featured .news-coverage {
+		grid-column: 2;
+	}
+}
+
+.news-card.featured .news-byline {
+	margin-top: 0;
+}
+
+.news-card.featured .news-title {
+	font-size: clamp(24px, 2.4vw, 46px);
+	letter-spacing: -0.05em;
+	line-height: 1.28;
+}
+
+/* One block per year, each starting with a rule and the year. */
+.news-year + .news-year {
+	margin-top: clamp(56px, 6vw, 104px);
+}
+
+.news-year-title {
+	margin-bottom: 24px;
+	padding-top: var(--space-md);
+	border-top: var(--border-width) solid var(--border);
+	font-size: var(--text-title);
+}
+
+/*
+ * Papers as a reference list: kind and date on the left, title and venue on the right. This is the
+ * simple list view, so the rows sit close together.
+ */
+.paper-list {
+	padding: 0;
+	list-style: none;
+}
+
+.paper {
+	display: grid;
+	grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+	gap: var(--space-sm) 4vw;
+	padding: 10px 0;
+}
+
+.paper + .paper {
+	border-top: var(--border-width) solid var(--border);
+}
+
+.paper-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 7px;
+	color: var(--fg-muted);
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.paper-meta b {
+	color: var(--accent-strong);
+	font-weight: var(--weight-semibold);
+}
+
+.paper-meta > * + *::before {
+	content: '·';
+	margin-right: 7px;
+	color: var(--fg-muted);
+	font-weight: normal;
+}
+
+.paper-title {
+	font-size: clamp(18px, 1.48vw, 30px);
+	letter-spacing: -0.044em;
+	line-height: 1.42;
+	text-wrap: pretty;
+}
+
+.paper-title a {
+	transition: color var(--transition);
+}
+
+.paper-title a:hover {
+	color: var(--accent-strong);
+}
+
+.paper-authors,
+.paper-venue {
+	margin-top: 6px;
+	color: var(--fg-muted);
+	font-size: var(--text-sm);
+}
+
+.paper-authors {
+	color: var(--fg);
+}
+
+@media (max-width: 1110px) {
+	.news-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 32px 18px;
+	}
+}
+
+/* The home page shows the newest three of each; in two columns the third would sit alone on a row. */
+@media (min-width: 641px) and (max-width: 1110px) {
+	.news-grid.latest > :nth-child(n + 3) {
+		display: none;
+	}
+}
+
+@media (max-width: 940px) {
+	.news-card.featured {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+	}
+
+	.news-card.featured .news-byline {
+		margin-top: 16px;
+	}
+}
+
+@media (max-width: 700px) {
+	.news-byline {
+		margin-top: 12px;
+	}
+
+	.paper {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 640px) {
+	.news-grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 34px;
+	}
+
+	.news-title {
+		font-size: 20px;
+	}
+}

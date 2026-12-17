@@ -1,0 +1,75 @@
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-md);
+	width: fit-content;
+	min-height: var(--control-md);
+	padding: 0 var(--space-md);
+	background: var(--bg-inverse);
+	color: var(--fg-inverse);
+	font-size: var(--text-md);
+	font-weight: var(--weight-semibold);
+	transition: opacity var(--transition);
+}
+
+.btn:hover {
+	opacity: 0.84;
+}
+
+.btn svg {
+	transition: transform var(--transition);
+}
+
+.btn:hover svg {
+	transform: translateX(3px);
+}
+
+/* Outline that lets a photo or video behind it show through, and fills in on hover. */
+.btn.secondary {
+	background: transparent;
+	color: var(--fg);
+	box-shadow: inset 0 0 0 var(--border-width) var(--border-strong);
+	transition:
+		background-color var(--transition),
+		color var(--transition);
+}
+
+.btn.secondary:hover {
+	opacity: 1;
+	background: var(--bg-inverse);
+	color: var(--fg-inverse);
+}
+
+.btn.lg {
+	gap: var(--space-xl);
+	min-height: var(--control-lg);
+	padding: 0 var(--space-lg);
+}
+
+/* Fill the width of the container. */
+.btn.block {
+	width: 100%;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+	opacity: 0.4;
+	pointer-events: none;
+}
+
+@media (max-width: 600px) {
+	.btn.lg {
+		gap: var(--space-md);
+		min-height: 48px;
+		padding: 0 18px;
+		font-size: var(--text-sm);
+	}
+}
+
+/* Forced colors drop the fill, so draw an edge instead. */
+@media (forced-colors: active) {
+	.btn {
+		border: var(--border-width) solid ButtonText;
+	}
+}

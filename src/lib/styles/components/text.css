@@ -1,0 +1,66 @@
+/* Small uppercase label shown above headings and inside tiles. */
+.eyebrow {
+	display: block;
+	font: var(--weight-semibold) var(--text-xs) / 1.45 var(--font-mono);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+}
+
+/* Accent square in front of the label. */
+.eyebrow.marker::before {
+	content: '';
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	margin-right: var(--space-md);
+	background: var(--accent);
+}
+
+/* Intro paragraph under a display heading. */
+.lede {
+	max-width: 21em;
+	color: var(--fg-muted);
+	font-size: var(--text-lg);
+	font-weight: 500;
+	line-height: 1.58;
+}
+
+/* Paragraph inside a section. */
+.body-text {
+	max-width: 35em;
+	color: var(--fg-muted);
+	font-size: var(--text-lg);
+}
+
+/* Read by screen readers but not shown, such as a note that a link leaves the site. */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Small side note. */
+.caption {
+	color: var(--fg-muted);
+	font-size: 13px;
+	letter-spacing: 0;
+}
+
+@media (max-width: 700px) {
+	.eyebrow {
+		font-size: 11px;
+	}
+
+	.eyebrow.marker::before {
+		width: 7px;
+		height: 7px;
+		margin-right: var(--space-sm);
+	}
+
+	.caption {
+		font-size: 11px;
+	}
+}

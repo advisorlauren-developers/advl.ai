@@ -1,0 +1,48 @@
+/*
+ * Breakpoints (custom properties cannot be used in media queries):
+ *   940px  side rail becomes a top bar
+ *   700px  multi-column blocks stack
+ *   600px  compact controls
+ */
+:root {
+	/* Spacing */
+	--space-xs: 4px;
+	--space-sm: 8px;
+	--space-md: 16px;
+	--space-lg: 24px;
+	--space-xl: 40px;
+
+	/* Layout */
+	--page-pad: 3.15vw;
+	--section-pad: 6vw;
+	--rail: clamp(196px, 16vw, 310px);
+	--gutter: 14px;
+
+	/* Control heights. The smallest is also the minimum touch target. */
+	--control-sm: 44px;
+	--control-md: 46px;
+	--control-lg: 54px;
+
+	/* Shape. Surfaces are square; floating panels and card covers are rounded. */
+	--radius-sm: 4px;
+	--radius-md: 8px;
+	--border-width: 1px;
+
+	/* Motion */
+	--transition: 150ms ease;
+	--transition-slow: 300ms ease;
+}
+
+@media (max-width: 940px) {
+	:root {
+		--page-pad: 4vw;
+		--gutter: 10px;
+	}
+}
+
+@media (max-width: 700px) {
+	:root {
+		--page-pad: 5.4vw;
+		--section-pad: 56px;
+	}
+}

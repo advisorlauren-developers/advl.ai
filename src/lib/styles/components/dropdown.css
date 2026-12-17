@@ -1,0 +1,49 @@
+/* Trigger button with a floating list of choices. */
+.dropdown {
+	position: relative;
+}
+
+.dropdown-trigger {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	min-height: var(--control-sm);
+	font-size: var(--text-sm);
+	font-weight: var(--weight-medium);
+}
+
+.dropdown-list {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	z-index: 5;
+	min-width: 148px;
+	padding: 5px;
+	border: var(--border-width) solid var(--border);
+	border-radius: var(--radius-sm);
+	background: var(--bg-elevated);
+	box-shadow: var(--shadow-popover);
+	color: var(--fg);
+}
+
+.dropdown-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	width: 100%;
+	min-height: var(--control-sm);
+	padding: 0 12px;
+	font-size: 15px;
+	text-align: left;
+}
+
+.dropdown-item:hover,
+.dropdown-item[aria-pressed='true'] {
+	background: var(--bg-muted);
+}
+
+/* Only the selected item shows its check mark. */
+.dropdown-item[aria-pressed='false'] svg {
+	visibility: hidden;
+}

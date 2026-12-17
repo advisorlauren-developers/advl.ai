@@ -1,0 +1,90 @@
+/*
+ * Semantic tokens. Set data-theme on <html> to pick a theme:
+ *   (none) or "light"  light
+ *   "dark"             dark
+ *   "system"           follows the operating system
+ */
+:root,
+[data-theme='light'] {
+	color-scheme: light;
+
+	--bg: var(--white);
+	--bg-subtle: var(--gray-50);
+	--bg-muted: var(--gray-100);
+	--bg-elevated: var(--white);
+	--bg-inverse: var(--gray-900);
+
+	--fg: var(--gray-900);
+	--fg-muted: var(--gray-600);
+	--fg-inverse: var(--white);
+
+	--border: var(--gray-300);
+	--border-strong: var(--gray-900);
+
+	/* --accent fills shapes; --accent-strong is the readable variant for text. */
+	--accent: var(--orange-500);
+	--accent-strong: var(--orange-700);
+	--fg-on-accent: var(--gray-950);
+
+	--focus: var(--blue-600);
+	--focus-halo: var(--white);
+
+	--shadow-popover: 0 12px 36px rgb(0 0 0 / 0.1);
+	--shadow-panel: 0 18px 22px rgb(0 0 0 / 0.07);
+
+	/* Logos keep their brand colors, so their tiles stay light in every theme. */
+	--bg-logo: var(--gray-50);
+}
+
+[data-theme='dark'] {
+	color-scheme: dark;
+
+	--bg: var(--gray-950);
+	--bg-subtle: var(--gray-850);
+	--bg-muted: var(--gray-800);
+	--bg-elevated: var(--gray-850);
+	--bg-inverse: var(--gray-50);
+
+	--fg: var(--gray-50);
+	--fg-muted: var(--gray-400);
+	--fg-inverse: var(--gray-950);
+
+	--border: var(--gray-700);
+	--border-strong: var(--gray-50);
+
+	--accent-strong: var(--orange-400);
+
+	--focus: var(--blue-300);
+	--focus-halo: var(--gray-950);
+
+	--shadow-popover: 0 12px 36px rgb(0 0 0 / 0.5);
+	--shadow-panel: 0 18px 22px rgb(0 0 0 / 0.4);
+}
+
+/* Keep this block in sync with the dark theme above. */
+@media (prefers-color-scheme: dark) {
+	[data-theme='system'] {
+		color-scheme: dark;
+
+		--bg: var(--gray-950);
+		--bg-subtle: var(--gray-850);
+		--bg-muted: var(--gray-800);
+		--bg-elevated: var(--gray-850);
+		--bg-inverse: var(--gray-50);
+
+		--fg: var(--gray-50);
+		--fg-muted: var(--gray-400);
+		--fg-inverse: var(--gray-950);
+
+		--border: var(--gray-700);
+		--border-strong: var(--gray-50);
+
+		--accent-strong: var(--orange-400);
+
+		--focus: var(--blue-300);
+		--focus-halo: var(--gray-950);
+
+		--shadow-popover: 0 12px 36px rgb(0 0 0 / 0.5);
+		--shadow-panel: 0 18px 22px rgb(0 0 0 / 0.4);
+	}
+}

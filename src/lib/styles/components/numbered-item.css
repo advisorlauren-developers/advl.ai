@@ -1,0 +1,34 @@
+/* Numbered row: title on the left, details on the right. */
+.numbered-item {
+	display: grid;
+	grid-template-columns: 46% 54%;
+	padding: var(--space-xl) 0;
+	border-top: var(--border-width) solid var(--border-strong);
+}
+
+.numbered-item > h3 {
+	display: flex;
+	align-items: start;
+	gap: 18px;
+}
+
+.numbered-item > h3 > small {
+	/* Long titles wrap; the number keeps its width. */
+	flex: none;
+	padding-top: 5px;
+	color: var(--accent-strong);
+	font: var(--text-sm) var(--font-mono);
+	letter-spacing: 0;
+}
+
+.numbered-item .disclosure {
+	margin-top: var(--space-lg);
+}
+
+@media (max-width: 700px) {
+	.numbered-item {
+		grid-template-columns: 1fr;
+		gap: 22px;
+		padding: 26px 0;
+	}
+}

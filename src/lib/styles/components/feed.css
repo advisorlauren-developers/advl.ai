@@ -1,0 +1,232 @@
+/*
+ * Views of the newsroom and publications lists, picked with FeedViewPicker. Each page keeps one
+ * markup, and the root's `data-feed-view` reshapes it: `grid` for cards, `list` for rows with a
+ * picture, and `simple` for rows of text alone. Without it each page keeps its own layout: the
+ * newsroom is a grid and publications a simple list, so those pairs need no rules here.
+ */
+.feed-toolbar {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: var(--space-md);
+}
+
+/* Three icon buttons in one frame; the pressed one is the current view. */
+.view-switch {
+	display: flex;
+	gap: 2px;
+	padding: 3px;
+	border: var(--border-width) solid var(--border);
+	border-radius: var(--radius-md);
+}
+
+.view-switch button {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 36px;
+	border-radius: var(--radius-sm);
+	color: var(--fg-muted);
+	transition:
+		color var(--transition),
+		background var(--transition);
+}
+
+.view-switch button:hover {
+	color: var(--fg);
+}
+
+.view-switch button[aria-pressed='true'] {
+	background: var(--bg-muted);
+	color: var(--fg);
+}
+
+/* Papers show their drawn covers only in the grid and the list. */
+.paper > .news-cover {
+	display: none;
+}
+
+:root:is([data-feed-view='grid'], [data-feed-view='list']) .feed .paper > .news-cover {
+	display: flex;
+}
+
+/* There the whole paper opens it, as a news card does. */
+:root:is([data-feed-view='grid'], [data-feed-view='list']) .feed .paper {
+	position: relative;
+}
+
+:root:is([data-feed-view='grid'], [data-feed-view='list']) .feed .paper-title a::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+/* Grid: papers as cards, like the newsroom's. */
+:root[data-feed-view='grid'] .feed .paper-list {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 42px 24px;
+}
+
+:root[data-feed-view='grid'] .feed .paper {
+	display: block;
+	padding: 0;
+}
+
+:root[data-feed-view='grid'] .feed .paper + .paper {
+	border-top: 0;
+}
+
+:root[data-feed-view='grid'] .feed .paper-meta {
+	margin: 16px 0 8px;
+}
+
+/* List and simple list: one item per row, divided by rules. */
+:root:is([data-feed-view='list'], [data-feed-view='simple']) .feed .news-grid {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+}
+
+:root:is([data-feed-view='list'], [data-feed-view='simple']) .feed .news-grid > li + li {
+	border-top: var(--border-width) solid var(--border);
+}
+
+:root:is([data-feed-view='list'], [data-feed-view='simple']) .feed .news-card.featured {
+	margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+/* List: the picture at the start of each row, a little larger than a thumbnail. */
+:root[data-feed-view='list'] .feed :is(.news-card, .paper) {
+	display: grid;
+	grid-template-columns: clamp(150px, 20vw, 280px) minmax(0, 1fr);
+	gap: 6px clamp(18px, 2.4vw, 40px);
+	align-items: center;
+	margin-top: 0;
+	padding: clamp(16px, 1.8vw, 26px) 0;
+}
+
+/* A paper's kind and date sit over its title, beside the cover. */
+:root[data-feed-view='list'] .feed .paper {
+	grid-template-areas: 'cover meta' 'cover body';
+}
+
+:root[data-feed-view='list'] .feed .paper > .news-cover {
+	grid-area: cover;
+}
+
+:root[data-feed-view='list'] .feed .paper-meta {
+	grid-area: meta;
+	align-self: end;
+}
+
+:root[data-feed-view='list'] .feed .paper-body {
+	grid-area: body;
+	align-self: start;
+}
+
+:root[data-feed-view='list'] .feed .news-byline {
+	margin: 0 0 6px;
+}
+
+/* Opened coverage takes a row below, under the text, so the picture beside it does not move. */
+:root[data-feed-view='list'] .feed .news-coverage {
+	grid-column: 2;
+	margin-top: 0;
+}
+
+:root[data-feed-view='list'] .feed :is(.news-title, .paper-title) {
+	font-size: clamp(18px, 1.5vw, 26px);
+	letter-spacing: -0.04em;
+	line-height: 1.4;
+}
+
+/* Simple list: news reads like the papers' reference list, with the date and outlet at the start. */
+:root[data-feed-view='simple'] .feed .news-card {
+	display: block;
+	margin-top: 0;
+	padding: 10px 0;
+}
+
+:root[data-feed-view='simple'] .feed .news-card .news-cover {
+	display: none;
+}
+
+:root[data-feed-view='simple'] .feed .news-card-body {
+	display: grid;
+	grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+	gap: 4px 4vw;
+	align-items: baseline;
+}
+
+:root[data-feed-view='simple'] .feed .news-byline {
+	margin: 0;
+}
+
+/* The related news toggle and its list line up with the title column above them. */
+:root[data-feed-view='simple'] .feed .news-coverage-toggle {
+	grid-column: 2;
+	margin-top: 0;
+}
+
+:root[data-feed-view='simple'] .feed .news-coverage {
+	margin: 0 0 0 calc((100% - 4vw) * 0.37 + 4vw);
+}
+
+:root[data-feed-view='simple'] .feed .news-title {
+	grid-column: 2;
+	font-size: clamp(18px, 1.48vw, 30px);
+	letter-spacing: -0.044em;
+	line-height: 1.42;
+}
+
+@media (max-width: 1110px) {
+	:root[data-feed-view='grid'] .feed .paper-list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 32px 18px;
+	}
+}
+
+@media (max-width: 700px) {
+	/* As the papers' list does, the simple list stacks the date over the title. */
+	:root[data-feed-view='simple'] .feed .news-card-body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	:root[data-feed-view='simple'] .feed :is(.news-title, .news-coverage-toggle) {
+		grid-column: auto;
+	}
+
+	:root[data-feed-view='simple'] .feed .news-coverage {
+		margin-left: 0;
+	}
+}
+
+@media (max-width: 640px) {
+	:root[data-feed-view='grid'] .feed .paper-list {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 34px;
+	}
+
+	:root[data-feed-view='list'] .feed :is(.news-card, .paper) {
+		grid-template-columns: 110px minmax(0, 1fr);
+		gap: 4px 14px;
+	}
+
+	:root[data-feed-view='list'] .feed :is(.news-title, .paper-title) {
+		font-size: 16px;
+	}
+
+	/* The text column is too narrow for date and outlet on one line, so each takes its own. */
+	:root[data-feed-view='list'] .feed .news-byline {
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	:root[data-feed-view='list'] .feed .news-byline > * + *::before {
+		content: none;
+	}
+
+	:root[data-feed-view='list'] .feed .news-cover.drawn small {
+		visibility: hidden;
+	}
+}

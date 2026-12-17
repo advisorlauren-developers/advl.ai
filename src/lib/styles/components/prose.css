@@ -1,0 +1,65 @@
+/* Long-form text rendered from Markdown, such as a policy or a news article. */
+.prose {
+	max-width: 42em;
+	font-size: var(--text-lg);
+}
+
+/* Space between blocks; the first block sits flush with the top. */
+.prose > * + * {
+	margin-top: var(--space-md);
+}
+
+.prose h1 {
+	font-size: var(--text-title);
+}
+
+/* Headings sit closer to the text they introduce than to the text above them. */
+.prose h2 {
+	margin-top: var(--space-xl);
+	font-size: 1.5em;
+	letter-spacing: var(--tracking-heading);
+}
+
+.prose h3 {
+	margin-top: var(--space-lg);
+	font-size: 1.2em;
+}
+
+.prose :is(ul, ol) {
+	margin-bottom: 0;
+	padding-left: 1.4em;
+}
+
+.prose li + li {
+	margin-top: var(--space-xs);
+}
+
+.prose a {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.prose blockquote {
+	margin-inline: 0;
+	margin-bottom: 0;
+	padding-left: var(--space-md);
+	border-left: 3px solid var(--border);
+	color: var(--fg-muted);
+}
+
+.prose code {
+	font-size: 0.9em;
+}
+
+.prose table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--text-sm);
+}
+
+.prose :is(th, td) {
+	padding: var(--space-sm);
+	border-bottom: var(--border-width) solid var(--border);
+	text-align: left;
+	vertical-align: top;
+}

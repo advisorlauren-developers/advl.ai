@@ -1,0 +1,26 @@
+/* Raw colors. Component CSS reads the semantic tokens in theme.css instead. */
+:root {
+	/* Base */
+	--white: #ffffff;
+
+	/* Warm grays */
+	--gray-50: #f1f1ed;
+	--gray-100: #ededeb;
+	--gray-300: #cacac7;
+	--gray-400: #b0b0ac;
+	--gray-600: #464646;
+	--gray-700: #3a3a38;
+	--gray-800: #262625;
+	--gray-850: #1c1c1b;
+	--gray-900: #171717;
+	--gray-950: #111111;
+
+	/* Accent */
+	--orange-400: #ff7a50;
+	--orange-500: #ff5525;
+	--orange-700: #ba2e08;
+
+	/* Focus ring */
+	--blue-300: #8ab4ff;
+	--blue-600: #0558dc;
+}

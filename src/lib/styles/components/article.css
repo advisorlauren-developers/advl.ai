@@ -1,0 +1,72 @@
+/* Body of a Markdown document: table of contents on the left, text on the right. */
+.article-body {
+	display: grid;
+	grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+	gap: 4vw;
+	align-items: start;
+}
+
+/* Without a table of contents the text still starts in the right column. */
+.article-body > .prose {
+	grid-column: 2;
+	color: var(--fg-muted);
+}
+
+.article-body .prose :is(h2, h3, strong) {
+	color: var(--fg);
+}
+
+/* Each section starts with a rule, like the blocks on other pages. */
+.article-body .prose h2 {
+	padding-top: var(--space-lg);
+	border-top: var(--border-width) solid var(--border);
+}
+
+.article-body .prose > h2:first-child {
+	padding-top: 0;
+	border-top: 0;
+}
+
+/* Stays in view while the text scrolls past. */
+.article-contents {
+	position: sticky;
+	top: var(--space-lg);
+	max-height: calc(100svh - 2 * var(--space-lg));
+	overflow-y: auto;
+}
+
+.article-contents ol {
+	margin-top: var(--space-md);
+	padding: 0;
+	border-top: var(--border-width) solid var(--border);
+	list-style: none;
+}
+
+.article-contents a {
+	display: block;
+	padding: 10px 0;
+	border-bottom: var(--border-width) solid var(--border);
+	color: var(--fg-muted);
+	font-size: var(--text-sm);
+	line-height: 1.4;
+	transition: color var(--transition);
+}
+
+.article-contents a:hover {
+	color: var(--accent-strong);
+}
+
+@media (max-width: 940px) {
+	.article-body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.article-body > .prose {
+		grid-column: auto;
+	}
+
+	/* The text runs the full width here, so the list would only push it down. */
+	.article-contents {
+		display: none;
+	}
+}
