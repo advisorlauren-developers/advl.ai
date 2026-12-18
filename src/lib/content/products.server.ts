@@ -12,7 +12,7 @@ export type ProductGroup = {
 /**
  * One product on the products page, from `content/products/<id>/`.
  * Each folder holds `image.webp`, `tile.webp` for the home page and an `<locale>.md` file per
- * language: front matter, one intro paragraph, then `## ` groups of `### ` points with a
+ * language: front matter, one or more intro paragraphs, then `## ` groups of `### ` points with a
  * paragraph each.
  */
 export type Product = {
@@ -23,7 +23,8 @@ export type Product = {
 	name: string;
 	/** A short line under the name, such as "Proof of concept". Optional. */
 	status?: string;
-	intro: string;
+	/** Intro paragraphs. They sit with no gap between them, so a new one reads as a line break. */
+	intro: string[];
 	/** Every image is cropped to 3:2. */
 	image: { src: string; alt: string };
 	groups: ProductGroup[];
@@ -126,7 +127,7 @@ for (const [slug, translations] of catalog) {
 
 /** Read the intro and the groups of points below the front matter. */
 function readBody(path: string, body: string): Pick<Product, 'intro' | 'groups'> {
-	let intro: string | undefined;
+	const intro: string[] = [];
 	const groups: ProductGroup[] = [];
 
 	for (const token of Lexer.lex(body)) {
@@ -140,19 +141,19 @@ function readBody(path: string, body: string): Pick<Product, 'intro' | 'groups'>
 			if (!group) throw new Error(`${path}: "### ${token.text}" needs a "## " group above it`);
 			group.items.push({ title: plainText(token), text: '' });
 		} else if (token.type === 'paragraph' && !group) {
-			if (intro) throw new Error(`${path}: the intro takes one paragraph`);
-			intro = plainText(token);
+			intro.push(plainText(token));
 		} else if (token.type === 'paragraph' && point && !point.text) {
 			point.text = plainText(token);
 		} else {
 			throw new Error(
 				`${path}: cannot place "${token.raw.trim().slice(0, 40)}". ` +
-					'Write one intro paragraph, then "## " groups of "### " points with one paragraph each.'
+					'Write the intro paragraphs, then "## " groups of "### " points with one paragraph each.'
 			);
 		}
 	}
 
-	if (!intro) throw new Error(`${path}: an intro paragraph is missing above the first group`);
+	if (intro.length === 0)
+		throw new Error(`${path}: an intro paragraph is missing above the first group`);
 	for (const { title, items } of groups) {
 		if (items.length === 0) throw new Error(`${path}: "## ${title}" needs "### " points`);
 		const empty = items.find((item) => !item.text);

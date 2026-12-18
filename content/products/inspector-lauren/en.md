@@ -1,7 +1,6 @@
 ---
 name: InspectorLauren
 area: Perception
-status: Industrial inspection VLM
 order: 2
 imageAlt: Drone inspecting a wind turbine at a wind farm
 tileTag: Product
@@ -10,7 +9,7 @@ tileSubtitle: Drone-based inspections
 tilePosition: center 55%
 ---
 
-InspectorLauren flags potential defects in drone imagery of industrial facilities. A vision-language model (VLM) analyzes images alongside inspection records to explain where inspectors should look and why.
+InspectorLauren identifies potential defects in drone footage of industrial facilities. Its vision-language model analyzes imagery alongside inspection records and explains which areas need attention and why.
 
 ## Key features
 
@@ -20,15 +19,15 @@ Drone cameras capture views of elevated equipment and interiors that are difficu
 
 ### Potential defect detection
 
-The software narrows the review to areas that show possible signs of damage, such as cracks or breakage.
+The software narrows the review to areas that show possible signs of damage, such as cracks or breakage. Our renewable power-plant defect-detection data received Class A certification.
 
 ### Images in context
 
 The vision-language model connects visible features with inspection notes and describes the reasons for review in plain language.
 
-### Spatial context
+### 3D mapping and geolocation
 
-Simultaneous localization and mapping (SLAM) helps identify where in a facility each image was captured.
+We use LiDAR SLAM and 3D mapping to link inspection images to their capture locations inside a facility.
 
 ## Applications
 
@@ -42,4 +41,4 @@ Labeled examples of blade surface cracks help models distinguish damage from nor
 
 ### Wind turbine interiors
 
-We are working to commercialize a system that combines drone imagery of confined turbine interiors with AI inspection.
+GPS-denied navigation allows drones to capture imagery in confined spaces. We analyze the footage to identify potential defects.

@@ -8,36 +8,36 @@ tileTitle: Navigation
 tileSubtitle: UAV autonomy
 ---
 
-We develop autonomous navigation software that lets drones carry out missions on their own, even where GPS is unavailable. Through Real-to-Sim-to-Real, perception, navigation and decision models are trained and verified in digital twins and then deployed on real aircraft, connecting mission design, onboard deployment and verification.
+We develop GPS-denied navigation technology for drones. Lauren MAP (Mission Autonomy Pack) connects mission design, onboard deployment, and performance validation. Each pack addresses a specific operating environment.
 
-## Core technology
+## Lauren MAP Modules
 
-### Mission design
+### Mission Design Module
 
-Digital twins recreate operating environments and military assets, and each mission is defined by its stages and its rules for success, abort and return.
+We build digital twins of environments and military assets to assess mission feasibility and analyze requirements.
 
-### Mission automation
+### Mission Automation Module
 
-Data generated in digital twins trains perception, navigation and decision models. LiDAR and camera-based SLAM estimates position without GPS.
+We train perception, navigation, and mission-decision models in simulation and develop software for onboard use.
 
-### Onboard deployment
+### Onboard Deployment Module
 
-Trained models become software that runs on the aircraft and connects to sensors, flight controllers and ground control through PX4 and ROS2.
+We integrate sensors, flight controllers, and ground control stations and apply platform profiles and safety limits.
 
-### Verification and validation
+### V&V Module
 
-Test cases and performance metrics are generated and flight logs analyzed. Field results feed back into simulation.
+We generate test cases, define performance indicators and pass/fail criteria, and analyze flight logs. The results feed back into the next round of testing.
 
-## Mission Packs
+## Mission Packs by Environment
 
-### Maritime Mission Pack
+### Shipborne Environment Pack
 
-A GPS-denied shipboard take-off and landing proof of concept with the ROK Navy established camera-based landing-zone detection and relative 6-DoF pose estimation. The pack can extend to UAV launch and recovery from USVs and small-cargo delivery between vessels.
+We use digital twins of ships and landing zones to simulate waves and sea fog. Our shipborne takeoff-and-landing research established two capabilities for GPS-denied flight — landing-zone detection and relative pose estimation.
 
-### Confined-Space Pack
+### Tunnel Environment Pack
 
-Wind turbine interior inspections established GPS-denied flight in narrow spaces with LiDAR SLAM and 3D mapping. The pack can extend to tunnel and trench reconnaissance.
+Internal wind-turbine inspections established GPS-denied navigation in confined spaces. We apply LiDAR SLAM and 3D mapping to tunnels and other underground environments.
 
-### Woodland Mission Pack
+### Vegetation Environment Pack
 
-LiDAR–vision navigation supports reconnaissance in woods and mountains, with multiple drones working together to support artillery route planning. The pack is being field-tested on U.S.-built drones in the United States.
+We are extending proven navigation technology to vegetated and off-road missions. We combine LiDAR and vision for terrain mapping and geolocation.

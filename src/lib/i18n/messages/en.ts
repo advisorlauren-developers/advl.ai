@@ -72,7 +72,7 @@ export default {
 	// Products page
 	'products.title': 'Products',
 	'products.description':
-		'Our work spans autonomous navigation for unmanned aircraft, drone imagery analysis and AI for technical documents on isolated networks.',
+		'We develop software for mission autonomy, drone-based industrial inspection, and AI-ready data preparation on isolated networks.',
 	'products.jump': 'Jump to a product',
 
 	// Mission

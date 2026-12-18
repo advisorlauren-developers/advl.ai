@@ -27,7 +27,9 @@
 				<Eyebrow marker>{String(index + 1).padStart(2, '0')} / {product.area}</Eyebrow>
 				<h2 class="product-name">{product.name}</h2>
 				{#if product.status}<p class="product-status">{product.status}</p>{/if}
-				<p class="body-text">{product.intro}</p>
+				{#each product.intro as paragraph (paragraph)}
+					<p class="body-text">{paragraph}</p>
+				{/each}
 			</div>
 			<img
 				class="product-image"

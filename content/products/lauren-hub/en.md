@@ -8,7 +8,7 @@ tileTitle: On-premise AX
 tileSubtitle: Private AI and ontology
 ---
 
-Lauren Hub is an on-premise AX data platform that analyzes internal documents on an isolated network and structures them with an ontology. It turns them into AI-ready data while preserving context and links to the original sources.
+Lauren Hub is an on-premises data platform that analyzes technical documents and operational records on isolated networks. It uses an ontology to define how terms and concepts relate across documents. The resulting AI-ready data preserves the context and links to the original sources.
 
 ## Key features
 
@@ -24,15 +24,15 @@ Trace every extracted item and analysis result to the original document, page an
 
 When the evidence is inconclusive, Lauren Hub marks the result as “Decision deferred” or “Needs human review.” Each extracted item also receives a quality rating.
 
-### Ontology-based knowledge
+### Connecting documents through an ontology
 
-Lauren Hub defines the terms and concepts in your documents, and the relationships between them, as an ontology enriched with specialists’ knowledge. The AI draws on this structure to understand what each concept means in day-to-day work.
+For example, Lauren Hub links components in product manuals to symptoms and corrective actions in maintenance records. Domain experts help define what those terms mean in practice.
 
-## Industry applications
+## Applications
 
 ### Defense and government
 
-Connect doctrine, regulations and technical documents through an ontology, then search and interpret them with AI on an isolated network.
+Search and interpret technical documents and regulations with AI on an isolated network.
 
 ### Manufacturing and telecom equipment
 

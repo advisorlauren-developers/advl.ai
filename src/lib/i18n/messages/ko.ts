@@ -71,7 +71,7 @@ export default {
 	// Products page
 	'products.title': '제품',
 	'products.description':
-		'무인항공기의 자율 항법부터 현장의 드론 영상과 폐쇄망 내 기술 문서를 해석하는 AI까지, 세 분야의 소프트웨어를 개발합니다.',
+		'어드바이저로렌은 드론의 자율 항법을 지원하고, 산업시설의 점검 영상을 분석하며, 폐쇄망 안의 기술 문서를 AI가 활용할 수 있는 데이터로 바꾸는 소프트웨어를 개발합니다.',
 	'products.jump': '제품 바로가기',
 
 	// Mission
