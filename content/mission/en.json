@@ -1,15 +1,25 @@
 {
-	"statement": "Advisor Lauren is redefining defense drone systems with physical AI. Through Real-to-Sim-to-Real, we recreate real missions as digital twins, train and verify autonomy there and return it to the field, so drones can carry out missions on their own even where GPS is unavailable.",
-	"cycle": {
-		"title": "Real-to-Sim-to-Real: development that speeds up with every mission",
-		"text": "Mission autonomy software for defense drones has typically been rebuilt for each program and each aircraft. We recreate operating environments and military assets as digital twins, train and verify perception, navigation and decision models in them, and then deploy those models on real aircraft. Field results flow back into simulation, and the assets built for one mission are reused in the next.",
-		"phases": [
-			"Mission demand",
-			"Digital twins",
-			"Train and verify",
-			"Asset library",
-			"New missions"
-		]
-	},
-	"research": "These environment, AI, platform integration and verification assets form Lauren MAP (Mission Autonomy Pack), which connects mission design to onboard deployment and verification. Assets from shipboard landing, confined-space inspection and woodland reconnaissance missions are reused for new missions, reducing the work needed to develop each one."
+	"statement": "Advisor Lauren is redefining defense drone systems with physical AI. Through Real-to-Sim-to-Real, we build software that lets unmanned systems carry out missions on their own even where GPS is unavailable, and we support commanders and staff in their decisions with private AI and ontology.",
+	"sections": [
+		{
+			"label": "Unmanned systems",
+			"title": "Real-to-Sim-to-Real: development that speeds up with every mission",
+			"text": "Mission autonomy software for defense drones has typically been rebuilt for each program and each aircraft. We recreate operating environments and military assets as digital twins, train and verify perception, navigation and decision models in them, and then deploy those models on real aircraft. Field results flow back into simulation, and the assets built for one mission are reused in the next.",
+			"phases": [
+				"Mission demand",
+				"Digital twins",
+				"Train and verify",
+				"Asset library",
+				"New missions"
+			],
+			"closing": "These environment, AI, platform integration and verification assets form Lauren MAP (Mission Autonomy Pack), which connects mission design to onboard deployment and verification. Assets from shipboard landing, confined-space inspection and woodland reconnaissance missions are reused for new missions, reducing the work needed to develop each one."
+		},
+		{
+			"label": "Decision support",
+			"title": "From planning to assessment: AI that supports command decisions",
+			"text": "Separately from our unmanned systems, we develop AI that supports commanders and staff at each stage of an operation. Private AI and ontology connect doctrine, regulations, mission information and drone imagery analysis to propose courses of action (CoA) for people to review.",
+			"phases": ["Planning", "Preparation", "Execution", "Assessment"],
+			"closing": "Lessons from each assessment are added to the ontology and inform the next plan. The foundation is Lauren Hub, which connects doctrine, regulations and technical documents through an ontology on an isolated network."
+		}
+	]
 }

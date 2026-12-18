@@ -6,14 +6,20 @@ import { pickLocale, requireMatchingTranslations } from './translations.server.t
 export type Mission = {
 	/** Shown under the page title and used as the page description. */
 	statement: string;
-	cycle: {
-		title: string;
-		text: string;
-		/** Stages of the development cycle, in order. What the last one yields feeds the first. */
-		phases: string[];
-	};
-	/** Closing paragraph about the research behind the cycle. */
-	research: string;
+	/** One section per line of work, such as unmanned systems and decision support, kept apart. */
+	sections: MissionSection[];
+};
+
+export type MissionSection = {
+	/** Small label above the title that names the line of work. */
+	label: string;
+	title: string;
+	/** Paragraph before the stages. */
+	text: string;
+	/** Stages of the cycle, in order. What the last one yields feeds the first. */
+	phases: string[];
+	/** Optional paragraph after the stages. */
+	closing?: string;
 };
 
 // Bundled at build time, so nothing reads the file system at runtime.
@@ -24,31 +30,40 @@ const files = import.meta.glob<unknown>('/content/mission/*.json', {
 
 const missionByLocale = readLocaleFiles(files, readMission);
 
-// Each phase is a tile, so every translation has the same number of them.
-requireMatchingTranslations(
-	'content/mission',
-	missionByLocale,
-	({ cycle }) => `${cycle.phases.length} phases`
+// Each phase is a tile, so every translation has the same sections with the same number of them.
+requireMatchingTranslations('content/mission', missionByLocale, ({ sections }) =>
+	sections.map(({ phases }) => `${phases.length} phases`).join(', ')
 );
 
 /** Check the shape of one file, so a typo stops the build instead of showing a broken page. */
 function readMission(path: string, data: unknown): Mission {
-	const { statement, cycle, research } = (data ?? {}) as Record<string, unknown>;
-	const { title, text, phases } = (cycle ?? {}) as Record<string, unknown>;
-	if (!Array.isArray(phases) || phases.length < 2) {
-		throw new Error(`${path}: "cycle.phases" needs a list of two or more stages`);
+	const { statement, sections } = (data ?? {}) as Record<string, unknown>;
+	if (!Array.isArray(sections) || sections.length === 0) {
+		throw new Error(`${path}: "sections" needs a list of one or more sections`);
 	}
 
 	return {
 		statement: requireText(statement, `${path}: "statement"`),
-		cycle: {
-			title: requireText(title, `${path}: "cycle.title"`),
-			text: requireText(text, `${path}: "cycle.text"`),
-			phases: phases.map((phase, index) =>
-				requireText(phase, `${path}: "cycle.phases" item ${index + 1}`)
-			)
-		},
-		research: requireText(research, `${path}: "research"`)
+		sections: sections.map((section, index) =>
+			readSection(`${path}: "sections" item ${index + 1}`, section)
+		)
+	};
+}
+
+function readSection(where: string, data: unknown): MissionSection {
+	const { label, title, text, phases, closing } = (data ?? {}) as Record<string, unknown>;
+	if (!Array.isArray(phases) || phases.length < 2) {
+		throw new Error(`${where}: "phases" needs a list of two or more stages`);
+	}
+
+	return {
+		label: requireText(label, `${where}: "label"`),
+		title: requireText(title, `${where}: "title"`),
+		text: requireText(text, `${where}: "text"`),
+		phases: phases.map((phase, index) =>
+			requireText(phase, `${where}: "phases" item ${index + 1}`)
+		),
+		closing: closing === undefined ? undefined : requireText(closing, `${where}: "closing"`)
 	};
 }
 

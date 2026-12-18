@@ -14,15 +14,18 @@
 
 <PageHeader title={t('mission.title')} description={mission.statement} />
 
-<Section title={mission.cycle.title}>
-	<p class="body-text">{mission.cycle.text}</p>
-	<ol class="mission-cycle" style:--phase-count={mission.cycle.phases.length}>
-		{#each mission.cycle.phases as phase, index (phase)}
-			<li>
-				<small>{String(index + 1).padStart(2, '0')}</small>
-				{phase}
-			</li>
-		{/each}
-	</ol>
-	<p class="body-text">{mission.research}</p>
-</Section>
+<!-- Each line of work gets its own labeled section and cycle, so the two never read as one. -->
+{#each mission.sections as section (section.title)}
+	<Section label={section.label} title={section.title}>
+		<p class="body-text">{section.text}</p>
+		<ol class="mission-cycle" style:--phase-count={section.phases.length}>
+			{#each section.phases as phase, index (phase)}
+				<li>
+					<small>{String(index + 1).padStart(2, '0')}</small>
+					{phase}
+				</li>
+			{/each}
+		</ol>
+		{#if section.closing}<p class="body-text">{section.closing}</p>{/if}
+	</Section>
+{/each}

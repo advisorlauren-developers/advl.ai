@@ -27,7 +27,7 @@ export const load: PageServerLoad = () => {
 		tiles: listProductTiles(locale),
 		logoRows: listPartnerRows(locale),
 		milestones: listMilestones(locale).slice(0, 3),
-		mission: getMission(locale).cycle,
+		mission: getMission(locale).sections[0],
 		leaders: listLeaders(locale).slice(0, 3),
 		company: getCompany(locale),
 		social: listSocialAccounts()
