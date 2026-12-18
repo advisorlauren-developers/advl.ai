@@ -3,7 +3,7 @@ name: Autonomous Navigation for UAV
 area: Autonomy
 order: 1
 imageAlt: Drone approaching a ship’s landing deck at sea
-tileTag: R&D
+tileTag: Product
 tileTitle: Navigation
 tileSubtitle: UAV autonomy
 ---

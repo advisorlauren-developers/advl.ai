@@ -3,7 +3,7 @@ name: Autonomous Navigation for UAV
 area: Autonomy
 order: 1
 imageAlt: 해상에서 함정 착륙장에 접근하는 드론
-tileTag: R&D
+tileTag: Product
 tileTitle: Navigation
 tileSubtitle: 무인항공기 자율 항법
 ---
