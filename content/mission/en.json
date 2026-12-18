@@ -3,8 +3,8 @@
 	"sections": [
 		{
 			"label": "Unmanned systems",
-			"title": "Real-to-Sim-to-Real: development that speeds up with every mission",
-			"text": "Mission autonomy software for defense drones has typically been rebuilt for each program and each aircraft. We recreate operating environments and military assets as digital twins, train and verify perception, navigation and decision models in them, and then deploy those models on real aircraft. Field results flow back into simulation, and the assets built for one mission are reused in the next.",
+			"title": "Real-to-Sim-to-Real",
+			"text": "We test a drone's perception and decision-making under changing conditions in digital twins that recreate the aircraft and its operating environment. Gaps between real flights and simulation feed into the next round of training and testing, and existing environment models and test scenarios are adapted for each new mission.",
 			"phases": [
 				"Mission demand",
 				"Digital twins",
