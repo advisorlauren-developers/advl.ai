@@ -14,7 +14,7 @@
 
 <PageHeader title={t('mission.title')} description={mission.statement} />
 
-<!-- Each line of work gets its own labeled section and cycle, so the two never read as one. -->
+<!-- Each line of work gets its own labeled section and cycle. -->
 {#each mission.sections as section (section.title)}
 	<Section label={section.label} title={section.title}>
 		<p class="body-text">{section.text}</p>

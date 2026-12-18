@@ -1,5 +1,5 @@
 {
-	"statement": "Advisor Lauren is redefining defense drone systems with physical AI. Through Real-to-Sim-to-Real, we build software that lets unmanned systems carry out missions on their own even where GPS is unavailable, and we support commanders and staff in their decisions with private AI and ontology.",
+	"statement": "Advisor Lauren is redefining defense drone systems with physical AI. Through Real-to-Sim-to-Real, we build software that lets unmanned systems carry out missions on their own even where GPS is unavailable.",
 	"sections": [
 		{
 			"label": "Unmanned systems",
@@ -13,13 +13,6 @@
 				"New missions"
 			],
 			"closing": "These environment, AI, platform integration and verification assets form Lauren MAP (Mission Autonomy Pack), which connects mission design to onboard deployment and verification. Assets from shipboard landing, confined-space inspection and woodland reconnaissance missions are reused for new missions, reducing the work needed to develop each one."
-		},
-		{
-			"label": "Decision support",
-			"title": "From planning to assessment: AI that supports command decisions",
-			"text": "Separately from our unmanned systems, we develop AI that supports commanders and staff at each stage of an operation. Private AI and ontology connect doctrine, regulations, mission information and drone imagery analysis to propose courses of action (CoA) for people to review.",
-			"phases": ["Planning", "Preparation", "Execution", "Assessment"],
-			"closing": "Lessons from each assessment are added to the ontology and inform the next plan. The foundation is Lauren Hub, which connects doctrine, regulations and technical documents through an ontology on an isolated network."
 		}
 	]
 }

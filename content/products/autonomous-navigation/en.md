@@ -10,7 +10,7 @@ tileSubtitle: UAV autonomy
 
 We develop GPS-denied navigation technology for drones. Lauren MAP (Mission Autonomy Pack) connects mission design, onboard deployment, and performance validation. Each pack addresses a specific operating environment.
 
-## Lauren MAP Modules
+## Modules
 
 ### Mission Design Module
 
