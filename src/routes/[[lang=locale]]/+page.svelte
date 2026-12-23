@@ -34,7 +34,7 @@
 	let teamPage = $derived(resolve(`${localePrefix(data.locale)}team/`));
 </script>
 
-<PageMeta title={t('home.metaTitle')} description={t('home.metaDescription')} />
+<PageMeta />
 
 <Hero id="focus" lang="en" lede={heroSubtitle} video={{ src: heroVideo, poster: heroPoster }}>
 	{#snippet title()}

@@ -1,7 +1,9 @@
 export default {
 	// Shared by every page
 	'site.skip': 'Skip to content',
-	'site.description': 'Advisor Lauren researches drone flight and image analysis.',
+	// Search results and link previews of the home page
+	'site.description':
+		'Advisor Lauren builds AI software for autonomous drone navigation, industrial inspection, and data on isolated networks.',
 	'site.externalNewWindow': ' (external site, opens in a new window)',
 	'language.select': 'Select language',
 	'theme.dark': 'Dark mode',
@@ -19,10 +21,6 @@ export default {
 	'nav.contact': 'Contact',
 
 	// Home: hero
-	'home.metaTitle': 'Drone software',
-	// Search results and link previews; the hero itself shows only the title and subtitle.
-	'home.metaDescription':
-		'Explore Advisor Lauren’s drone research, from shipboard flight to wind turbine inspection.',
 	// Shown in English on every page, Korean ones included.
 	'home.hero.title': 'Intelligence for Every Mission',
 	'home.hero.subtitle': 'From mission planning to autonomous execution.',

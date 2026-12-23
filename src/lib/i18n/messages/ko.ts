@@ -1,7 +1,9 @@
 export default {
 	// Shared by every page
 	'site.skip': '본문 바로가기',
-	'site.description': '어드바이저로렌은 드론 비행과 영상 분석 기술을 연구합니다.',
+	// Search results and link previews of the home page
+	'site.description':
+		'어드바이저로렌은 드론 자율 항법, 산업시설 점검, 폐쇄망 데이터를 위한 AI 소프트웨어를 만듭니다.',
 	'site.externalNewWindow': ' (외부 사이트, 새 창)',
 	'language.select': '언어 선택',
 	'theme.dark': '다크 모드',
@@ -19,10 +21,6 @@ export default {
 	'nav.contact': '문의',
 
 	// Home: hero
-	'home.metaTitle': '드론 소프트웨어',
-	// Search results and link previews; the hero itself shows only the title and subtitle.
-	'home.metaDescription':
-		'함정 이착륙부터 풍력발전기 점검까지, 어드바이저로렌의 드론 연구를 소개합니다.',
 	// The hero title and subtitle are English on every page, so they live only in en.ts.
 
 	// Home: products
