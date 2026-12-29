@@ -18,10 +18,10 @@
 
 	let footerGroups = $derived([
 		{
-			title: t('footer.company'),
+			title: t('footer.explore'),
 			links: [
-				{ href: resolve(`${localePrefix(defaultLocale)}products/`), label: t('nav.products') },
-				{ href: resolve(`${localePrefix(defaultLocale)}newsroom/`), label: t('nav.newsroom') }
+				{ href: resolve(`${localePrefix(defaultLocale)}physical-ai/`), label: 'Physical AI' },
+				{ href: resolve(`${localePrefix(defaultLocale)}insights/`), label: 'Insights' }
 			]
 		},
 		{
@@ -48,20 +48,6 @@
 						<li>{event}</li>
 					{/each}
 				</ul>
-			</li>
-		{/each}
-	</ol>
-</Block>
-
-<Block
-	title="Mission cycle"
-	note=".mission-cycle on the mission page: stages joined by drawn arrows, the last one turning back."
->
-	<ol class="mission-cycle" style:--phase-count={data.mission.phases.length}>
-		{#each data.mission.phases as phase, index (phase)}
-			<li>
-				<small>{String(index + 1).padStart(2, '0')}</small>
-				{phase}
 			</li>
 		{/each}
 	</ol>
@@ -119,7 +105,7 @@
 
 <Block
 	title="Contact list"
-	note=".contact-list in the home contact section: a small label beside a large value in each row."
+	note=".contact-list on the contact page: a small label beside a large value in each row."
 >
 	<!-- Phone, email and social links leave the site, so they are not resolved as routes. -->
 	<!-- eslint-disable svelte/no-navigation-without-resolve -->
@@ -150,7 +136,7 @@
 
 <Block
 	title="Site footer"
-	note="<SiteFooter> ends every page: link columns on the right, the copyright and legal links on the left. Korean pages add the business registration number."
+	note="<SiteFooter> ends every page on a dark block, whatever the theme: link columns on the right, the copyright and legal links on the left. Korean pages add the business registration number."
 >
 	<SiteFooter
 		groups={footerGroups}

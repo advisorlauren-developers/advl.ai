@@ -72,7 +72,7 @@
 		</Specimen>
 		<Specimen name="<Eyebrow>" note="Small uppercase label">
 			<div class="ds-stack">
-				<Eyebrow>01 / Product</Eyebrow>
+				<Eyebrow>Product</Eyebrow>
 				<Eyebrow marker>Newsroom</Eyebrow>
 			</div>
 		</Specimen>

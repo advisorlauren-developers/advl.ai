@@ -1,0 +1,61 @@
+/* Cards side by side: a picture, a name with a short line under it, a paragraph and a link. */
+.cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-xl) clamp(14px, 2vw, 40px);
+	padding: 0;
+	list-style: none;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.card h3 {
+	margin-top: var(--space-lg);
+	font-size: clamp(24px, 2.1vw, 44px);
+}
+
+.card-tagline {
+	margin-top: 6px;
+	font-size: var(--text-sm);
+	font-weight: var(--weight-semibold);
+	line-height: 1.4;
+}
+
+.card-text {
+	margin: var(--space-md) 0 var(--space-sm);
+	color: var(--fg-muted);
+}
+
+/* The links line up along the bottom, whatever the length of the paragraphs. */
+.card .link {
+	margin-top: auto;
+}
+
+/* Two columns: the first card takes a row of its own, with a wider picture. */
+@media (max-width: 940px) {
+	.cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.cards > :first-child {
+		grid-column: 1 / -1;
+	}
+
+	.cards > :first-child .media {
+		aspect-ratio: 2.4;
+	}
+}
+
+@media (max-width: 700px) {
+	.cards {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.cards > :first-child .media {
+		aspect-ratio: 16 / 10;
+	}
+}

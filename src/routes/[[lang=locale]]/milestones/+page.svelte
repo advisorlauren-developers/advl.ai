@@ -1,6 +1,7 @@
 <script lang="ts">
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
+	import PageNav from '#lib/components/PageNav.svelte';
 	import { formatDate, t } from '#lib/i18n/index.ts';
 	import type { PageProps } from './$types';
 
@@ -9,6 +10,8 @@
 </script>
 
 <PageMeta title={t('milestones.title')} description={t('milestones.description')} />
+
+<PageNav nav={data.nav} />
 
 <PageHeader title={t('milestones.title')} description={t('milestones.description')} />
 

@@ -2,10 +2,9 @@ import packageJson from '../../../package.json';
 import { getCompany } from '#lib/content/company.server.ts';
 import { listLeaders } from '#lib/content/leaders.server.ts';
 import { listMilestones } from '#lib/content/milestones.server.ts';
-import { getMission } from '#lib/content/mission.server.ts';
 import { listNews } from '#lib/content/newsroom.server.ts';
 import { listPartnerRows } from '#lib/content/partners.server.ts';
-import { listProductTiles } from '#lib/content/products.server.ts';
+import { findPage } from '#lib/content/pages.server.ts';
 import { listPublications } from '#lib/content/publications.server.ts';
 import { listSocialAccounts } from '#lib/content/social.server.ts';
 import { defaultLocale } from '#lib/i18n/locales.ts';
@@ -24,10 +23,10 @@ export const load: PageServerLoad = () => {
 		// A story with related coverage, so the lead card shows its toggle too.
 		featured: news.find((item) => item.coverage.length > 0) ?? news[0],
 		papers: listPublications(locale).slice(0, 3),
-		tiles: listProductTiles(locale),
+		// A page with a picture, for the tile that shows a photo.
+		photoPage: findPage(locale, 'physical-ai/edge'),
 		logoRows: listPartnerRows(locale),
 		milestones: listMilestones(locale).slice(0, 3),
-		mission: getMission(locale).sections[0],
 		leaders: listLeaders(locale).slice(0, 3),
 		company: getCompany(locale),
 		social: listSocialAccounts()

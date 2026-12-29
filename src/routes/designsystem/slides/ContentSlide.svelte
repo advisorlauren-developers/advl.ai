@@ -1,12 +1,28 @@
 <script lang="ts">
 	import Button from '#lib/components/Button.svelte';
 	import Disclosure from '#lib/components/Disclosure.svelte';
+	import Media from '#lib/components/Media.svelte';
 	import NumberedItem from '#lib/components/NumberedItem.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
+	import PageNav from '#lib/components/PageNav.svelte';
 	import Section from '#lib/components/Section.svelte';
 	import Typewriter from '#lib/components/Typewriter.svelte';
 	import Block from '../Block.svelte';
 	import Specimen from '../Specimen.svelte';
+
+	// A product page's place in the site, as `getPageNav` returns it.
+	const pageNav = {
+		trail: [
+			{ label: 'Home', path: '' },
+			{ label: 'Physical AI', path: 'physical-ai' },
+			{ label: 'LAUREN Edge' }
+		],
+		tabs: [
+			{ path: 'physical-ai', label: 'Physical AI', current: false },
+			{ path: 'physical-ai/edge', label: 'LAUREN Edge', current: true },
+			{ path: 'physical-ai/studio', label: 'LAUREN Studio', current: false }
+		]
+	};
 
 	// Typing plays once as it appears, so a new key types it again.
 	let typing = $state(0);
@@ -14,9 +30,12 @@
 
 <Block
 	title="Headers"
-	note="<PageHeader> opens an inner page with a title that ends in an accent dot; with an image, a photo fills it behind the text. <Section> wraps each block of a page, with a small label over its title."
+	note="<PageNav> shows the way back up the site and tabs for the pages beside this one. <PageHeader> opens an inner page with a title that ends in an accent dot; it may carry a label, a tagline and buttons, with a picture across the page's width under the text. <Section> wraps each block of a page under a rule, with a small label over its title; its split layout moves the content into the wide column on the right, where a picture fills the column."
 >
 	<div class="ds-specimens">
+		<Specimen name="<PageNav nav>" note="Under the site header of an inner page" wide>
+			<PageNav nav={pageNav} />
+		</Specimen>
 		<Specimen name="<PageHeader>" wide>
 			<PageHeader
 				title="Newsroom"
@@ -25,7 +44,7 @@
 		</Specimen>
 		<Specimen
 			name="<Section label tone=&quot;subtle&quot;>"
-			note="Plain or on a tinted surface"
+			note="Plain, on a tinted surface, or dark"
 			wide
 		>
 			<div class="ds-stack">
@@ -35,6 +54,33 @@
 					</p>
 				</Section>
 			</div>
+		</Specimen>
+	</div>
+</Block>
+
+<Block
+	title="Media and steps"
+	note="<Media> crops a picture to a wide frame that fills its column; without one a glint of light crosses the empty frame from left to right, over and over. .steps puts the stages of a process side by side under numbered rules."
+>
+	<div class="ds-specimens">
+		<Specimen name="<Media>" note="Without a picture yet, with or without a caption">
+			<Media caption="Blade cutaway" />
+		</Specimen>
+		<Specimen name=".steps" wide>
+			<ol class="steps">
+				<li>
+					<h3>Field data</h3>
+					<p>Align sensor data with the event reported by the operator.</p>
+				</li>
+				<li>
+					<h3>Simulation</h3>
+					<p>Recreate the conditions and compare software versions.</p>
+				</li>
+				<li>
+					<h3>Field retest</h3>
+					<p>Return the tested version to the aircraft and repeat the checks.</p>
+				</li>
+			</ol>
 		</Specimen>
 	</div>
 </Block>

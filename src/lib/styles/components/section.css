@@ -1,11 +1,24 @@
-/* Page wrapper: leaves room for the fixed side rail on wide screens. */
+/* Page wrapper: leaves room for the fixed header. */
 .page {
-	padding: 18px 18px 0 var(--rail);
+	padding-top: var(--header);
 }
 
+/* A block of a page, set apart by a rule across its top that keeps to the page margins. */
 .section {
 	position: relative;
 	padding: var(--section-pad) var(--page-pad);
+}
+
+.section::before {
+	content: '';
+	position: absolute;
+	inset: 0 var(--page-pad) auto;
+	border-top: var(--border-width) solid var(--border);
+}
+
+/* A section on a surface of its own needs no rule. */
+.section:is(.subtle, .dark)::before {
+	content: none;
 }
 
 .section.subtle {
@@ -13,21 +26,80 @@
 	background: var(--bg-subtle);
 }
 
+/* The section sets the dark theme itself, so it picks up that theme's colors again. */
+.section.dark {
+	background: var(--bg-subtle);
+	color: var(--fg);
+}
+
+/* A line break in the title's text starts a new line. */
 .section-title {
-	margin: 12px 0 var(--space-xl);
+	margin: 12px 0 clamp(28px, 3.4vw, 68px);
+	white-space: pre-line;
+}
+
+/* The links at the end of a page: a short block under a rule. */
+.section.related {
+	padding-block: clamp(32px, 3.6vw, 72px);
+}
+
+.section.related .section-links {
+	margin-top: var(--space-sm);
+}
+
+/*
+ * Split: the label and title keep to the left edge, and everything else sits in the wide column
+ * to the right, in line with the rows of a timeline or a contact list.
+ */
+.section.split {
+	display: grid;
+	grid-template-columns: var(--column-lead) minmax(0, 1fr);
+	column-gap: var(--gutter);
+}
+
+.section.split > * {
+	grid-column: 2;
+}
+
+.section.split > :is(.eyebrow, .section-title) {
+	grid-column: 1 / -1;
+}
+
+/* A short line right under the title, such as a product's tagline. */
+.section-tagline {
+	margin-bottom: var(--space-md);
+	font-size: var(--text-lg);
+	font-weight: var(--weight-semibold);
+}
+
+/* Links in a row under a paragraph. */
+.section-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-xs) var(--space-xl);
+	margin-top: var(--space-lg);
+}
+
+/* A picture fills the width of its column and keeps clear of the text around it. */
+.section > .media,
+.section > .media + * {
+	margin-top: var(--space-xl);
 }
 
 /* Links that follow a paragraph or a list need air above them. */
 .section .body-text + .link,
+.section .tiles + .link,
 .section .news-grid + .link,
 .section .paper-list + .link,
 .section .numbered-item + .link {
 	margin-top: var(--space-lg);
 }
 
+/* Too narrow for two columns, so the content takes the full width. */
 @media (max-width: 940px) {
-	.page {
-		padding: 0 2vw;
+	.section.split {
+		display: block;
 	}
 }
 

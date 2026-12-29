@@ -118,7 +118,7 @@ function readTheme(palette: TokenGroup[]): SemanticGroup[] {
 	return [...groups, other].filter((group) => group.tokens.length > 0);
 }
 
-/** The breakpoints listed in the comment at the top of size.css, such as "940px  side rail ...". */
+/** The breakpoints listed in the comment at the top of size.css, such as "940px  header links ...". */
 function readBreakpoints(): { width: string; note: string }[] {
 	const header = sizeCss.slice(0, sizeCss.indexOf('*/'));
 	return [...header.matchAll(/^\s*\*\s+(\d+px)\s+(.+)$/gm)].map(([, width, note]) => ({

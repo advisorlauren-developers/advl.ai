@@ -18,11 +18,11 @@
 		 * moment, then the heading comes back, over and over (see hero.css for the timing).
 		 */
 		logo?: Snippet;
-		/** Links or buttons in the bottom left corner, under the heading. */
+		/** Links or buttons under the heading. */
 		actions?: Snippet;
 		/**
-		 * Silent video that loops behind the text. The poster, its first frame, shows until the
-		 * video plays and stays for visitors who ask for less motion.
+		 * Silent video that loops across the page's width under the text. The poster, its first
+		 * frame, shows until the video plays and stays for visitors who ask for less motion.
 		 */
 		video?: { src: string; poster: string };
 	};
@@ -53,8 +53,27 @@
 	}
 </script>
 
-<!-- Over a video the hero takes the dark theme's colors, whatever theme the page uses. -->
-<section class={['hero', video && 'video']} {id} data-theme={video ? 'dark' : undefined}>
+<section class="hero" {id}>
+	<div class="hero-copy">
+		{#if label || note}
+			<div class="hero-top">
+				{#if label}<Eyebrow marker>{label}</Eyebrow>{/if}
+				{#if note}<span class="caption">{note}</span>{/if}
+			</div>
+		{/if}
+		<!-- The heading and the logo share one place, so the buttons under them never move. -->
+		<div class="hero-body" onanimationend={repeat}>
+			<div class="hero-text" {lang}>
+				<h1>{@render title()}</h1>
+				{#if lede}<p class="lede">{lede}</p>{/if}
+			</div>
+			<!-- Decorative: the site header already names the company. -->
+			{#if logo}<div class="hero-logo" aria-hidden="true">{@render logo()}</div>{/if}
+		</div>
+		{#if actions}
+			<div class="hero-actions">{@render actions()}</div>
+		{/if}
+	</div>
 	{#if video}
 		<!-- Decorative: the heading says what the hero is about. -->
 		<video
@@ -70,23 +89,5 @@
 			aria-hidden="true"
 			{@attach autoplay}
 		></video>
-	{/if}
-	{#if label || note}
-		<div class="hero-top">
-			{#if label}<Eyebrow marker>{label}</Eyebrow>{/if}
-			{#if note}<span class="caption">{note}</span>{/if}
-		</div>
-	{/if}
-	<!-- The heading and the logo share one place, so the buttons under them never move. -->
-	<div class="hero-body" onanimationend={repeat}>
-		<div class="hero-text" {lang}>
-			<h1>{@render title()}</h1>
-			{#if lede}<p class="lede">{lede}</p>{/if}
-		</div>
-		<!-- Decorative: the site header already names the company. -->
-		{#if logo}<div class="hero-logo" aria-hidden="true">{@render logo()}</div>{/if}
-	</div>
-	{#if actions}
-		<div class="hero-actions">{@render actions()}</div>
 	{/if}
 </section>

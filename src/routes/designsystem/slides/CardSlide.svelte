@@ -14,10 +14,10 @@
 
 	let { data }: { data: PageData } = $props();
 
-	const products = resolve(`${localePrefix(defaultLocale)}products/`);
+	const physicalAi = resolve(`${localePrefix(defaultLocale)}physical-ai/`);
 	const tones: CoverTone[] = ['dark', 'light', 'accent'];
 
-	let photoTile = $derived(data.tiles[0]);
+	let photoPage = $derived(data.photoPage);
 </script>
 
 <Block
@@ -26,30 +26,24 @@
 >
 	<TileGroup label="Tile examples">
 		<Tile
-			href={products}
+			href={physicalAi}
 			tone="accent"
-			label="01 / Accent"
-			title="Lauren Hub"
+			label="Accent"
+			title="LAUREN Studio"
 			subtitle="tone accent"
 		>
 			{#snippet art()}<TileArt shape="layers" />{/snippet}
 		</Tile>
-		<Tile
-			href={products}
-			tone="muted"
-			label="02 / Muted"
-			title="Inspector Lauren"
-			subtitle="tone muted"
-		>
+		<Tile href={physicalAi} tone="muted" label="Muted" title="LAUREN Command" subtitle="tone muted">
 			{#snippet art()}<TileArt shape="rings" />{/snippet}
 		</Tile>
-		{#if photoTile}
+		{#if photoPage?.image}
 			<Tile
-				href={products}
-				label="03 / Photo"
-				title={photoTile.title}
-				subtitle={photoTile.subtitle}
-				image={{ src: photoTile.image, alt: '', position: photoTile.imagePosition }}
+				href={physicalAi}
+				label="Photo"
+				title={photoPage.name}
+				subtitle={photoPage.tagline}
+				image={{ src: photoPage.image.src, alt: '' }}
 			/>
 		{/if}
 	</TileGroup>
@@ -87,7 +81,7 @@
 		<div class="ds-covers">
 			{#each tones as tone, index (tone)}
 				{@const paper = data.papers[index % data.papers.length]}
-				<PaperCover label="{tone} / 2026" topic={paper?.topic ?? 'Topic'} {tone} seed={tone} />
+				<PaperCover label="{tone} 2026" topic={paper?.topic ?? 'Topic'} {tone} seed={tone} />
 			{/each}
 		</div>
 	</div>

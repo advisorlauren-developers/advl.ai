@@ -1,0 +1,60 @@
+/*
+ * A picture or a video's place in a wide frame, cropped to fill it. Without a picture yet the
+ * frame is a quiet surface that a glint of light crosses from left to right, over and over, so
+ * a page keeps its layout and the empty place reads as one that is still to come.
+ */
+.media {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	background-color: var(--bg-muted);
+}
+
+/* The surface. Any caption sits at the bottom left, over the glint. */
+.media.blank {
+	position: relative;
+	/* Keeps the glint behind the caption and in front of the surface. */
+	isolation: isolate;
+	display: flex;
+	align-items: flex-end;
+	overflow: hidden;
+	padding: var(--space-lg);
+	color: var(--fg-muted);
+	font: var(--weight-semibold) var(--text-xs) / 1.6 var(--font-mono);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+}
+
+/*
+ * The glint: a slanted band of light, soft at both edges. It waits out of sight to the left of
+ * the frame, which is also where it stays for visitors who ask for less motion.
+ */
+.media.blank::before {
+	content: '';
+	position: absolute;
+	inset: 0 auto 0 0;
+	z-index: -1;
+	width: 45%;
+	background: linear-gradient(90deg, transparent, var(--bg-glint), transparent);
+	transform: skewX(-18deg);
+	translate: -140% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.media.blank::before {
+		animation: glint 3.2s ease-in-out infinite;
+	}
+}
+
+/* The band crosses the frame, then rests out of sight on the right before the next pass. */
+@keyframes glint {
+	from {
+		translate: -140% 0;
+	}
+
+	60%,
+	to {
+		translate: 290% 0;
+	}
+}

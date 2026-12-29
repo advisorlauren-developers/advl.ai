@@ -46,8 +46,7 @@ export const slides = [
 	{
 		id: 'patterns',
 		title: 'Patterns',
-		summary:
-			'Page layouts made from the tokens: the timeline, mission cycle, people, contact list and footer.'
+		summary: 'Page layouts made from the tokens: the timeline, people, contact list and footer.'
 	}
 ] as const;
 

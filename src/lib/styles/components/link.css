@@ -1,4 +1,4 @@
-/* Standalone link, usually with a trailing icon. */
+/* Standalone link: underlined text that turns to the accent on hover. An icon may follow it. */
 .link {
 	display: inline-flex;
 	align-items: center;
@@ -7,6 +7,18 @@
 	min-height: var(--control-sm);
 	font-size: var(--text-md);
 	font-weight: var(--weight-semibold);
+	transition: color var(--transition);
+}
+
+.link:hover {
+	color: var(--accent-strong);
+}
+
+/* The other variants draw their own line. */
+.link:not(.underline, .display, .text) > span {
+	text-decoration: underline;
+	text-decoration-thickness: var(--border-width);
+	text-underline-offset: 6px;
 }
 
 .link svg {

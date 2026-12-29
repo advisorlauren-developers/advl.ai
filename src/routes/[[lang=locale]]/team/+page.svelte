@@ -4,6 +4,7 @@
 	import type { IconName } from '#lib/components/icons.ts';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
+	import PageNav from '#lib/components/PageNav.svelte';
 	import type { ProfileSite } from '#lib/content/leaders.server.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import type { PageProps } from './$types';
@@ -17,6 +18,8 @@
 </script>
 
 <PageMeta title={t('team.title')} description={t('team.description')} />
+
+<PageNav nav={data.nav} />
 
 <!-- The whole team behind the title, then the leaders with their own portraits. -->
 <PageHeader

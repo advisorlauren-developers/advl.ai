@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { afterNavigate, goto } from '$app/navigation';
-	import { tick, type Snippet } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
+	import type { Snippet } from 'svelte';
 	import { on } from 'svelte/events';
 	import Icon from './Icon.svelte';
 	import Logo from './Logo.svelte';
@@ -8,19 +8,29 @@
 	type NavLink = {
 		href: string;
 		label: string;
-		/** The visitor is on this page or one of its subpages. */
+		/** A few words beside the label, such as a product's tagline. */
+		note?: string;
+		/** The visitor is on this page. */
 		current?: boolean;
-		/**
-		 * For a link to a section of this page: where a click goes instead once the visitor is
-		 * already at that section, so a second click moves on to the full page.
-		 */
-		nextHref?: string;
+	};
+
+	type NavGroup = {
+		id: string;
+		label: string;
+		/** A product the whole menu is about, introduced beside its links. */
+		intro?: { title: string; text: string };
+		links: NavLink[];
+		/** The visitor is on one of the menu's pages. */
+		current?: boolean;
 	};
 
 	type Props = {
 		/** Where the logo links to. */
 		homeHref?: string;
-		links: NavLink[];
+		/** Menus that open a sheet of links under the bar. */
+		groups: NavGroup[];
+		/** Plain links after the menus, such as the contact page. */
+		links?: NavLink[];
 		/** Accessible name of the navigation, such as "Main navigation". */
 		navLabel: string;
 		/** Accessible name of the mobile menu button, such as "Menu". */
@@ -29,87 +39,69 @@
 		tools?: Snippet;
 	};
 
-	let { homeHref = '/', links, navLabel, menuLabel, tools }: Props = $props();
+	let { homeHref = '/', groups, links = [], navLabel, menuLabel, tools }: Props = $props();
 
 	const navId = $props.id();
 
-	// Only the top bar layout uses this; the side rail always shows the links.
+	// Only the narrow layout uses this; on wide screens the menus are always in the bar.
 	let open = $state(false);
+	/** The menu whose links show. One at a time. */
+	let openGroup = $state<string>();
 	let nav: HTMLElement;
 	let toggle: HTMLButtonElement;
 
-	function show() {
+	function showMenu() {
 		open = true;
-		// The panel is still hidden until the DOM updates, so move focus after that.
-		void tick().then(() => nav.querySelector('a')?.focus({ preventScroll: true }));
+		// Start at the menu the visitor is in.
+		openGroup = groups.find((group) => group.current)?.id;
 	}
 
-	function hide(returnFocus = false) {
+	function hide() {
 		open = false;
-		if (returnFocus) toggle.focus({ preventScroll: true });
+		openGroup = undefined;
 	}
 
 	function closeWhenOutside(event: Event) {
 		const target = event.target as Node;
-		if (open && !nav.contains(target) && !toggle.contains(target)) hide();
+		if ((open || openGroup) && !nav.contains(target) && !toggle.contains(target)) hide();
 	}
 
+	// Focus goes back to the button that opened what closes.
 	function closeOnEscape(event: KeyboardEvent) {
-		if (open && event.key === 'Escape') hide(true);
-	}
-
-	function follow(event: MouseEvent, link: NavLink) {
+		if (event.key !== 'Escape' || !(open || openGroup)) return;
+		const opener = open
+			? toggle
+			: nav.querySelector<HTMLElement>(`[aria-controls="${navId}-${openGroup}"]`);
 		hide();
-		// Let modified clicks open the link as written, such as in a new tab.
-		if (!link.nextHref || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey)
-			return;
-
-		// The visitor is at the section when it is the one in view, or when the last click led there.
-		// The second check covers the top bar, which scrolls away with the page.
-		if (sectionHref === link.href || location.hash === new URL(link.href, location.href).hash) {
-			event.preventDefault();
-			// eslint-disable-next-line svelte/no-navigation-without-resolve -- the caller resolves it
-			void goto(link.nextHref);
-		}
+		opener?.focus({ preventScroll: true });
 	}
 
-	// Reset the menu when the layout switches to the side rail (see site-header.css).
+	// Reset the menus when they move between the bar and the sheet (see site-header.css).
 	function closeOnWideScreen() {
-		return on(matchMedia('(min-width: 941px)'), 'change', () => hide());
+		return on(matchMedia('(min-width: 941px)'), 'change', hide);
 	}
 
-	/** The link to the section of this page in view, marked like the current page. */
-	let sectionHref = $state('');
+	/** The page has left its top, so content now passes under the bar and its glass shows. */
+	let scrolled = $state(false);
 	let frame = 0;
 
-	// The section in view is the last one whose top has passed a line a quarter of the way down
-	// the window. Comparing tops, not link order, handles nested sections and any page order.
-	function findSectionInView() {
+	function readScroll() {
 		frame = 0;
-		const line = innerHeight / 4;
-		let found = '';
-		let foundTop = -Infinity;
-		for (const link of links) {
-			const { hash, pathname } = new URL(link.href, location.href);
-			if (!hash || pathname !== location.pathname) continue;
-			const top = document.getElementById(hash.slice(1))?.getBoundingClientRect().top;
-			if (top !== undefined && top <= line && top > foundTop) {
-				found = link.href;
-				foundTop = top;
-			}
-		}
-		sectionHref = found;
+		scrolled = scrollY > 8;
 	}
 
 	// Scroll events come faster than frames, so check once per frame.
 	function scheduleCheck() {
-		frame ||= requestAnimationFrame(findSectionInView);
+		frame ||= requestAnimationFrame(readScroll);
 	}
 
-	afterNavigate(findSectionInView);
+	afterNavigate(() => {
+		hide();
+		readScroll();
+	});
 </script>
 
-<svelte:window onscroll={scheduleCheck} onresize={scheduleCheck} />
+<svelte:window onscroll={scheduleCheck} />
 
 <svelte:document
 	onpointerdown={closeWhenOutside}
@@ -117,16 +109,52 @@
 	onkeydown={closeOnEscape}
 />
 
-<header class="site-header" {@attach closeOnWideScreen}>
+<header class={['site-header', scrolled && 'scrolled']} {@attach closeOnWideScreen}>
 	<!-- The caller owns the hrefs, so this component cannot call resolve() itself. -->
 	<!-- eslint-disable svelte/no-navigation-without-resolve -->
 	<a class="site-brand" href={homeHref}><Logo /></a>
 	<nav class={['site-nav', open && 'open']} id={navId} aria-label={navLabel} bind:this={nav}>
+		{#each groups as group (group.id)}
+			{@const expanded = openGroup === group.id}
+			<div class="site-nav-group">
+				<button
+					class="site-nav-trigger"
+					type="button"
+					aria-expanded={expanded}
+					aria-controls="{navId}-{group.id}"
+					aria-current={group.current ? 'true' : undefined}
+					onclick={() => (openGroup = expanded ? undefined : group.id)}
+				>
+					{group.label}
+					<Icon name="chevron-down" size={15} />
+				</button>
+				<div class="site-nav-panel" id="{navId}-{group.id}" hidden={!expanded}>
+					<div class="site-nav-intro">
+						<p class="site-nav-heading">{group.label}</p>
+						{#if group.intro}
+							<p class="site-nav-about"><b>{group.intro.title}</b> {group.intro.text}</p>
+						{/if}
+					</div>
+					<ul>
+						{#each group.links as link (link.href)}
+							<li>
+								<!-- A click on the open page goes nowhere, so it closes the sheet itself. -->
+								<a href={link.href} aria-current={link.current ? 'page' : undefined} onclick={hide}>
+									<span>{link.label}</span>
+									{#if link.note}<small>{link.note}</small>{/if}
+								</a>
+							</li>
+						{/each}
+					</ul>
+				</div>
+			</div>
+		{/each}
 		{#each links as link (link.href)}
 			<a
+				class="site-nav-link"
 				href={link.href}
-				aria-current={link.current ? 'page' : link.href === sectionHref ? 'location' : undefined}
-				onclick={(event) => follow(event, link)}
+				aria-current={link.current ? 'page' : undefined}
+				onclick={hide}
 			>
 				{link.label}
 			</a>
@@ -141,7 +169,7 @@
 			aria-expanded={open}
 			aria-controls={navId}
 			aria-label={menuLabel}
-			onclick={() => (open ? hide() : show())}
+			onclick={() => (open ? hide() : showMenu())}
 			bind:this={toggle}
 		>
 			<Icon name={open ? 'close' : 'menu'} size={23} />

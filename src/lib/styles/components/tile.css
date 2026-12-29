@@ -3,20 +3,6 @@
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
 	gap: var(--gutter);
-	margin-top: var(--gutter);
-}
-
-/* Home product tiles, with the link to every project under them at the right. */
-.product-tiles {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-end;
-	gap: var(--space-lg);
-	padding-bottom: var(--section-pad);
-}
-
-.product-tiles > .tiles {
-	align-self: stretch;
 }
 
 .tile {
@@ -27,7 +13,7 @@
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	min-height: clamp(288px, 23.5vw, 540px);
+	min-height: clamp(288px, 27vw, 620px);
 	padding: 2vw;
 	background: var(--accent);
 	color: var(--fg-on-accent);
@@ -128,12 +114,6 @@
 @media (max-width: 700px) {
 	.tiles {
 		grid-template-columns: 1fr 1fr;
-	}
-
-	/* A full-width button is easier to tap. */
-	.product-tiles > .btn {
-		align-self: stretch;
-		width: auto;
 	}
 
 	.tile {

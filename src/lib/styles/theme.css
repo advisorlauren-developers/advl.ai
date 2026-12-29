@@ -13,6 +13,10 @@
 	--bg-muted: var(--gray-100);
 	--bg-elevated: var(--white);
 	--bg-inverse: var(--gray-900);
+	/* Glass lets what scrolls under it show through, blurred, as the header does. */
+	--bg-glass: color-mix(in srgb, var(--white) 62%, transparent);
+	/* The glint of light that crosses a frame still waiting for its picture. */
+	--bg-glint: var(--white);
 
 	--fg: var(--gray-900);
 	--fg-muted: var(--gray-600);
@@ -20,6 +24,7 @@
 
 	--border: var(--gray-300);
 	--border-strong: var(--gray-900);
+	--border-glass: color-mix(in srgb, var(--gray-900) 12%, transparent);
 
 	/* --accent fills shapes; --accent-strong is the readable variant for text. */
 	--accent: var(--orange-500);
@@ -31,6 +36,7 @@
 
 	--shadow-popover: 0 12px 36px rgb(0 0 0 / 0.1);
 	--shadow-panel: 0 18px 22px rgb(0 0 0 / 0.07);
+	--shadow-glass: 0 10px 30px -12px rgb(0 0 0 / 0.18);
 
 	/* Logos keep their brand colors, so their tiles stay light in every theme. */
 	--bg-logo: var(--gray-50);
@@ -44,6 +50,8 @@
 	--bg-muted: var(--gray-800);
 	--bg-elevated: var(--gray-850);
 	--bg-inverse: var(--gray-50);
+	--bg-glass: color-mix(in srgb, var(--gray-950) 66%, transparent);
+	--bg-glint: var(--gray-600);
 
 	--fg: var(--gray-50);
 	--fg-muted: var(--gray-400);
@@ -51,6 +59,7 @@
 
 	--border: var(--gray-700);
 	--border-strong: var(--gray-50);
+	--border-glass: color-mix(in srgb, var(--white) 14%, transparent);
 
 	--accent-strong: var(--orange-400);
 
@@ -59,6 +68,7 @@
 
 	--shadow-popover: 0 12px 36px rgb(0 0 0 / 0.5);
 	--shadow-panel: 0 18px 22px rgb(0 0 0 / 0.4);
+	--shadow-glass: 0 10px 30px -12px rgb(0 0 0 / 0.7);
 }
 
 /* Keep this block in sync with the dark theme above. */
@@ -71,6 +81,8 @@
 		--bg-muted: var(--gray-800);
 		--bg-elevated: var(--gray-850);
 		--bg-inverse: var(--gray-50);
+		--bg-glass: color-mix(in srgb, var(--gray-950) 66%, transparent);
+		--bg-glint: var(--gray-600);
 
 		--fg: var(--gray-50);
 		--fg-muted: var(--gray-400);
@@ -78,6 +90,7 @@
 
 		--border: var(--gray-700);
 		--border-strong: var(--gray-50);
+		--border-glass: color-mix(in srgb, var(--white) 14%, transparent);
 
 		--accent-strong: var(--orange-400);
 
@@ -86,5 +99,6 @@
 
 		--shadow-popover: 0 12px 36px rgb(0 0 0 / 0.5);
 		--shadow-panel: 0 18px 22px rgb(0 0 0 / 0.4);
+		--shadow-glass: 0 10px 30px -12px rgb(0 0 0 / 0.7);
 	}
 }

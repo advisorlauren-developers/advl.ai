@@ -6,7 +6,8 @@
 
 html {
 	scroll-behavior: smooth;
-	scroll-padding-top: var(--space-md);
+	/* A section jumped to stops under the fixed header, not behind it. */
+	scroll-padding-top: var(--header-compact);
 	-webkit-text-size-adjust: 100%;
 }
 

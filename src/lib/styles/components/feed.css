@@ -153,8 +153,8 @@
 
 :root[data-feed-view='simple'] .feed .news-card-body {
 	display: grid;
-	grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
-	gap: 4px 4vw;
+	grid-template-columns: var(--column-lead) minmax(0, 1fr);
+	gap: 4px var(--gutter);
 	align-items: baseline;
 }
 
@@ -169,7 +169,7 @@
 }
 
 :root[data-feed-view='simple'] .feed .news-coverage {
-	margin: 0 0 0 calc((100% - 4vw) * 0.37 + 4vw);
+	margin: 0 0 0 calc(var(--column-lead) + var(--gutter));
 }
 
 :root[data-feed-view='simple'] .feed .news-title {

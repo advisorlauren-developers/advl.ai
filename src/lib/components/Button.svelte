@@ -6,8 +6,11 @@
 
 	type Shared = {
 		size?: 'md' | 'lg';
-		/** `secondary` is an outline that lets a photo or video behind it show through. */
-		variant?: 'secondary';
+		/**
+		 * `accent` is the key action of a block. `secondary` is an outline that lets a photo or
+		 * video behind it show through.
+		 */
+		variant?: 'secondary' | 'accent';
 		/** Fill the width of the container. */
 		block?: boolean;
 		/** Icon shown after the label. */

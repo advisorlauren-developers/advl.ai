@@ -1,41 +1,19 @@
-/* Opening block of a page: optional label row, then the display heading and actions at the bottom. */
+/*
+ * Opening block of a page: an optional label row, the heading with a paragraph and its actions,
+ * and a video across the page's width under them.
+ */
 .hero {
-	position: relative;
-	/* Keeps the video and its shade behind the text, inside the hero. */
-	isolation: isolate;
-	overflow: hidden;
-	display: flex;
-	flex-direction: column;
-	min-height: clamp(450px, 56svh, 820px);
-	padding: var(--page-pad);
-	background: var(--bg-subtle);
-	/* The hero may set its own theme, so it picks up the text color again. */
-	color: var(--fg);
+	padding: clamp(36px, 4.6vw, 96px) var(--page-pad) var(--section-pad);
 }
 
-/* A video hero keeps the size of the photo hero before it, which grew with the photo on wide screens. */
-.hero.video {
-	min-height: max(clamp(450px, 56svh, 820px), 40vw);
-}
-
+/* The video fills the page's width in the shape of its frames, cropped to stay inside one screen. */
 .hero-video {
-	position: absolute;
-	inset: 0;
-	z-index: -2;
 	width: 100%;
-	height: 100%;
+	max-height: calc(100svh - var(--header-compact) - 2 * var(--space-lg));
+	margin-top: clamp(36px, 4.6vw, 96px);
+	aspect-ratio: 16 / 9;
 	object-fit: cover;
-}
-
-/* Shade over the video, darkest behind the text, so it stays readable over bright scenes. */
-.hero.video::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	background:
-		linear-gradient(to top, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.2) 62%),
-		linear-gradient(rgb(0 0 0 / 0.45), transparent 26%);
+	background: var(--bg-muted);
 }
 
 .hero-top {
@@ -43,13 +21,12 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: var(--space-md);
+	margin-bottom: var(--space-xl);
 }
 
 /* The heading and the logo share one grid cell, so its height never changes as they take turns. */
 .hero-body {
 	display: grid;
-	margin-top: auto;
-	padding-top: var(--space-xl);
 }
 
 .hero-text,
@@ -57,22 +34,20 @@
 	grid-area: 1 / 1;
 }
 
-/* A quarter smaller than other display headings, so the video shows around it. */
+/* A sentence, not a few words, so it is smaller than other h1s and fits in a line or two. */
 .hero h1 {
 	margin-bottom: 20px;
-	font-size: calc(var(--text-display) * 0.75);
+	font-size: var(--text-heading);
 	text-wrap: balance;
 }
 
-/* The subtitle is one short phrase, so it keeps to one line wherever it fits. */
 .hero .lede {
-	max-width: 32em;
-	text-wrap: balance;
+	max-width: 34em;
 }
 
 /*
- * The logo is drawn in the text color, so it turns white over the video. It stays hidden unless
- * its turn plays, so visitors who ask for less motion see the heading only.
+ * The logo takes the heading's place. It stays hidden unless its turn plays, so visitors who ask
+ * for less motion see the heading only.
  */
 .hero-logo {
 	align-self: center;
@@ -104,8 +79,8 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: var(--space-sm);
-	margin-top: 18px;
+	gap: var(--space-sm) var(--space-lg);
+	margin-top: var(--space-lg);
 }
 
 /* The opening plays unless the visitor asks for less motion. */
@@ -228,13 +203,9 @@
 }
 
 @media (max-width: 700px) {
-	.hero {
-		min-height: 0;
-	}
-
-	/* On phones the photo stood under the text, so the video hero keeps that height. */
-	.hero.video {
-		min-height: calc(100vw + 160px);
+	/* A wide frame would be a thin strip on a phone, so the video is cropped to a taller one. */
+	.hero-video {
+		aspect-ratio: 4 / 3;
 	}
 
 	.hero-top {
@@ -246,6 +217,6 @@
 	}
 
 	.hero-actions {
-		margin-top: var(--space-xs);
+		margin-top: var(--space-md);
 	}
 }

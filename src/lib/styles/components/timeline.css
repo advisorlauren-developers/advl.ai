@@ -11,8 +11,8 @@
 
 .timeline > li {
 	display: grid;
-	grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
-	gap: var(--space-sm) 4vw;
+	grid-template-columns: var(--column-lead) minmax(0, 1fr);
+	gap: var(--space-sm) var(--gutter);
 	padding: 26px 0;
 	border-top: var(--border-width) solid var(--border);
 }

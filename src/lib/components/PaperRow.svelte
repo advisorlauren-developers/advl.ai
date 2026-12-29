@@ -15,7 +15,7 @@
 -->
 <li class="paper" lang={paper.locale}>
 	<PaperCover
-		label="{kind} / {paper.date.slice(0, 4)}"
+		label="{kind} {paper.date.slice(0, 4)}"
 		topic={paper.topic}
 		tone={paper.tone}
 		seed={paper.slug}

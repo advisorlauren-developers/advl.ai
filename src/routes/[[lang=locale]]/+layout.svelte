@@ -6,76 +6,44 @@
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
-	import {
-		isLocale,
-		languages,
-		localePrefix,
-		setLocale,
-		t,
-		type MessageKey
-	} from '#lib/i18n/index.ts';
+	import { isLocale, languages, localePrefix, setLocale, t } from '#lib/i18n/index.ts';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
-
-	type NavItem = {
-		/** Continues the address of the locale's home page. */
-		path: string;
-		label: MessageKey;
-		/**
-		 * The section of the home page that sums up `path`. On the home page the link scrolls there
-		 * first and opens `path` when clicked again; on `path` itself it leads back there.
-		 */
-		homeSection?: string;
-	};
-
-	/** Header links, in order. */
-	const navItems: NavItem[] = [
-		// The home page hero introduces the company and links to its pages.
-		{ path: '#focus', label: 'nav.company' },
-		{ path: 'products/', label: 'nav.products', homeSection: '#products' },
-		{ path: 'newsroom/', label: 'nav.newsroom', homeSection: '#news' },
-		{ path: 'publications/', label: 'nav.publications', homeSection: '#publications' },
-		{ path: '#contact', label: 'nav.contact' }
-	];
 
 	// Pages are built ahead of time, so this is the year of the last build.
 	const year = new Date().getFullYear();
 
 	let home = $derived(resolve(localePrefix(data.locale)));
-	let onHome = $derived(page.url.pathname === home);
-	let links = $derived(
-		navItems.map(({ path, label, homeSection }) => {
-			const href = `${home}${path}`;
-			// Links to sections of the home page are never current; page links cover their subpages.
-			const current = !path.startsWith('#') && page.url.pathname.startsWith(href);
-			const toSection = homeSection !== undefined && (onHome || current);
-			return {
-				href: toSection ? `${home}${homeSection}` : href,
-				nextHref: toSection && onHome ? href : undefined,
-				label: t(label),
-				current
-			};
-		})
+	/** The open page's path after the locale, such as "physical-ai/edge/". */
+	let path = $derived(page.url.pathname.slice(home.length));
+
+	/** The header's menus, with the one the visitor is in and the open page marked. */
+	let groups = $derived(
+		data.navGroups.map(({ links, also = [], ...group }) => ({
+			...group,
+			links: links.map((link) => ({
+				href: `${home}${link.path}/`,
+				label: link.label,
+				note: link.note,
+				current: path === `${link.path}/`
+			})),
+			current: [...links.map((link) => link.path), ...also].some((item) => path === `${item}/`)
+		}))
 	);
+
+	let contactPage = $derived(`${home}contact/`);
 
 	/** Footer link columns, in order. */
 	let footerGroups = $derived([
 		{
-			title: t('footer.company'),
-			links: [
-				{ href: `${home}products/`, label: t('nav.products') },
-				{ href: `${home}mission/`, label: t('nav.mission') },
-				{ href: `${home}milestones/`, label: t('nav.milestones') },
-				{ href: `${home}team/`, label: t('nav.team') },
-				{ href: `${home}newsroom/`, label: t('nav.newsroom') },
-				{ href: `${home}publications/`, label: t('nav.publications') }
-			]
+			title: t('footer.explore'),
+			links: data.footerLinks.map((link) => ({ href: `${home}${link.path}/`, label: link.label }))
 		},
 		{
 			title: t('footer.contact'),
-			// The email, then the same social accounts as the home contact section. An account without
-			// an address yet shows unlinked.
+			// The email, then the same social accounts as the contact page. An account without an
+			// address yet shows unlinked.
 			links: [
 				{ href: `mailto:${data.company.email}`, label: data.company.email },
 				...data.social.map(({ name, url }) => ({ href: url, label: name, external: true }))
@@ -121,7 +89,15 @@
 
 <a class="skip-link" href="#main">{t('site.skip')}</a>
 
-<SiteHeader homeHref={home} {links} navLabel={t('nav.label')} menuLabel={t('nav.menu')}>
+<SiteHeader
+	homeHref={home}
+	{groups}
+	links={[
+		{ href: contactPage, label: t('contact.label'), current: page.url.pathname === contactPage }
+	]}
+	navLabel={t('nav.label')}
+	menuLabel={t('nav.menu')}
+>
 	{#snippet tools()}
 		<LanguagePicker
 			{languages}

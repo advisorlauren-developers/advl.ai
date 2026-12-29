@@ -1,8 +1,8 @@
 /* Body of a Markdown document: table of contents on the left, text on the right. */
 .article-body {
 	display: grid;
-	grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
-	gap: 4vw;
+	grid-template-columns: var(--column-lead) minmax(0, 1fr);
+	gap: var(--gutter);
 	align-items: start;
 }
 
@@ -27,11 +27,12 @@
 	border-top: 0;
 }
 
-/* Stays in view while the text scrolls past. */
+/* Stays in view under the header while the text scrolls past. The text keeps clear of it. */
 .article-contents {
 	position: sticky;
-	top: var(--space-lg);
-	max-height: calc(100svh - 2 * var(--space-lg));
+	top: calc(var(--header-compact) + var(--space-lg));
+	max-height: calc(100svh - var(--header-compact) - 2 * var(--space-lg));
+	margin-right: 4vw;
 	overflow-y: auto;
 }
 

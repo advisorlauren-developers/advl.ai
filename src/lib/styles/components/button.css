@@ -25,6 +25,12 @@
 	transform: translateX(3px);
 }
 
+/* The key action of a block, in the accent color on any surface. */
+.btn.accent {
+	background: var(--accent);
+	color: var(--fg-on-accent);
+}
+
 /* Outline that lets a photo or video behind it show through, and fills in on hover. */
 .btn.secondary {
 	background: transparent;

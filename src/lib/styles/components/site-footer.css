@@ -1,23 +1,25 @@
 /*
- * Site footer: one row with the company block at the start and the link columns at the end. The
- * company block holds the copyright, company details and legal links. On phones the link columns
- * come first and the company block follows. It shares the page background, so a top border
- * separates it from the content above.
+ * Site footer: one row with the company block in the lead column and the link columns beside it.
+ * The company block holds the copyright, company details and legal links. On phones the link
+ * columns come first and the company block follows. The footer is dark in every theme, so each
+ * page closes on a dark block; a rule along its top sets it apart from a dark section above it.
  */
 .site-footer {
+	position: relative;
 	display: grid;
-	/*
-	 * `--footer-columns` is the number of link columns, set by the component.
-	 * A column is never narrower than its longest line, so the email address
-	 * stays whole; the company block gives up the space.
-	 */
-	grid-template-columns: minmax(0, 1fr) repeat(var(--footer-columns), minmax(max-content, 17%));
-	column-gap: var(--space-lg);
-	margin: var(--gutter) 0 18px;
-	padding: clamp(24px, 2.2vw, 48px) var(--page-pad) clamp(28px, 2.6vw, 56px);
-	border-top: var(--border-width) solid var(--border);
-	background: var(--bg);
+	grid-template-columns: var(--column-lead) minmax(0, 1fr);
+	column-gap: var(--gutter);
+	padding: clamp(40px, 4.4vw, 88px) var(--page-pad) clamp(28px, 2.6vw, 56px);
+	background: var(--bg-subtle);
+	/* The footer sets the dark theme itself, so it picks up that theme's text color again. */
 	color: var(--fg);
+}
+
+.site-footer::before {
+	content: '';
+	position: absolute;
+	inset: 0 var(--page-pad) auto;
+	border-top: var(--border-width) solid var(--border);
 }
 
 .site-footer ul {
@@ -25,17 +27,17 @@
 	list-style: none;
 }
 
-/* Each link column lines up with a column of the footer grid. */
+/* `--footer-columns` is the number of link columns, set by the component. */
 .site-footer-nav {
 	display: grid;
-	grid-row: 1;
-	grid-column: 2 / -1;
-	grid-template-columns: subgrid;
+	grid-area: 1 / 2;
+	grid-template-columns: repeat(var(--footer-columns), minmax(0, 1fr));
+	column-gap: var(--space-lg);
 }
 
 /* Small label above a column of links. */
 .site-footer-heading {
-	margin-bottom: clamp(28px, 3vw, 64px);
+	margin-bottom: clamp(20px, 2vw, 40px);
 	color: var(--fg-muted);
 	font-size: var(--text-sm);
 	font-weight: var(--weight-medium);
@@ -46,10 +48,10 @@
 
 .site-footer-links a,
 .site-footer-links li > span {
-	font-size: clamp(17px, 1.3vw, 26px);
+	font-size: clamp(16px, 1.2vw, 24px);
 	font-weight: var(--weight-medium);
 	letter-spacing: -0.04em;
-	line-height: 1.55;
+	line-height: 1.7;
 }
 
 .site-footer-links a:hover {
@@ -58,8 +60,8 @@
 }
 
 /*
- * The company block, in the space at the start of the row. The copyright lines up with the column
- * headings, and the legal links sit at the bottom, level with the end of the columns.
+ * The company block, in the lead column. The copyright lines up with the column headings, and
+ * the legal links sit at the bottom, level with the end of the columns.
  */
 .site-footer-legal {
 	display: flex;
@@ -95,19 +97,12 @@
 	color: var(--fg);
 }
 
-@media (max-width: 940px) {
-	.site-footer {
-		grid-template-columns: minmax(0, 1fr) repeat(var(--footer-columns), minmax(max-content, 25%));
-		margin-bottom: 2vw;
-	}
-}
-
 /* Everything stacks: the link columns share two columns, and the company block follows them. */
 @media (max-width: 700px) {
 	.site-footer {
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: 48px;
-		padding-block: 28px 36px;
+		padding-block: 36px;
 	}
 
 	.site-footer-nav,

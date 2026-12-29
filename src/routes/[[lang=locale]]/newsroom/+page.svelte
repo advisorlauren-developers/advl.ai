@@ -3,6 +3,7 @@
 	import NewsCard from '#lib/components/NewsCard.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
+	import PageNav from '#lib/components/PageNav.svelte';
 	import type { NewsItem } from '#lib/content/newsroom.server.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import type { PageProps } from './$types';
@@ -29,6 +30,8 @@
 </script>
 
 <PageMeta title={t('newsroom.title')} description={t('newsroom.description')} />
+
+<PageNav nav={data.nav} />
 
 <PageHeader title={t('newsroom.title')} description={t('newsroom.description')} />
 

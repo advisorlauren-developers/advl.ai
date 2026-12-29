@@ -1,0 +1,45 @@
+/* A demo in a frame that nearly fills the screen, under a bar with a button to close it. */
+.demo-dialog {
+	width: 98vw;
+	max-width: none;
+	height: 96dvh;
+	max-height: none;
+	padding: 0;
+	border: var(--border-width) solid var(--border);
+	background: var(--bg);
+	color: var(--fg);
+}
+
+.demo-dialog::backdrop {
+	background: rgb(0 0 0 / 0.86);
+}
+
+.demo-dialog-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-md);
+	height: var(--control-md);
+	padding: 0 var(--space-md);
+}
+
+.demo-dialog-bar button {
+	min-height: var(--control-sm);
+	font-size: var(--text-sm);
+}
+
+.demo-dialog-bar button:hover {
+	color: var(--accent-strong);
+}
+
+.demo-dialog iframe {
+	display: block;
+	width: 100%;
+	height: calc(100% - var(--control-md));
+	border: 0;
+}
+
+/* The page behind an open demo stays where it is. */
+html:has(.demo-dialog[open]) {
+	overflow: hidden;
+}

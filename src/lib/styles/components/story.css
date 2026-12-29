@@ -1,0 +1,53 @@
+/* News and papers in one list of rows: the kind in the lead column, then the title and the date. */
+.stories {
+	padding: 0;
+	border-bottom: var(--border-width) solid var(--border);
+	list-style: none;
+}
+
+.stories li {
+	display: grid;
+	grid-template-columns: var(--column-lead) minmax(0, 1fr) auto;
+	align-items: baseline;
+	gap: var(--space-xs) var(--gutter);
+	padding: 22px 0;
+	border-top: var(--border-width) solid var(--border);
+}
+
+.stories b {
+	color: var(--fg-muted);
+	font: var(--weight-semibold) var(--text-xs) / 1.45 var(--font-mono);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+}
+
+.stories a {
+	font-size: clamp(18px, 1.6vw, 30px);
+	font-weight: var(--weight-semibold);
+	letter-spacing: -0.04em;
+	line-height: 1.35;
+	transition: color var(--transition);
+}
+
+.stories a:hover {
+	color: var(--accent-strong);
+}
+
+.stories time {
+	color: var(--fg-muted);
+	font-size: var(--text-sm);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0;
+	white-space: nowrap;
+}
+
+.section .stories + .link {
+	margin-top: var(--space-lg);
+}
+
+@media (max-width: 700px) {
+	.stories li {
+		grid-template-columns: minmax(0, 1fr);
+		padding: var(--space-md) 0;
+	}
+}

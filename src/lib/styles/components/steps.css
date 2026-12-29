@@ -1,0 +1,50 @@
+/* Steps side by side, each under a rule with a quiet number, a title and a paragraph. */
+.steps {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+	gap: var(--space-xl) clamp(20px, 3vw, 64px);
+	padding: 0;
+	list-style: none;
+	counter-reset: step;
+}
+
+.steps > li {
+	padding-top: var(--space-md);
+	border-top: var(--border-width) solid var(--border-strong);
+	counter-increment: step;
+}
+
+/* The numbers are drawn, so screen readers skip them; the list already has an order. */
+.steps > li::before {
+	content: counter(step, decimal-leading-zero) / '';
+	color: var(--fg-muted);
+	font: var(--text-sm) var(--font-mono);
+	letter-spacing: 0;
+}
+
+.steps h3 {
+	margin: var(--space-lg) 0 var(--space-sm);
+	font-size: clamp(22px, 1.9vw, 38px);
+}
+
+.steps p {
+	max-width: 30em;
+	color: var(--fg-muted);
+}
+
+.steps a {
+	transition: color var(--transition);
+}
+
+.steps a:hover {
+	color: var(--accent-strong);
+}
+
+/* Items that are not steps of one process, such as a product's modules, carry no number. */
+.steps.unnumbered > li::before {
+	content: none;
+}
+
+.steps.unnumbered h3 {
+	margin-top: var(--space-sm);
+}

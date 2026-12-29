@@ -2,6 +2,7 @@
 	import FeedViewPicker from '#lib/components/FeedViewPicker.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
+	import PageNav from '#lib/components/PageNav.svelte';
 	import PaperRow from '#lib/components/PaperRow.svelte';
 	import type { Publication } from '#lib/content/publications.server.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -25,6 +26,8 @@
 </script>
 
 <PageMeta title={t('publications.title')} description={t('publications.description')} />
+
+<PageNav nav={data.nav} />
 
 <PageHeader title={t('publications.title')} description={t('publications.description')} />
 

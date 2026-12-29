@@ -12,7 +12,7 @@
 	import Specimen from '../Specimen.svelte';
 
 	const newsroom = resolve(`${localePrefix(defaultLocale)}newsroom/`);
-	const products = resolve(`${localePrefix(defaultLocale)}products/`);
+	const physicalAi = resolve(`${localePrefix(defaultLocale)}physical-ai/`);
 
 	let language = $state('ko');
 
@@ -30,20 +30,24 @@
 
 <Block
 	title="Button"
-	note="<Button> is a link with href and a button without. The filled button leads; the outline one sits over photos and video."
+	note="<Button> is a link with href and a button without. The filled button leads, the accent one marks the key action of a block, and the outline one sits over photos and video."
 >
 	<div class="ds-specimens">
 		<Specimen name="<Button>" note="--bg-inverse fill">
 			<Button>Contact us</Button>
 			<Button icon="arrow-right">With icon</Button>
 		</Specimen>
-		<Specimen
-			name="<Button size=&quot;lg&quot;>"
-			note="One key action, such as under the product tiles"
-		>
+		<Specimen name="<Button variant=&quot;accent&quot;>" note="The key action of a block">
+			<Button variant="accent">Explore LAUREN Edge</Button>
+		</Specimen>
+		<Specimen name="<Button size=&quot;lg&quot;>" note="One large action that ends a block">
 			<Button size="lg" icon="arrow-right">View all projects</Button>
 		</Specimen>
-		<Specimen name="<Button variant=&quot;secondary&quot;>" note="Over the hero video" tone="photo">
+		<Specimen
+			name="<Button variant=&quot;secondary&quot;>"
+			note="Over a photo or video"
+			tone="photo"
+		>
 			<Button variant="secondary">Mission</Button>
 			<Button variant="secondary">Milestones</Button>
 		</Specimen>
@@ -57,12 +61,30 @@
 </Block>
 
 <Block
-	title="Link"
-	note="<Link> for links that stand alone; plain links in running text use the text variant."
+	title="Select"
+	note=".select with a .field-label over it. The browser draws the arrow and the list, in the theme's color scheme."
 >
 	<div class="ds-specimens">
-		<Specimen name="<Link>" note="Standalone, with an icon">
-			<Link href={products} icon="arrow-right">Products</Link>
+		<Specimen name=".select" note="The subject of an inquiry">
+			<div>
+				<label class="field-label" for="ds-select">Topic</label>
+				<select class="select" id="ds-select">
+					<option>General</option>
+					<option>LAUREN Edge</option>
+					<option>LAUREN AI Ops</option>
+				</select>
+			</div>
+		</Specimen>
+	</div>
+</Block>
+
+<Block
+	title="Link"
+	note="<Link> for links that stand alone, as underlined text; the underline variant, with an arrow, ends a section and leads to a full list. Plain links in running text use the text variant."
+>
+	<div class="ds-specimens">
+		<Specimen name="<Link>" note="Standalone: underlined text">
+			<Link href={physicalAi}>Physical AI</Link>
 		</Specimen>
 		<Specimen name="<Link variant=&quot;underline&quot;>" note="At the end of a section">
 			<Link href={newsroom} variant="underline" icon="arrow-right">See all news</Link>

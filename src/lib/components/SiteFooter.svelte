@@ -42,9 +42,15 @@
 <!--
 	The link columns come first, so they are read before the company details. On wide screens the
 	details move into the space at the start of the row (see site-footer.css). Each link column
-	takes a column of the grid, so the grid needs the column count.
+	takes a column of the grid, so the grid needs the column count. The footer takes the dark
+	theme's colors, whatever theme the page uses.
 -->
-<footer class="site-footer" {id} style:--footer-columns={Math.max(groups.length, 1)}>
+<footer
+	class="site-footer"
+	{id}
+	data-theme="dark"
+	style:--footer-columns={Math.max(groups.length, 1)}
+>
 	<!-- The caller owns the hrefs, so this component cannot call resolve() itself. -->
 	<!-- eslint-disable svelte/no-navigation-without-resolve -->
 	<nav class="site-footer-nav" aria-label={navLabel}>

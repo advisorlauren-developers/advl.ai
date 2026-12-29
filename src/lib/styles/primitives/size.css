@@ -1,6 +1,6 @@
 /*
  * Breakpoints (custom properties cannot be used in media queries):
- *   940px  side rail becomes a top bar
+ *   940px  header menus fold into one sheet
  *   700px  multi-column blocks stack
  *   600px  compact controls
  */
@@ -12,11 +12,13 @@
 	--space-lg: 24px;
 	--space-xl: 40px;
 
-	/* Layout */
-	--page-pad: 3.15vw;
+	/* Layout. Labels take the lead column of a block split in two. The header gets lower on scroll. */
+	--page-pad: 3.35vw;
 	--section-pad: 6vw;
-	--rail: clamp(196px, 16vw, 310px);
 	--gutter: 14px;
+	--column-lead: 33.333%;
+	--header: 84px;
+	--header-compact: 66px;
 
 	/* Control heights. The smallest is also the minimum touch target. */
 	--control-sm: 44px;
@@ -37,6 +39,8 @@
 	:root {
 		--page-pad: 4vw;
 		--gutter: 10px;
+		--header: 68px;
+		--header-compact: 60px;
 	}
 }
 
