@@ -117,9 +117,17 @@
 	color: var(--accent-strong);
 }
 
-/* The menu the visitor is in, and the open page, are heavier. */
+/* Where the visitor is: the menu they are in and the open page are heavier, over a short line. */
 .site-nav [aria-current] {
 	font-weight: var(--weight-heavy);
+}
+
+.site-nav-trigger[aria-current],
+.site-nav-link[aria-current],
+.site-nav-panel a[aria-current] span {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 7px;
 }
 
 .site-nav-panel {
@@ -155,18 +163,6 @@
 	font-size: 13px;
 	font-weight: 400;
 	text-align: right;
-}
-
-/* The open page gets an accent dot before its name. */
-.site-nav-panel a[aria-current] span::before {
-	content: '';
-	display: inline-block;
-	width: 7px;
-	height: 7px;
-	margin-right: 10px;
-	border-radius: 50%;
-	background: var(--accent);
-	vertical-align: 0.12em;
 }
 
 /* The sheet repeats the menu's name only where it has room for a column of its own. */
@@ -263,23 +259,10 @@
 		border-top: 0;
 	}
 
-	/* In the bar the weight stays even, so the menus never shift; a dot marks where the visitor is. */
+	/* In the bar the weight stays even, so the menus never shift; the line alone marks the place. */
 	.site-nav-trigger[aria-current],
 	.site-nav-link[aria-current] {
 		font-weight: inherit;
-	}
-
-	.site-nav-trigger[aria-current]::after,
-	.site-nav-link[aria-current]::after {
-		content: '';
-		position: absolute;
-		bottom: 3px;
-		left: 50%;
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		background: var(--accent);
-		translate: -50% 0;
 	}
 
 	/*
