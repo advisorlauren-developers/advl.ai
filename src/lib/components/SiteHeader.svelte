@@ -27,7 +27,7 @@
 	type Props = {
 		/** Where the logo links to. */
 		homeHref?: string;
-		/** Menus that open a sheet of links under the bar. */
+		/** Menus that open a sheet of links under the bar, on a click or while the mouse is over them. */
 		groups: NavGroup[];
 		/** Plain links after the menus, such as the contact page. */
 		links?: NavLink[];
@@ -47,6 +47,9 @@
 	let open = $state(false);
 	/** The menu whose links show. One at a time. */
 	let openGroup = $state<string>();
+	/** The open menu was asked for with a click, a tap or the keyboard, so it stays when the mouse leaves. */
+	let pinned = false;
+	let hoverTimer: ReturnType<typeof setTimeout> | undefined;
 	let nav: HTMLElement;
 	let toggle: HTMLButtonElement;
 
@@ -54,11 +57,71 @@
 		open = true;
 		// Start at the menu the visitor is in.
 		openGroup = groups.find((group) => group.current)?.id;
+		pinned = true;
 	}
 
 	function hide() {
+		clearTimeout(hoverTimer);
 		open = false;
 		openGroup = undefined;
+		pinned = false;
+	}
+
+	// A click on a menu that the mouse only hovered open keeps it open; the next one closes it.
+	function toggleGroup(id: string) {
+		clearTimeout(hoverTimer);
+		if (openGroup === id && pinned) {
+			openGroup = undefined;
+			pinned = false;
+		} else {
+			openGroup = id;
+			pinned = true;
+		}
+	}
+
+	/** The menus sit in the bar (see site-header.css), where the mouse can open them by hovering. */
+	function hovers(event: PointerEvent) {
+		return event.pointerType === 'mouse' && matchMedia('(min-width: 941px)').matches;
+	}
+
+	function openOnHover(event: PointerEvent, id: string) {
+		if (!hovers(event)) return;
+		// Coming back to the open menu also calls off its closing.
+		clearTimeout(hoverTimer);
+		if (openGroup === id) return;
+
+		const show = () => {
+			openGroup = id;
+			pinned = false;
+		};
+		// From one menu to the next the sheet changes at once. The first waits a moment, so a
+		// pointer that only crosses the bar opens nothing.
+		if (openGroup) show();
+		else hoverTimer = setTimeout(show, 90);
+	}
+
+	function closeAfterHover(event: PointerEvent, id: string) {
+		if (!hovers(event)) return;
+		clearTimeout(hoverTimer);
+		// The pause forgives a pointer that slips off the menu on its way to a link.
+		hoverTimer = setTimeout(() => {
+			if (openGroup === id && !pinned) openGroup = undefined;
+		}, 160);
+	}
+
+	/**
+	 * Lets the mouse open the menu `id` by hovering its group: the button and the sheet inside it.
+	 * The button remains the control; hovering is a shortcut, so the group itself takes no role.
+	 */
+	function hoverOpens(id: string) {
+		return (group: HTMLElement) => {
+			const offEnter = on(group, 'pointerenter', (event) => openOnHover(event, id));
+			const offLeave = on(group, 'pointerleave', (event) => closeAfterHover(event, id));
+			return () => {
+				offEnter();
+				offLeave();
+			};
+		};
 	}
 
 	function closeWhenOutside(event: Event) {
@@ -116,14 +179,15 @@
 	<nav class={['site-nav', open && 'open']} id={navId} aria-label={navLabel} bind:this={nav}>
 		{#each groups as group (group.id)}
 			{@const expanded = openGroup === group.id}
-			<div class="site-nav-group">
+			<!-- The button and the sheet are one hover area: the sheet is inside the group. -->
+			<div class="site-nav-group" {@attach hoverOpens(group.id)}>
 				<button
 					class="site-nav-trigger"
 					type="button"
 					aria-expanded={expanded}
 					aria-controls="{navId}-{group.id}"
 					aria-current={group.current ? 'true' : undefined}
-					onclick={() => (openGroup = expanded ? undefined : group.id)}
+					onclick={() => toggleGroup(group.id)}
 				>
 					{group.label}
 					<Icon name="chevron-down" size={15} />

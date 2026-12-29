@@ -22,11 +22,8 @@ export type NavGroup = {
 	also?: string[];
 };
 
-/** The row of links under the header of an inner page. */
+/** The tabs under the header of an inner page: the page and those beside it. */
 export type PageNav = {
-	/** From the home page down to the page itself. A step without a path is not a link. */
-	trail: { label: string; path?: string }[];
-	/** The page and those beside it. */
 	tabs: (SiteLink & { current: boolean })[];
 };
 
@@ -50,7 +47,7 @@ const fixedLabels: Record<string, string> = {
 const physical = ['physical-ai', 'physical-ai/edge', 'physical-ai/studio', 'physical-ai/command'];
 const secure = ['secure-ai', 'secure-ai/knowledge', 'secure-ai/agent', 'secure-ai/mlops'];
 const company = ['vision', 'milestones', 'team', 'careers'];
-const insights = ['insights', 'publications', 'newsroom'];
+const insights = ['insights', 'newsroom', 'publications'];
 
 /** The name of the page at `path`, in `locale` where it has a translation. */
 export function pageLabel(locale: Locale, path: string): string {
@@ -98,45 +95,28 @@ export function listNavGroups(locale: Locale): NavGroup[] {
 	];
 }
 
-/** Where the page at `path` sits: the way back up, and the pages beside it. */
+/** The pages beside the one at `path`, as tabs. A page with none beside it gets no tabs. */
 export function getPageNav(locale: Locale, path: string): PageNav {
-	const home = { label: translate(locale, 'page.home'), path: '' };
-	const self = { label: pageLabel(locale, path) };
 	const tabs = (paths: string[], labels: Record<string, string> = {}) =>
 		paths.map((item) => ({
 			path: item,
 			label: labels[item] ?? pageLabel(locale, item),
 			current: item === path
 		}));
-	// The top page of a group is the step above its other pages.
-	const under = (root: string) =>
-		path === root ? [] : [{ label: pageLabel(locale, root), path: root }];
 
-	if (physical.includes(path)) {
-		return { trail: [home, ...under('physical-ai'), self], tabs: tabs(physical) };
-	}
-	if (secure.includes(path)) {
-		return { trail: [home, ...under('secure-ai'), self], tabs: tabs(secure) };
-	}
+	if (physical.includes(path)) return { tabs: tabs(physical) };
+	if (secure.includes(path)) return { tabs: tabs(secure) };
 	if (path === 'use-cases' || path.startsWith('use-cases/')) {
-		const isCase = findPage(locale, path) !== undefined;
-		const lists = ['use-cases', ...caseFields.map((field) => `use-cases/${field}`)];
-		return {
-			trail: [home, ...under('use-cases'), self],
-			// A use case shows the other cases; a list shows the industries to narrow it by.
-			tabs: isCase
-				? tabs(listCases(locale).map((page) => page.path))
-				: tabs(lists, { 'use-cases': translate(locale, 'cases.all') })
-		};
+		// The whole list leads either row: a list narrows it by industry, and a use case shows
+		// the other cases after the way back to it.
+		const rest = findPage(locale, path)
+			? listCases(locale).map((page) => page.path)
+			: caseFields.map((field) => `use-cases/${field}`);
+		return { tabs: tabs(['use-cases', ...rest], { 'use-cases': translate(locale, 'cases.all') }) };
 	}
-	if (insights.includes(path)) {
-		return { trail: [home, ...under('insights'), self], tabs: tabs(insights) };
-	}
-	if (company.includes(path)) {
-		// The company pages have no page above them, so the group's name is plain text.
-		return { trail: [home, { label: 'Company' }, self], tabs: tabs(company) };
-	}
-	return { trail: [home, self], tabs: [] };
+	if (insights.includes(path)) return { tabs: tabs(insights) };
+	if (company.includes(path)) return { tabs: tabs(company) };
+	return { tabs: [] };
 }
 
 /** The subjects of the inquiry form with their names in `locale`. */

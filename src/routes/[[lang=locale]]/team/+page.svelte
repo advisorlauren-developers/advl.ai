@@ -1,5 +1,4 @@
 <script lang="ts">
-	import groupPhoto from '#lib/assets/team/group-photo.webp';
 	import Icon from '#lib/components/Icon.svelte';
 	import type { IconName } from '#lib/components/icons.ts';
 	import PageHeader from '#lib/components/PageHeader.svelte';
@@ -21,12 +20,8 @@
 
 <PageNav nav={data.nav} />
 
-<!-- The whole team behind the title, then the leaders with their own portraits. -->
-<PageHeader
-	title={t('team.title')}
-	description={t('team.description')}
-	image={{ src: groupPhoto, alt: t('team.photoAlt'), position: '50% 36%' }}
-/>
+<!-- The title, then the leaders with their own portraits. -->
+<PageHeader title={t('team.title')} description={t('team.description')} />
 
 <div class="section">
 	<h2 class="section-title">{t('team.leadership')}</h2>

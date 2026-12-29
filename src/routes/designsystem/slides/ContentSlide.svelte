@@ -10,13 +10,8 @@
 	import Block from '../Block.svelte';
 	import Specimen from '../Specimen.svelte';
 
-	// A product page's place in the site, as `getPageNav` returns it.
+	// A product page and those beside it, as `getPageNav` returns them.
 	const pageNav = {
-		trail: [
-			{ label: 'Home', path: '' },
-			{ label: 'Physical AI', path: 'physical-ai' },
-			{ label: 'LAUREN Edge' }
-		],
 		tabs: [
 			{ path: 'physical-ai', label: 'Physical AI', current: false },
 			{ path: 'physical-ai/edge', label: 'LAUREN Edge', current: true },
@@ -30,7 +25,7 @@
 
 <Block
 	title="Headers"
-	note="<PageNav> shows the way back up the site and tabs for the pages beside this one. <PageHeader> opens an inner page with a title that ends in an accent dot; it may carry a label, a tagline and buttons, with a picture across the page's width under the text. <Section> wraps each block of a page under a rule, with a small label over its title; its split layout moves the content into the wide column on the right, where a picture fills the column."
+	note="<PageNav> shows tabs for the page and those beside it. <PageHeader> opens an inner page with a title that ends in an accent dot; it may carry a label, a tagline and buttons, with a picture across the page's width under the text. <Section> wraps each block of a page under a rule, with a small label over its title; its split layout moves the content into the wide column on the right, where a picture fills the column."
 >
 	<div class="ds-specimens">
 		<Specimen name="<PageNav nav>" note="Under the site header of an inner page" wide>

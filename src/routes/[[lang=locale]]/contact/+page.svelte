@@ -4,7 +4,6 @@
 	import Inquiry from '#lib/components/Inquiry.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
-	import PageNav from '#lib/components/PageNav.svelte';
 	import Section from '#lib/components/Section.svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import type { PageProps } from './$types';
@@ -21,8 +20,6 @@
 </script>
 
 <PageMeta title={t('contact.label')} description={t('contact.description')} />
-
-<PageNav nav={data.nav} />
 
 <PageHeader
 	label={t('contact.label')}

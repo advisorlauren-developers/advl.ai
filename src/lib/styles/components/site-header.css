@@ -1,7 +1,7 @@
 /*
  * Site header: a bar fixed to the top of every page, with the logo at the start, the menus in
  * the middle and the tools at the end. A menu opens a sheet of links across the page under the
- * bar. Up to 940px the menus fold into one sheet and open inside it, one under the other.
+ * bar, on a click or while the mouse is over it. Up to 940px the menus fold into one sheet and open inside it, one under the other.
  * The bar and the sheets are glass: the page shows through them, blurred.
  */
 .site-header {
@@ -263,6 +263,18 @@
 	.site-nav-trigger[aria-current],
 	.site-nav-link[aria-current] {
 		font-weight: inherit;
+	}
+
+	/*
+	 * Between an open menu's button and its sheet lies the bar's lower edge, which belongs to
+	 * neither. This strip across it is part of the button, so the pointer can go down to the
+	 * sheet without leaving the menu and closing it.
+	 */
+	.site-nav-trigger[aria-expanded='true']::after {
+		content: '';
+		position: absolute;
+		inset: 100% -100vw auto;
+		height: calc((var(--header) - var(--control-sm)) / 2);
 	}
 
 	/*

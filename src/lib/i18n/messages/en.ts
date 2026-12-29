@@ -13,8 +13,6 @@ export default {
 	'nav.menu': 'Menu',
 
 	// Inner pages: where the page sits in the site
-	'page.home': 'Home',
-	'page.breadcrumb': 'Breadcrumb',
 	'page.sections': 'Pages in this section',
 	'page.related': 'Explore',
 

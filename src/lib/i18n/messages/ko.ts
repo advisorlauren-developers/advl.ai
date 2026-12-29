@@ -13,7 +13,6 @@ export default {
 	'nav.menu': '메뉴',
 
 	// Inner pages: where the page sits in the site
-	'page.breadcrumb': '현재 위치',
 	'page.sections': '같은 분류의 페이지',
 	'page.related': '이어 보기',
 

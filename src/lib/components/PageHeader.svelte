@@ -14,16 +14,11 @@
 		actions?: Snippet;
 		/** A picture across the page's width under the text, such as `Media`. */
 		media?: Snippet;
-		/**
-		 * Wide photo under the text, such as a group photo. It is cropped to its frame; `position`
-		 * is the part to keep in view, like CSS object-position.
-		 */
-		image?: { src: string; alt: string; position?: string };
 		/** Extra lines under the title, such as a date. */
 		children?: Snippet;
 	};
 
-	let { label, title, tagline, description, actions, media, image, children }: Props = $props();
+	let { label, title, tagline, description, actions, media, children }: Props = $props();
 
 	// A title that is a whole sentence already ends in its own mark.
 	let closed = $derived(/[.?!]$/.test(title));
@@ -42,13 +37,4 @@
 		{#if actions}<div class="page-header-actions">{@render actions()}</div>{/if}
 	</div>
 	{@render media?.()}
-	{#if image}
-		<img
-			class="page-header-image"
-			src={image.src}
-			alt={image.alt}
-			style:object-position={image.position}
-			fetchpriority="high"
-		/>
-	{/if}
 </header>

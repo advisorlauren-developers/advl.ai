@@ -1,44 +1,9 @@
-/*
- * Under the site header of an inner page: the way back up to the home page, then tabs for the
- * pages beside this one.
- */
-.page-nav {
-	padding: var(--space-md) var(--page-pad) 0;
-}
-
-.breadcrumb {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0 var(--space-sm);
-	padding: 0;
-	color: var(--fg-muted);
-	font-size: 13px;
-	line-height: 1.6;
-	list-style: none;
-}
-
-/* The slashes are drawn, so screen readers skip them. */
-.breadcrumb li + li::before {
-	content: '/' / '';
-	margin-right: var(--space-sm);
-	color: var(--border);
-}
-
-.breadcrumb a:hover {
-	color: var(--fg);
-	text-decoration: underline;
-	text-underline-offset: 4px;
-}
-
-.breadcrumb [aria-current] {
-	color: var(--fg);
-}
-
+/* Tabs under the site header of an inner page: the page and those beside it. */
 .page-tabs {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0 clamp(18px, 2.2vw, 40px);
-	margin-top: var(--space-sm);
+	margin: var(--space-md) var(--page-pad) 0;
 	border-bottom: var(--border-width) solid var(--border);
 }
 
