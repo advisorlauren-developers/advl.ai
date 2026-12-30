@@ -1,0 +1,51 @@
+[
+	{
+		"id": "energy",
+		"area": "physical-ai",
+		"title": "제한된 공간에서 위치 추정",
+		"question": "GPS 신호가 약한 곳에서도 점검 사진이 어느 구간에서 촬영됐는지 어떻게 찾을까요?",
+		"text": "카메라 시각을 LiDAR·관성 센서로 추정한 경로와 맞춰 다시 볼 위치를 좁힙니다.",
+		"example": {
+			"title": "풍력 블레이드 내부 · KTL 현장시험",
+			"text": "시험은 3D 지도 정합성과 임무 성공 여부를 다뤘습니다. 다른 구조물에서는 통로 형상과 센서 구성을 다시 확인합니다."
+		},
+		"products": ["physical-ai/edge", "physical-ai/studio"],
+		"study": "use-cases/blade-inspection"
+	},
+	{
+		"id": "defense",
+		"area": "physical-ai",
+		"title": "움직이는 기준점과의 상대 위치 추정",
+		"question": "기준점이 움직일 때 기체와의 위치 관계를 어떻게 확인할까요?",
+		"text": "기체와 기준점의 위치 변화를 같은 시점에서 비교합니다. 적용 환경에 따라 기준점의 움직임과 관측 조건을 정합니다.",
+		"example": {
+			"title": "함상 이착함 · 개념 검증",
+			"text": "검토 대상은 상대 위치 인식과 임무 소프트웨어의 적용 가능성입니다. 전체 이착함 과정의 운용 성능은 별도 검증이 필요합니다."
+		},
+		"products": ["physical-ai/edge", "physical-ai/studio"]
+	},
+	{
+		"id": "industrial",
+		"area": "physical-ai",
+		"title": "점검 영상 품질 검토",
+		"question": "현장을 떠나기 전에 다시 촬영할 장면을 구분할 수 있을까요?",
+		"text": "영상 품질과 검수자의 판단을 비교해 재촬영 후보를 좁힙니다. 최종 결정은 점검 담당자가 내립니다.",
+		"example": {
+			"title": "설비 점검 영상 · 모델 개발",
+			"text": "판독에 적합한 영상을 구분하는 모델을 개발했습니다. 검수 기준은 설비마다 달라지며 결함 검출 성능은 따로 평가합니다."
+		},
+		"products": ["physical-ai/command", "physical-ai/studio"]
+	},
+	{
+		"id": "internal",
+		"area": "secure-ai",
+		"title": "내부 문서에서 근거 찾기",
+		"question": "폐쇄망에서 찾은 답변을 원문과 함께 확인할 수 있을까요?",
+		"text": "Extract로 문서 항목과 출처를 연결하고 Flow에서 자료 조회와 담당자 검토를 하나의 절차로 구성합니다.",
+		"example": {
+			"title": "기술교범 검토 · 업무 예시",
+			"text": "문서 형식, 접근 권한, 담당자 승인 단계를 고객과 정합니다. 실제 납품 범위는 구축 조건에 따라 달라집니다."
+		},
+		"products": ["secure-ai/extract", "secure-ai/flow"]
+	}
+]

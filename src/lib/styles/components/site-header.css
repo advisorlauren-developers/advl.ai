@@ -85,21 +85,43 @@
 	display: block;
 }
 
-/* A menu's button and a plain link look alike: one row of the sheet each. */
-.site-nav-trigger,
+/* A menu's name and a plain link look alike: one row of the sheet each. */
 .site-nav-link {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 6px;
 	width: 100%;
 	min-height: 52px;
 	letter-spacing: -0.03em;
 	transition: color var(--transition);
 }
 
-.site-nav-group + .site-nav-group,
-.site-nav-link {
+/*
+ * A menu's row. Only the words of its name are the link to its page; the rest of the row, out
+ * to the arrow at its end, is the button that opens its links. A tap that misses the words
+ * then opens the menu and goes nowhere.
+ */
+.site-nav-head {
+	display: flex;
+	align-items: center;
+	transition: color var(--transition);
+}
+
+.site-nav-head .site-nav-link {
+	flex: none;
+	width: auto;
+	padding-right: var(--space-sm);
+}
+
+.site-nav-trigger {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	justify-content: flex-end;
+	height: 52px;
+}
+
+/* Menus and links come in any order, so every row after the first sits under a rule. */
+.site-nav > * + * {
 	border-top: var(--border-width) solid var(--border-glass);
 }
 
@@ -111,8 +133,9 @@
 	rotate: 180deg;
 }
 
-.site-nav-trigger:hover,
-.site-nav-trigger[aria-expanded='true'],
+/* A menu's name and arrow change color together. */
+.site-nav-head:hover,
+.site-nav-head.open,
 .site-nav-link:hover {
 	color: var(--accent-strong);
 }
@@ -122,7 +145,6 @@
 	font-weight: var(--weight-heavy);
 }
 
-.site-nav-trigger[aria-current],
 .site-nav-link[aria-current],
 .site-nav-panel a[aria-current] span {
 	text-decoration: underline;
@@ -168,21 +190,6 @@
 /* The sheet repeats the menu's name only where it has room for a column of its own. */
 .site-nav-heading {
 	display: none;
-}
-
-.site-nav-about {
-	max-width: 44em;
-	padding: 0 0 var(--space-sm) var(--space-md);
-	color: var(--fg-muted);
-	font-size: var(--text-sm);
-	font-weight: 400;
-	line-height: 1.6;
-}
-
-.site-nav-about b {
-	display: block;
-	color: var(--fg);
-	font-weight: var(--weight-semibold);
 }
 
 .site-tools {
@@ -245,29 +252,37 @@
 		box-shadow: none;
 	}
 
-	.site-nav-trigger,
 	.site-nav-link {
-		position: relative;
 		width: auto;
 		min-height: var(--control-sm);
 		padding: 0 12px;
 		white-space: nowrap;
 	}
 
-	.site-nav-group + .site-nav-group,
-	.site-nav-link {
+	/* The arrow sits close to the name, so the two read as one entry of the bar. */
+	.site-nav-head .site-nav-link {
+		padding-right: 2px;
+	}
+
+	.site-nav-trigger {
+		position: relative;
+		flex: none;
+		height: var(--control-sm);
+		padding: 0 10px 0 4px;
+	}
+
+	.site-nav > * + * {
 		border-top: 0;
 	}
 
 	/* In the bar the weight stays even, so the menus never shift; the line alone marks the place. */
-	.site-nav-trigger[aria-current],
 	.site-nav-link[aria-current] {
 		font-weight: inherit;
 	}
 
 	/*
-	 * Between an open menu's button and its sheet lies the bar's lower edge, which belongs to
-	 * neither. This strip across it is part of the button, so the pointer can go down to the
+	 * Between an open menu's row and its sheet lies the bar's lower edge, which belongs to
+	 * neither. This strip across it is part of the arrow, so the pointer can go down to the
 	 * sheet without leaving the menu and closing it.
 	 */
 	.site-nav-trigger[aria-expanded='true']::after {
@@ -305,11 +320,6 @@
 		font-weight: var(--weight-bold);
 		letter-spacing: var(--tracking-heading);
 		line-height: 1.1;
-	}
-
-	.site-nav-about {
-		max-width: 30em;
-		padding: var(--space-md) var(--space-lg) 0 0;
 	}
 
 	.site-nav-panel li + li {

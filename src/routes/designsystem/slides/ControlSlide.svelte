@@ -3,7 +3,6 @@
 	import Button from '#lib/components/Button.svelte';
 	import Disclosure from '#lib/components/Disclosure.svelte';
 	import Icon from '#lib/components/Icon.svelte';
-	import type { IconName } from '#lib/components/icons.ts';
 	import LanguagePicker from '#lib/components/LanguagePicker.svelte';
 	import Link from '#lib/components/Link.svelte';
 	import { languages } from '#lib/i18n/index.ts';
@@ -11,21 +10,13 @@
 	import Block from '../Block.svelte';
 	import Specimen from '../Specimen.svelte';
 
-	const newsroom = resolve(`${localePrefix(defaultLocale)}newsroom/`);
+	const insights = resolve(`${localePrefix(defaultLocale)}insights/`);
 	const physicalAi = resolve(`${localePrefix(defaultLocale)}physical-ai/`);
 
 	let language = $state('ko');
 
 	// The same markup as ThemeToggle. The real one would switch and save the site's theme.
 	let dark = $state(false);
-
-	// The same markup as FeedViewPicker. The real one would save the pick as the newsroom's view.
-	const views: { value: string; label: string; icon: IconName }[] = [
-		{ value: 'grid', label: 'Grid', icon: 'view-grid' },
-		{ value: 'list', label: 'List', icon: 'view-rows' },
-		{ value: 'simple', label: 'Simple list', icon: 'view-list' }
-	];
-	let view = $state('grid');
 </script>
 
 <Block
@@ -71,7 +62,7 @@
 				<select class="select" id="ds-select">
 					<option>General</option>
 					<option>LAUREN Edge</option>
-					<option>LAUREN AI Ops</option>
+					<option>LAUREN Extract</option>
 				</select>
 			</div>
 		</Specimen>
@@ -87,7 +78,7 @@
 			<Link href={physicalAi}>Physical AI</Link>
 		</Specimen>
 		<Specimen name="<Link variant=&quot;underline&quot;>" note="At the end of a section">
-			<Link href={newsroom} variant="underline" icon="arrow-right">See all news</Link>
+			<Link href={insights} variant="underline" icon="arrow-right">All insights</Link>
 		</Specimen>
 		<Specimen
 			name="<Link variant=&quot;display&quot;>"
@@ -100,7 +91,7 @@
 		</Specimen>
 		<Specimen name="<Link variant=&quot;text&quot;>" note="Inside a sentence">
 			<p>
-				Read the latest stories in the <Link href={newsroom} variant="text">newsroom</Link>.
+				Read the latest stories in <Link href={insights} variant="text">Insights</Link>.
 			</p>
 		</Specimen>
 	</div>
@@ -128,21 +119,6 @@
 			>
 				<Icon name={dark ? 'moon' : 'sun'} size={20} />
 			</button>
-		</Specimen>
-		<Specimen name="<FeedViewPicker>" note="Shown with the same markup; picking here saves nothing">
-			<div class="view-switch" role="group" aria-label="View">
-				{#each views as option (option.value)}
-					<button
-						type="button"
-						aria-label={option.label}
-						title={option.label}
-						aria-pressed={view === option.value}
-						onclick={() => (view = option.value)}
-					>
-						<Icon name={option.icon} size={18} />
-					</button>
-				{/each}
-			</div>
 		</Specimen>
 	</div>
 </Block>

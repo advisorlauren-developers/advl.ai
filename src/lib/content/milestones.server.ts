@@ -3,7 +3,7 @@ import { readLocaleFiles, requireText } from './json.server.ts';
 import { pickLocale, requireMatchingTranslations } from './translations.server.ts';
 
 /**
- * A month on the milestones page, from `content/milestones/<locale>.json`.
+ * A month in the milestones of the company page, from `content/milestones/<locale>.json`.
  * Each file is a list of these; the order inside the file does not matter.
  */
 export type Milestone = {

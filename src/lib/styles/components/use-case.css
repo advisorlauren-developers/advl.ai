@@ -1,0 +1,77 @@
+/*
+ * The tasks on the use cases page, two to a row. Each sits under a strong rule: the product
+ * area, the task, the question a customer brings, how we approach it and the products to ask
+ * about. An example closes it under a quiet rule, with the limits of what it showed.
+ */
+/* The tasks carry rules of their own, so their section needs none above the first row. */
+.section:has(> .use-cases) {
+	padding-top: 0;
+}
+
+.section:has(> .use-cases)::before {
+	content: none;
+}
+
+.use-cases {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(48px, 5vw, 104px) clamp(24px, 4vw, 96px);
+	padding: 0;
+	list-style: none;
+}
+
+.use-case {
+	padding-top: var(--space-lg);
+	border-top: var(--border-width) solid var(--border-strong);
+}
+
+.use-case .eyebrow {
+	color: var(--fg-muted);
+}
+
+.use-case h2 {
+	margin: var(--space-md) 0 var(--space-lg);
+	font-size: var(--text-title);
+	letter-spacing: var(--tracking-heading);
+}
+
+.use-case-question {
+	max-width: 28em;
+	font-size: var(--text-lg);
+	font-weight: var(--weight-semibold);
+	line-height: 1.5;
+}
+
+.use-case-text {
+	max-width: 34em;
+	margin-top: var(--space-sm);
+	color: var(--fg-muted);
+}
+
+.use-case .section-links {
+	margin: var(--space-md) 0 var(--space-lg);
+}
+
+.use-case-example {
+	padding-top: var(--space-md);
+	border-top: var(--border-width) solid var(--border);
+}
+
+.use-case-example h3 {
+	font-size: var(--text-md);
+	font-weight: var(--weight-semibold);
+	letter-spacing: var(--tracking-body);
+}
+
+.use-case-example p {
+	max-width: 38em;
+	margin-top: var(--space-xs);
+	color: var(--fg-muted);
+	font-size: var(--text-sm);
+}
+
+@media (max-width: 700px) {
+	.use-cases {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

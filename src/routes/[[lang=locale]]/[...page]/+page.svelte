@@ -1,38 +1,29 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import Button from '#lib/components/Button.svelte';
-	import Link from '#lib/components/Link.svelte';
 	import Media from '#lib/components/Media.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
-	import PageNav from '#lib/components/PageNav.svelte';
+	import PartBody from '#lib/components/PartBody.svelte';
 	import Section from '#lib/components/Section.svelte';
-	import { t } from '#lib/i18n/index.ts';
+	import { pageAddress, partId } from '#lib/content/address.ts';
 	import { localePrefix } from '#lib/i18n/locales.ts';
 	import type { PageProps } from './$types';
 
-	// A product, a module, a use case or a company page. Edit the text in
-	// `content/pages/<locale>.json`; every page there has the same blocks.
+	// A product line or a platform. Edit the text in
+	// `content/pages/<locale>.json`. The page's parts, such as the products of a line, follow its
+	// steps as sections, so the whole line reads on one page.
 	let { data }: PageProps = $props();
 	let detail = $derived(data.detail);
 
 	let home = $derived(resolve(localePrefix(data.locale)));
-	/** Address of the page at `path` in this locale. */
-	const to = (path: string) => `${home}${path}/`;
-	// The contact page reads the subject to preselect from the address.
-	let contactHref = $derived(`${home}contact/?topic=${detail.contact?.topic}`);
+	/** Address of the page or part at `path` in this locale. */
+	const to = (path: string) => `${home}${pageAddress(path)}`;
 </script>
 
 <PageMeta title={detail.name} description={detail.lead} />
 
-<PageNav nav={data.nav} />
-
 {#snippet picture()}
 	<Media image={detail.image} />
-{/snippet}
-
-{#snippet contactButton()}
-	<Button href={contactHref} variant="accent">{detail.contact?.label}</Button>
 {/snippet}
 
 <PageHeader
@@ -41,45 +32,39 @@
 	tagline={detail.tagline}
 	description={detail.lead}
 	media={picture}
-	actions={detail.contact ? contactButton : undefined}
 />
 
-<Section label={detail.flow.label} title={detail.flow.title}>
-	<ol class="steps">
-		{#each detail.flow.steps as step (step.title)}
-			<li>
-				<h3>
-					{#if step.page}
-						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- `to` starts from a resolved address -->
-						<a href={to(step.page)}>{step.title}</a>
-					{:else}
-						{step.title}
-					{/if}
-				</h3>
-				<p>{step.text}</p>
-			</li>
-		{/each}
-	</ol>
-</Section>
-
-<!-- A closer look. Its picture is still to come, so the frame holds the place. -->
-{#if detail.detail}
-	<Section label={detail.detail.label} title={detail.detail.title} layout="split">
-		<p class="body-text">{detail.detail.text}</p>
-		{#if detail.contact}
-			<div class="section-links">
-				<Link href={contactHref}>{detail.contact.label}</Link>
-			</div>
-		{/if}
-		<Media />
+<!-- A page that only introduces its parts has no steps of its own. -->
+{#if detail.flow}
+	<Section label={detail.flow.label} title={detail.flow.title ?? detail.name}>
+		<ol class="steps">
+			{#each detail.flow.steps as step (step.title)}
+				<li>
+					<h3>
+						{#if step.page}
+							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- `to` starts from a resolved address -->
+							<a href={to(step.page)}>{step.title}</a>
+						{:else}
+							{step.title}
+						{/if}
+					</h3>
+					<p>{step.text}</p>
+				</li>
+			{/each}
+		</ol>
 	</Section>
 {/if}
 
-<nav class="section related" aria-label={t('page.related')}>
-	<span class="eyebrow">{t('page.related')}</span>
-	<div class="section-links">
-		{#each data.related as link (link.path)}
-			<Link href={to(link.path)}>{link.label}</Link>
-		{/each}
-	</div>
-</nav>
+<!-- Each part in full, under its name. The header's menu jumps to these sections. -->
+{#each data.parts as part (part.path)}
+	<Section id={partId(part.path)} label={part.label} title={part.name} layout="split">
+		<PartBody {part} />
+	</Section>
+{/each}
+
+<!-- The page closes on a closer look that holds for all of its parts. -->
+{#if detail.detail}
+	<Section label={detail.detail.label} title={detail.detail.title} layout="split">
+		<p class="body-text">{detail.detail.text}</p>
+	</Section>
+{/if}

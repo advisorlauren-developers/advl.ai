@@ -73,7 +73,7 @@
 		<Specimen name="<Eyebrow>" note="Small uppercase label">
 			<div class="ds-stack">
 				<Eyebrow>Product</Eyebrow>
-				<Eyebrow marker>Newsroom</Eyebrow>
+				<Eyebrow marker>Insights</Eyebrow>
 			</div>
 		</Specimen>
 		<Specimen name=".caption" note="Small side note">

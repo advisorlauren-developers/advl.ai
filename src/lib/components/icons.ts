@@ -7,10 +7,6 @@ export const iconPaths = {
 	'chevron-down': 'm6 9 6 6 6-6',
 	menu: 'M2 8h20M2 16h20',
 	close: 'M4 4l16 16M4 20 20 4',
-	// Ways to lay out a list: a grid of cards, rows with a picture, and rows of text alone.
-	'view-grid': 'M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z',
-	'view-rows': 'M3 4h7v6H3zm11 2h7M3 14h7v6H3zm11 2h7',
-	'view-list': 'M4 6h3m4 0h9M4 12h3m4 0h9M4 18h3m4 0h9',
 	// Themes: a sun for light and a crescent moon for dark. Both fill about as much of the box as
 	// the globe beside them, so the icon-only theme switch reads as clearly as the language picker.
 	sun: 'M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0M12 2.5V5m0 14v2.5M2.5 12H5m14 0h2.5M5.28 5.28l1.77 1.77m9.9 9.9 1.77 1.77M5.28 18.72l1.77-1.77m9.9-9.9 1.77-1.77',

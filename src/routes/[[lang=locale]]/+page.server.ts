@@ -18,19 +18,12 @@ function summarize(locale: Locale, path: string) {
 export const load: PageServerLoad = ({ params }) => {
 	const locale = params.lang ?? defaultLocale;
 	// Each id also names the card's own text in the messages, such as `home.physical.edge.text`.
-	const cases = [
-		['energy', 'use-cases/blade-inspection'],
-		['defense', 'use-cases/shipboard-landing'],
-		['industrial', 'use-cases/inspection-image-quality']
-	] as const;
 	return {
 		products: (['edge', 'studio', 'command'] as const).map((id) => ({
 			id,
 			...summarize(locale, `physical-ai/${id}`)
 		})),
-		cases: cases.map(([id, path]) => ({ id, ...summarize(locale, path) })),
-		platform: summarize(locale, 'secure-ai'),
-		modules: (['knowledge', 'agent', 'mlops'] as const).map((id) => ({
+		secureProducts: (['extract', 'flow', 'mlops'] as const).map((id) => ({
 			id,
 			...summarize(locale, `secure-ai/${id}`)
 		})),

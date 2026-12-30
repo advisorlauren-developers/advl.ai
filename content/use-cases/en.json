@@ -1,0 +1,51 @@
+[
+	{
+		"id": "energy",
+		"area": "physical-ai",
+		"title": "Localization in confined spaces",
+		"question": "Where was an inspection frame taken when GPS was unavailable?",
+		"text": "Match image timestamps to the estimated path from LiDAR and inertial data to locate a section for review.",
+		"example": {
+			"title": "Blade interior · KTL field test",
+			"text": "The test covered 3D map consistency and mission success. Check geometry and sensors for each new asset."
+		},
+		"products": ["physical-ai/edge", "physical-ai/studio"],
+		"study": "use-cases/blade-inspection"
+	},
+	{
+		"id": "defense",
+		"area": "physical-ai",
+		"title": "Relative positioning",
+		"question": "How can an aircraft track its position relative to a moving reference?",
+		"text": "Compare platform and reference positions at matching times. Define motion and observation conditions for the intended environment.",
+		"example": {
+			"title": "Shipboard takeoff and landing · Proof of concept",
+			"text": "The study explored relative positioning and software feasibility. Operational performance across a full flight requires separate validation."
+		},
+		"products": ["physical-ai/edge", "physical-ai/studio"]
+	},
+	{
+		"id": "industrial",
+		"area": "physical-ai",
+		"title": "Inspection image quality",
+		"question": "Which frames need another pass before leaving the site?",
+		"text": "Compare image quality with reviewer decisions to flag frames for recapture. An inspector makes the final decision.",
+		"example": {
+			"title": "Asset inspection · Model development",
+			"text": "A model was developed to identify usable footage. Review criteria vary by asset and defect detection is evaluated separately."
+		},
+		"products": ["physical-ai/command", "physical-ai/studio"]
+	},
+	{
+		"id": "internal",
+		"area": "secure-ai",
+		"title": "Source tracing in private documents",
+		"question": "Can reviewers check an answer against its source inside a closed network?",
+		"text": "Link fields to sources with Extract, then connect retrieval and human review in Flow.",
+		"example": {
+			"title": "Technical manual review · Example workflow",
+			"text": "Agree on document formats, permissions and human approvals. Delivery scope depends on deployment requirements."
+		},
+		"products": ["secure-ai/extract", "secure-ai/flow"]
+	}
+]

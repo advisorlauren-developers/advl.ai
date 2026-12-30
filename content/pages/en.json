@@ -26,12 +26,7 @@
 			"label": "Application",
 			"title": "Connecting conditions to results",
 			"text": "Use the aircraft configuration, sensor logs and software version to compare repeated tests."
-		},
-		"contact": {
-			"topic": "edge",
-			"label": "Discuss integration"
-		},
-		"related": ["physical-ai/edge", "physical-ai/studio", "physical-ai/command"]
+		}
 	},
 	"physical-ai/edge": {
 		"name": "LAUREN Edge",
@@ -44,7 +39,6 @@
 			"alt": "A drone flying toward a ship at sea"
 		},
 		"flow": {
-			"label": "LAUREN Edge",
 			"title": "Bring autonomous navigation onboard.",
 			"steps": [
 				{
@@ -62,15 +56,9 @@
 			]
 		},
 		"detail": {
-			"label": "Application",
 			"title": "Before integration",
 			"text": "Review aircraft and controller types, sensor interfaces, compute limits and operating conditions before scoping integration and retests."
-		},
-		"contact": {
-			"topic": "edge",
-			"label": "Discuss integration"
-		},
-		"related": ["use-cases/blade-inspection", "use-cases/shipboard-landing", "physical-ai/studio"]
+		}
 	},
 	"physical-ai/studio": {
 		"name": "LAUREN Studio",
@@ -79,7 +67,6 @@
 		"tagline": "Autonomy Development & Verification",
 		"lead": "Turn a field event into a repeatable test to isolate the effect of a software change.",
 		"flow": {
-			"label": "LAUREN Studio",
 			"title": "Repeat a test under the same conditions.",
 			"steps": [
 				{
@@ -97,15 +84,9 @@
 			]
 		},
 		"detail": {
-			"label": "Application",
 			"title": "Reading a test result",
 			"text": "Connect inputs, expected behavior, observations and thresholds. Distinguish simulated and live results."
-		},
-		"contact": {
-			"topic": "studio",
-			"label": "Discuss verification"
-		},
-		"related": ["publications", "physical-ai/edge"]
+		}
 	},
 	"physical-ai/command": {
 		"name": "LAUREN Command",
@@ -114,7 +95,6 @@
 		"tagline": "Multi-System Mission Operations",
 		"lead": "We design workflows that let operators review equipment status and field records before choosing the next action.",
 		"flow": {
-			"label": "LAUREN Command",
 			"title": "Turn mission results into follow-up decisions.",
 			"steps": [
 				{
@@ -132,43 +112,28 @@
 			]
 		},
 		"detail": {
-			"label": "Application",
 			"title": "Reviewing an inspection",
 			"text": "In a turbine inspection, an operator reviews the footage before deciding whether to revisit a specific section."
-		},
-		"contact": {
-			"topic": "command",
-			"label": "Discuss operations"
-		},
-		"related": [
-			"use-cases/blade-inspection",
-			"use-cases/inspection-image-quality",
-			"physical-ai/edge"
-		]
+		}
 	},
 	"secure-ai": {
-		"name": "LAUREN AI Ops",
+		"name": "Secure AI",
 		"label": "Secure AI",
-		"title": "LAUREN AI Ops",
-		"tagline": "On-Premise Enterprise AI Platform",
-		"lead": "LAUREN AI Ops connects internal data with domain expertise so teams can build and run AI agents and models inside air-gapped environments.",
-		"image": {
-			"file": "ai-ops.webp",
-			"alt": "Scattered document content becomes structured tabular data."
-		},
+		"title": "On-Premise AI",
+		"lead": "Extract data from documents, automate workflows and operate AI models within a closed network.",
 		"flow": {
-			"label": "Three Modules",
-			"title": "Explore the modules",
+			"label": "Three Products",
+			"title": "Explore the products",
 			"steps": [
 				{
-					"title": "Knowledge",
+					"title": "Extract",
 					"text": "Connect extracted fields to source material and domain terms.",
-					"page": "secure-ai/knowledge"
+					"page": "secure-ai/extract"
 				},
 				{
-					"title": "Agent",
+					"title": "Flow",
 					"text": "Configure agents for the organization’s procedures.",
-					"page": "secure-ai/agent"
+					"page": "secure-ai/flow"
 				},
 				{
 					"title": "MLOps",
@@ -181,21 +146,19 @@
 			"label": "Application",
 			"title": "Deployment on customer infrastructure",
 			"text": "Review system permissions, server configuration, connectivity restrictions and update procedures to define deployment and support."
-		},
-		"contact": {
-			"topic": "ai-ops",
-			"label": "Discuss on-premise AI"
-		},
-		"related": ["secure-ai/knowledge", "secure-ai/agent", "secure-ai/mlops"]
+		}
 	},
-	"secure-ai/knowledge": {
-		"name": "Knowledge",
-		"label": "LAUREN AI Ops",
+	"secure-ai/extract": {
+		"name": "LAUREN Extract",
+		"label": "Secure AI",
 		"title": "Trace a data field back to its source.",
-		"tagline": "Data Extractor · Ontology",
-		"lead": "Data Extractor structures technical records. Ontologies and knowledge graphs connect related concepts.",
+		"tagline": "Document & Data Intelligence",
+		"lead": "Extract structures technical records. Ontologies and knowledge graphs connect related concepts.",
+		"image": {
+			"file": "extract.webp",
+			"alt": "Scattered document content becomes structured tabular data."
+		},
 		"flow": {
-			"label": "Knowledge",
 			"title": "Workflow",
 			"steps": [
 				{
@@ -213,59 +176,45 @@
 			]
 		},
 		"detail": {
-			"label": "Application",
 			"title": "Configuration",
 			"text": "Define document formats, target fields, terminology and relationship mapping."
-		},
-		"contact": {
-			"topic": "knowledge",
-			"label": "Discuss documents"
-		},
-		"related": ["use-cases/technical-documents", "secure-ai/agent", "publications"]
+		}
 	},
-	"secure-ai/agent": {
-		"name": "Agent",
-		"label": "LAUREN AI Ops",
-		"title": "Domain agents for specialist tasks",
-		"tagline": "Domain Agent",
-		"lead": "We build agents around domain knowledge, access rules and human approvals.",
+	"secure-ai/flow": {
+		"name": "LAUREN Flow",
+		"label": "Secure AI",
+		"title": "Connect retrieval, analysis and review.",
+		"tagline": "Agentic Workflow & Automation",
+		"lead": "AI agents retrieve authorized sources and prepare results for your workflow. Reviewers check the evidence and decide what happens next.",
 		"flow": {
-			"label": "Agent",
 			"title": "Workflow",
 			"steps": [
 				{
-					"title": "Scope",
-					"text": "Define the questions and expected output."
+					"title": "Request",
+					"text": "Specify inputs, output formats and approvals."
 				},
 				{
-					"title": "Integration",
-					"text": "Limit retrieval to approved sources and systems."
+					"title": "Retrieval and analysis",
+					"text": "Retrieve authorized records and present findings alongside their sources."
 				},
 				{
 					"title": "Review",
-					"text": "Staff review evidence before acting on a result."
+					"text": "Compare results with the source before proceeding."
 				}
 			]
 		},
 		"detail": {
-			"label": "Application",
 			"title": "Human approval",
 			"text": "Specify search scope, output format and which actions require human review."
-		},
-		"contact": {
-			"topic": "agent",
-			"label": "Discuss workflows"
-		},
-		"related": ["secure-ai/knowledge", "use-cases/technical-documents", "secure-ai/mlops"]
+		}
 	},
 	"secure-ai/mlops": {
-		"name": "MLOps",
-		"label": "LAUREN AI Ops",
+		"name": "LAUREN MLOps",
+		"label": "Secure AI",
 		"title": "Evaluate and operate models on internal servers.",
-		"tagline": "On-Premises MLOps",
+		"tagline": "On-Premise MLOps Platform",
 		"lead": "Link model versions to evaluation results and configure inference services for customer infrastructure.",
 		"flow": {
-			"label": "MLOps",
 			"title": "Workflow",
 			"steps": [
 				{
@@ -283,28 +232,20 @@
 			]
 		},
 		"detail": {
-			"label": "Application",
 			"title": "Before changing models",
 			"text": "Check model formats, runtime dependencies, validation data and thresholds before release."
-		},
-		"contact": {
-			"topic": "mlops",
-			"label": "Discuss model operations"
-		},
-		"related": ["secure-ai", "secure-ai/agent", "secure-ai/knowledge"]
+		}
 	},
 	"use-cases/blade-inspection": {
 		"name": "Wind turbine blade inspection",
 		"label": "Energy · Field Study",
 		"title": "Where inside a blade was an image taken?",
 		"lead": "Inspectors need location context to find a section that needs another look.",
-		"field": "energy",
 		"image": {
 			"file": "blade-inspection.webp",
 			"alt": "Drone inspecting a wind turbine at a wind farm"
 		},
 		"flow": {
-			"label": "Case Study",
 			"title": "Challenge and approach",
 			"steps": [
 				{
@@ -322,126 +263,11 @@
 			]
 		},
 		"detail": {
-			"label": "Review",
 			"title": "Evidence",
 			"text": "Match a camera frame to the trajectory at the same instant and compare the indicated location with the structure."
-		},
-		"contact": {
-			"topic": "edge",
-			"label": "Discuss integration"
-		},
-		"related": ["physical-ai/edge", "physical-ai/studio", "physical-ai/command"]
+		}
 	},
-	"use-cases/shipboard-landing": {
-		"name": "Shipboard landing PoC",
-		"label": "Defense · PoC",
-		"title": "Shipboard takeoff and landing",
-		"lead": "A proof of concept examined positioning relative to a moving landing area.",
-		"field": "defense",
-		"image": {
-			"file": "shipboard-landing.webp",
-			"alt": "Drone approaching a ship’s landing deck at sea"
-		},
-		"flow": {
-			"label": "Case Study",
-			"title": "Challenge and approach",
-			"steps": [
-				{
-					"title": "Question",
-					"text": "A moving landing area changes the relative position of the aircraft."
-				},
-				{
-					"title": "Scope",
-					"text": "The study examined relative positioning and the role of mission software."
-				},
-				{
-					"title": "Evidence",
-					"text": "Component tests and full flights require separate evidence."
-				}
-			]
-		},
-		"detail": {
-			"label": "Review",
-			"title": "Evidence",
-			"text": "This is a proof of concept. Applying it to another aircraft requires a review of the configuration and test conditions."
-		},
-		"contact": {
-			"topic": "edge",
-			"label": "Discuss integration"
-		},
-		"related": ["physical-ai/edge", "physical-ai/studio"]
-	},
-	"use-cases/inspection-image-quality": {
-		"name": "Inspection image quality",
-		"label": "Industrial · Model Development",
-		"title": "Identify footage that needs another pass.",
-		"lead": "We developed a model to compare image quality against inspector judgments.",
-		"field": "industrial",
-		"flow": {
-			"label": "Case Study",
-			"title": "Challenge and approach",
-			"steps": [
-				{
-					"title": "Input",
-					"text": "Pair images from different conditions with review records."
-				},
-				{
-					"title": "Criteria",
-					"text": "Compare image quality with the inspection decision."
-				},
-				{
-					"title": "Application",
-					"text": "Inspectors can review candidate frames for recapture."
-				}
-			]
-		},
-		"detail": {
-			"label": "Review",
-			"title": "Evidence",
-			"text": "Compare views of the same asset with inspector decisions. Image quality is evaluated separately from asset condition."
-		},
-		"contact": {
-			"topic": "studio",
-			"label": "Discuss verification"
-		},
-		"related": ["physical-ai/command", "physical-ai/studio"]
-	},
-	"use-cases/technical-documents": {
-		"name": "Technical documents in a closed network",
-		"label": "Secure AI · Workflow Example",
-		"title": "Trace technical information within a closed network.",
-		"lead": "An illustrative workflow for retrieving technical fields with their sources.",
-		"field": "defense",
-		"flow": {
-			"label": "Case Study",
-			"title": "Challenge and approach",
-			"steps": [
-				{
-					"title": "Prepare",
-					"text": "Specify permitted sources and required fields."
-				},
-				{
-					"title": "Apply",
-					"text": "Map related terms and retrieve relevant passages."
-				},
-				{
-					"title": "Review",
-					"text": "The reviewer checks the source before using the result."
-				}
-			]
-		},
-		"detail": {
-			"label": "Review",
-			"title": "Evidence",
-			"text": "A sample document lets reviewers compare an extracted field, its source location and the final decision."
-		},
-		"contact": {
-			"topic": "knowledge",
-			"label": "Discuss documents"
-		},
-		"related": ["secure-ai", "secure-ai/knowledge", "secure-ai/agent"]
-	},
-	"vision": {
+	"company/vision": {
 		"name": "Vision",
 		"label": "Company",
 		"title": "People and unmanned systems working together.",
@@ -463,17 +289,36 @@
 					"text": "Help operators understand outcomes and limitations."
 				}
 			]
-		},
-		"related": ["physical-ai", "milestones", "team"]
+		}
 	},
-	"careers": {
+	"company/team": {
+		"name": "Team",
+		"label": "Team",
+		"title": "Between the lab and the field",
+		"lead": "Integration engineers, developers and field testers work from the same records.",
+		"flow": {
+			"steps": [
+				{
+					"title": "Autonomy",
+					"text": "Connect sensor observations to aircraft behavior."
+				},
+				{
+					"title": "Verification",
+					"text": "Reproduce failures and evaluate revisions."
+				},
+				{
+					"title": "Data and AI",
+					"text": "Integrate domain knowledge and models into secure environments."
+				}
+			]
+		}
+	},
+	"company/careers": {
 		"name": "Careers",
-		"label": "Company",
+		"label": "Careers",
 		"title": "Engineering grounded in fieldwork",
 		"lead": "Meet the engineers working on onboard software, verification and on-premise AI.",
 		"flow": {
-			"label": "Careers",
-			"title": "How we work",
 			"steps": [
 				{
 					"title": "Record",
@@ -492,7 +337,6 @@
 		"contact": {
 			"topic": "careers",
 			"label": "Careers inquiry"
-		},
-		"related": ["team"]
+		}
 	}
 }

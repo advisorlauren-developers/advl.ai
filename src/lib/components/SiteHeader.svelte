@@ -14,32 +14,32 @@
 		current?: boolean;
 	};
 
-	type NavGroup = {
+	/** A menu: its name is a link to its page, and its links jump to that page's sections. */
+	type NavGroup = NavLink & {
 		id: string;
-		label: string;
-		/** A product the whole menu is about, introduced beside its links. */
-		intro?: { title: string; text: string };
 		links: NavLink[];
-		/** The visitor is on one of the menu's pages. */
-		current?: boolean;
 	};
 
 	type Props = {
 		/** Where the logo links to. */
 		homeHref?: string;
-		/** Menus that open a sheet of links under the bar, on a click or while the mouse is over them. */
-		groups: NavGroup[];
-		/** Plain links after the menus, such as the contact page. */
-		links?: NavLink[];
+		/**
+		 * The bar's entries, in order. A menu's name goes to its page; the arrow beside it, or the
+		 * mouse over the menu, opens a sheet of links under the bar. A plain link has no sheet.
+		 */
+		items: (NavGroup | NavLink)[];
 		/** Accessible name of the navigation, such as "Main navigation". */
 		navLabel: string;
-		/** Accessible name of the mobile menu button, such as "Menu". */
+		/** Accessible name of the mobile menu button, such as "Menu". It also names each menu's arrow. */
 		menuLabel: string;
 		/** Controls next to the navigation, such as a language picker or a button. */
 		tools?: Snippet;
 	};
 
-	let { homeHref = '/', groups, links = [], navLabel, menuLabel, tools }: Props = $props();
+	let { homeHref = '/', items, navLabel, menuLabel, tools }: Props = $props();
+
+	/** A menu has links of its own; any other entry is one link. */
+	const isMenu = (item: NavGroup | NavLink): item is NavGroup => 'links' in item;
 
 	const navId = $props.id();
 
@@ -56,7 +56,7 @@
 	function showMenu() {
 		open = true;
 		// Start at the menu the visitor is in.
-		openGroup = groups.find((group) => group.current)?.id;
+		openGroup = items.filter(isMenu).find((menu) => menu.current)?.id;
 		pinned = true;
 	}
 
@@ -177,51 +177,61 @@
 	<!-- eslint-disable svelte/no-navigation-without-resolve -->
 	<a class="site-brand" href={homeHref}><Logo /></a>
 	<nav class={['site-nav', open && 'open']} id={navId} aria-label={navLabel} bind:this={nav}>
-		{#each groups as group (group.id)}
-			{@const expanded = openGroup === group.id}
-			<!-- The button and the sheet are one hover area: the sheet is inside the group. -->
-			<div class="site-nav-group" {@attach hoverOpens(group.id)}>
-				<button
-					class="site-nav-trigger"
-					type="button"
-					aria-expanded={expanded}
-					aria-controls="{navId}-{group.id}"
-					aria-current={group.current ? 'true' : undefined}
-					onclick={() => toggleGroup(group.id)}
-				>
-					{group.label}
-					<Icon name="chevron-down" size={15} />
-				</button>
-				<div class="site-nav-panel" id="{navId}-{group.id}" hidden={!expanded}>
-					<div class="site-nav-intro">
-						<p class="site-nav-heading">{group.label}</p>
-						{#if group.intro}
-							<p class="site-nav-about"><b>{group.intro.title}</b> {group.intro.text}</p>
-						{/if}
+		{#each items as item (item.label)}
+			{#if isMenu(item)}
+				{@const expanded = openGroup === item.id}
+				<!-- The name, the arrow and the sheet are one hover area: the sheet is inside the group. -->
+				<div class="site-nav-group" {@attach hoverOpens(item.id)}>
+					<!-- The name goes to the menu's page. The button beside it, arrow included, opens the sheet. -->
+					<div class={['site-nav-head', expanded && 'open']}>
+						<a
+							class="site-nav-link"
+							href={item.href}
+							aria-current={item.current ? 'page' : undefined}
+							onclick={hide}
+						>
+							{item.label}
+						</a>
+						<button
+							class="site-nav-trigger"
+							type="button"
+							aria-label="{item.label} {menuLabel}"
+							aria-expanded={expanded}
+							aria-controls="{navId}-{item.id}"
+							onclick={() => toggleGroup(item.id)}
+						>
+							<Icon name="chevron-down" size={15} />
+						</button>
 					</div>
-					<ul>
-						{#each group.links as link (link.href)}
-							<li>
-								<!-- A click on the open page goes nowhere, so it closes the sheet itself. -->
-								<a href={link.href} aria-current={link.current ? 'page' : undefined} onclick={hide}>
-									<span>{link.label}</span>
-									{#if link.note}<small>{link.note}</small>{/if}
-								</a>
-							</li>
-						{/each}
-					</ul>
+					<div class="site-nav-panel" id="{navId}-{item.id}" hidden={!expanded}>
+						<p class="site-nav-heading">{item.label}</p>
+						<ul>
+							{#each item.links as link (link.href)}
+								<li>
+									<!-- A click on the open page goes nowhere, so it closes the sheet itself. -->
+									<a
+										href={link.href}
+										aria-current={link.current ? 'page' : undefined}
+										onclick={hide}
+									>
+										<span>{link.label}</span>
+										{#if link.note}<small>{link.note}</small>{/if}
+									</a>
+								</li>
+							{/each}
+						</ul>
+					</div>
 				</div>
-			</div>
-		{/each}
-		{#each links as link (link.href)}
-			<a
-				class="site-nav-link"
-				href={link.href}
-				aria-current={link.current ? 'page' : undefined}
-				onclick={hide}
-			>
-				{link.label}
-			</a>
+			{:else}
+				<a
+					class="site-nav-link"
+					href={item.href}
+					aria-current={item.current ? 'page' : undefined}
+					onclick={hide}
+				>
+					{item.label}
+				</a>
+			{/if}
 		{/each}
 	</nav>
 	<!-- eslint-enable svelte/no-navigation-without-resolve -->

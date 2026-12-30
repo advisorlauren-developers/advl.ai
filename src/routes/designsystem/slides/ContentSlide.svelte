@@ -4,20 +4,10 @@
 	import Media from '#lib/components/Media.svelte';
 	import NumberedItem from '#lib/components/NumberedItem.svelte';
 	import PageHeader from '#lib/components/PageHeader.svelte';
-	import PageNav from '#lib/components/PageNav.svelte';
 	import Section from '#lib/components/Section.svelte';
 	import Typewriter from '#lib/components/Typewriter.svelte';
 	import Block from '../Block.svelte';
 	import Specimen from '../Specimen.svelte';
-
-	// A product page and those beside it, as `getPageNav` returns them.
-	const pageNav = {
-		tabs: [
-			{ path: 'physical-ai', label: 'Physical AI', current: false },
-			{ path: 'physical-ai/edge', label: 'LAUREN Edge', current: true },
-			{ path: 'physical-ai/studio', label: 'LAUREN Studio', current: false }
-		]
-	};
 
 	// Typing plays once as it appears, so a new key types it again.
 	let typing = $state(0);
@@ -25,16 +15,13 @@
 
 <Block
 	title="Headers"
-	note="<PageNav> shows tabs for the page and those beside it. <PageHeader> opens an inner page with a title that ends in an accent dot; it may carry a label, a tagline and buttons, with a picture across the page's width under the text. <Section> wraps each block of a page under a rule, with a small label over its title; its split layout moves the content into the wide column on the right, where a picture fills the column."
+	note="<PageHeader> opens an inner page with a title that ends in an accent dot; it may carry a label, a tagline and buttons, with a picture across the page's width under the text. <Section> wraps each block of a page under a rule, with a small label over its title; its split layout moves the content into the wide column on the right, where a picture fills the column."
 >
 	<div class="ds-specimens">
-		<Specimen name="<PageNav nav>" note="Under the site header of an inner page" wide>
-			<PageNav nav={pageNav} />
-		</Specimen>
 		<Specimen name="<PageHeader>" wide>
 			<PageHeader
-				title="Newsroom"
-				description="News and press coverage of Advisor Lauren’s drone and AI work."
+				title="Insights"
+				description="Weekly perspectives on field data and engineering validation."
 			/>
 		</Specimen>
 		<Specimen
@@ -43,7 +30,7 @@
 			wide
 		>
 			<div class="ds-stack">
-				<Section label="Newsroom" title="Latest news" tone="subtle">
+				<Section label="Insights" title="Latest insights" tone="subtle">
 					<p class="body-text">
 						A section takes the page’s padding and puts its title under a label.
 					</p>

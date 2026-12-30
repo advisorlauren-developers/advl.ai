@@ -38,7 +38,7 @@
 				<div style:display="flex" style:gap="18px" style:align-items="center">
 					<Icon name="arrow-right" {size} />
 					<Icon name="globe" {size} />
-					<Icon name="view-grid" {size} />
+					<Icon name="menu" {size} />
 					<Icon name="google-scholar" {size} />
 				</div>
 			</div>

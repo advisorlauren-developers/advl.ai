@@ -6,7 +6,7 @@ export type Locale = (typeof locales)[number];
 /** Locales to fall back to, highest priority first. */
 export const fallbackLocales = ['en', 'ko'] as const satisfies readonly Locale[];
 
-/** Its pages have no address prefix: `/newsroom/` is English and `/ko/newsroom/` is Korean. */
+/** Its pages have no address prefix: `/insights/` is English and `/ko/insights/` is Korean. */
 export const defaultLocale: Locale = fallbackLocales[0];
 
 /** How each locale is shown to visitors, written in its own language. */

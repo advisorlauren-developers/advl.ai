@@ -1,5 +1,4 @@
 import type { Locale } from '#lib/i18n/locales.ts';
-import { caseFields, isCaseField, type CaseField } from './fields.ts';
 import { readLocaleFiles, requireText } from './json.server.ts';
 import { pickLocale, requireMatchingTranslations } from './translations.server.ts';
 
@@ -9,47 +8,49 @@ export const contactTopics = [
 	'edge',
 	'studio',
 	'command',
-	'ai-ops',
-	'knowledge',
-	'agent',
+	'extract',
+	'flow',
 	'mlops',
+	'secure-ai',
 	'careers'
 ] as const;
 export type ContactTopic = (typeof contactTopics)[number];
 
 /**
- * One page built from `content/pages/<locale>.json`: a product, a module, a use case or a
- * company page. The file is an object keyed by each page's path after the locale, such as
- * "physical-ai/edge". Every page has the same blocks, in this order: an intro, three steps, an
- * optional closer look, and links to related pages.
+ * One entry of `content/pages/<locale>.json`: a product, a case study or a company page. The
+ * file is an object keyed by path. A path of one step, such as "physical-ai", is a page at that
+ * address. A path of two steps, such as "physical-ai/edge", is a part of the page
+ * at its first step: it has no address of its own and shows in full as a section of that page.
+ * Every entry has the same blocks, in this order: an intro, optional steps and an optional
+ * closer look.
  */
 export type DetailPage = {
-	/** Path after the locale, without slashes at the ends. */
+	/** One or two steps, without slashes at the ends. */
 	path: string;
-	/** Short name in menus, tabs and links, such as "LAUREN Edge". */
+	/** Short name in menus and links, such as "LAUREN Edge". It heads a part's section. */
 	name: string;
-	/** Small label above the title. */
+	/** Small label above the title, or above a part's name. */
 	label: string;
+	/** A page's heading. A part shows it under its name, unless the two are the same. */
 	title: string;
 	/** A line under the title, such as "Onboard Mission Autonomy". */
 	tagline?: string;
 	lead: string;
-	/** Set on use cases only. */
-	field?: CaseField;
 	/** Picture beside the intro, from `content/pages/images/`. Without one a blank frame shows. */
 	image?: { src: string; alt: string };
-	flow: {
-		label: string;
-		title: string;
-		/** `page` is the path of a page that covers the step in full. */
+	/** The steps. A page that only introduces its parts has none. */
+	flow?: {
+		/** Small label above the block's title. A page shows it; a part has none. */
+		label?: string;
+		/** Left out where the steps follow the intro directly, as in a section of the company page. */
+		title?: string;
+		/** `page` is the path of a page or part that covers the step in full. */
 		steps: { title: string; text: string; page?: string }[];
 	};
-	/** A closer look under the steps, with a blank frame for a picture that is still to come. */
-	detail?: { label: string; title: string; text: string };
-	/** The contact button: the inquiry subject it preselects, and its label. */
+	/** A closer look. A page closes on it, after its parts; a part shows it under its steps. */
+	detail?: { label?: string; title: string; text: string };
+	/** A contact button, as under careers: the inquiry subject it preselects, and its label. */
 	contact?: { topic: ContactTopic; label: string };
-	/** Paths of the pages linked at the end. */
-	related: string[];
 };
 
 // Bundled at build time, so nothing reads the file system at runtime.
@@ -72,12 +73,10 @@ requireMatchingTranslations('content/pages', pagesByLocale, (pages) =>
 		.map((page) =>
 			[
 				page.path,
-				page.field ?? '-',
 				page.image?.src ?? '-',
-				page.flow.steps.map((step) => step.page ?? '-').join('+'),
+				page.flow?.steps.map((step) => step.page ?? '-').join('+') ?? '-',
 				page.detail ? 'detail' : '-',
-				page.contact?.topic ?? '-',
-				page.related.join('+')
+				page.contact?.topic ?? '-'
 			].join(' ')
 		)
 		.join('\n')
@@ -85,24 +84,27 @@ requireMatchingTranslations('content/pages', pagesByLocale, (pages) =>
 
 /** Check the shape of one file, so a typo stops the build instead of showing a broken page. */
 function readPages(file: string, data: unknown): DetailPage[] {
-	return Object.entries((data ?? {}) as Record<string, unknown>).map(([path, value]) =>
+	const pages = Object.entries((data ?? {}) as Record<string, unknown>).map(([path, value]) =>
 		readPage(`${file}: "${path}"`, path, value)
 	);
+
+	// A step may link to the entry that covers it in full, which has to be in the file.
+	const paths = new Set(pages.map((page) => page.path));
+	for (const page of pages) {
+		const missing = page.flow?.steps.find((step) => step.page && !paths.has(step.page));
+		if (missing) throw new Error(`${file}: "${page.path}" links a step to "${missing.page}"`);
+	}
+	return pages;
 }
 
 function readPage(where: string, path: string, data: unknown): DetailPage {
-	if (!/^[a-z0-9-]+(\/[a-z0-9-]+)*$/.test(path)) {
-		throw new Error(`${where}: name the page with lowercase letters, digits, hyphens and slashes`);
+	if (!/^[a-z0-9-]+(\/[a-z0-9-]+)?$/.test(path)) {
+		throw new Error(
+			`${where}: name a page, or a part as "page/part", with lowercase letters, digits and hyphens`
+		);
 	}
-	const { name, label, title, tagline, lead, field, image, flow, detail, contact, related } =
-		(data ?? {}) as Record<string, unknown>;
-
-	if (field !== undefined && !isCaseField(field)) {
-		throw new Error(`${where}: "field" is one of ${caseFields.join(', ')}`);
-	}
-	if (!Array.isArray(related) || related.some((item) => typeof item !== 'string')) {
-		throw new Error(`${where}: "related" needs a list of page paths`);
-	}
+	const { name, label, title, tagline, lead, image, flow, detail, contact } = (data ??
+		{}) as Record<string, unknown>;
 
 	return {
 		path,
@@ -111,12 +113,10 @@ function readPage(where: string, path: string, data: unknown): DetailPage {
 		title: requireText(title, `${where}: "title"`),
 		tagline: optionalText(tagline, `${where}: "tagline"`),
 		lead: requireText(lead, `${where}: "lead"`),
-		field,
 		image: image === undefined ? undefined : readImage(`${where}: "image"`, image),
-		flow: readFlow(`${where}: "flow"`, flow),
+		flow: flow === undefined ? undefined : readFlow(`${where}: "flow"`, flow),
 		detail: detail === undefined ? undefined : readDetail(`${where}: "detail"`, detail),
-		contact: contact === undefined ? undefined : readContact(`${where}: "contact"`, contact),
-		related: related as string[]
+		contact: contact === undefined ? undefined : readContact(`${where}: "contact"`, contact)
 	};
 }
 
@@ -131,14 +131,14 @@ function readImage(where: string, data: unknown): NonNullable<DetailPage['image'
 	return { src, alt: requireText(alt, `${where}: "alt"`) };
 }
 
-function readFlow(where: string, data: unknown): DetailPage['flow'] {
+function readFlow(where: string, data: unknown): NonNullable<DetailPage['flow']> {
 	const { label, title, steps } = (data ?? {}) as Record<string, unknown>;
 	if (!Array.isArray(steps) || steps.length === 0) {
 		throw new Error(`${where}: "steps" needs a list of one or more steps`);
 	}
 	return {
-		label: requireText(label, `${where}: "label"`),
-		title: requireText(title, `${where}: "title"`),
+		label: optionalText(label, `${where}: "label"`),
+		title: optionalText(title, `${where}: "title"`),
 		steps: steps.map((step: Record<string, unknown>, index) => ({
 			title: requireText(step?.title, `${where}: step ${index + 1} "title"`),
 			text: requireText(step?.text, `${where}: step ${index + 1} "text"`),
@@ -150,7 +150,7 @@ function readFlow(where: string, data: unknown): DetailPage['flow'] {
 function readDetail(where: string, data: unknown): NonNullable<DetailPage['detail']> {
 	const { label, title, text } = (data ?? {}) as Record<string, unknown>;
 	return {
-		label: requireText(label, `${where}: "label"`),
+		label: optionalText(label, `${where}: "label"`),
 		title: requireText(title, `${where}: "title"`),
 		text: requireText(text, `${where}: "text"`)
 	};
@@ -164,19 +164,19 @@ function readContact(where: string, data: unknown): NonNullable<DetailPage['cont
 	return { topic: topic as ContactTopic, label: requireText(label, `${where}: "label"`) };
 }
 
-/** Every page in `locale`, in the file's order, falling back to another locale's file. */
+/** Every page and part in `locale`, in the file's order, falling back to another locale's file. */
 export function listPages(locale: Locale): DetailPage[] {
 	const pages = pickLocale(pagesByLocale, locale);
 	if (!pages) throw new Error('content/pages has no <locale>.json file');
 	return pages;
 }
 
-/** The page at `path` in `locale`, if the file has one. */
+/** The page or part at `path` in `locale`, if the file has one. */
 export function findPage(locale: Locale, path: string): DetailPage | undefined {
 	return listPages(locale).find((page) => page.path === path);
 }
 
-/** The use cases in `locale`, in the file's order. */
-export function listCases(locale: Locale): DetailPage[] {
-	return listPages(locale).filter((page) => page.field !== undefined);
+/** The parts of the page at `path` in `locale`, in the file's order. */
+export function listParts(locale: Locale, path: string): DetailPage[] {
+	return listPages(locale).filter((page) => page.path.startsWith(`${path}/`));
 }

@@ -28,19 +28,6 @@
 			})();
 		</script>
 		<script>
-			// Lay out the newsroom or publications list in the view last picked on that page before it
-			// shows, so it does not jump from the page's own layout. Keep the key, page names and view
-			// names in step with src/lib/components/FeedViewPicker.svelte.
-			try {
-				const page = /\/(newsroom|publications)\/$/.exec(location.pathname)?.[1];
-				const view = page && localStorage.getItem(`feed-view:${page}`);
-				if (['grid', 'list', 'simple'].includes(view))
-					document.documentElement.dataset.feedView = view;
-			} catch {
-				// Storage can be blocked; each page shows its own layout.
-			}
-		</script>
-		<script>
 			// The page follows the device's light or dark setting (data-theme="system" above) until a
 			// visitor picks one with the theme switch, which saves it in a cookie. Apply that choice
 			// before the page paints, so it does not show the other theme first. Keep the cookie name

@@ -5,7 +5,7 @@ import { listPublications } from './publications.server.ts';
 
 /** A press article or a paper as one row of the insights list. Both link to their source. */
 export type Story = {
-	/** The page that lists stories of this kind. */
+	/** Named after the folder in `content/` the story comes from. */
 	kind: 'newsroom' | 'publications';
 	slug: string;
 	/** Language of the title. Differs from the requested locale after a fallback. */

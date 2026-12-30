@@ -41,7 +41,7 @@ export const slides = [
 	{
 		id: 'cards',
 		title: 'Cards & tiles',
-		summary: 'Tiles, news cards, papers and partner logos, filled with the site’s real content.'
+		summary: 'Tiles and partner logos, filled with the site’s real content.'
 	},
 	{
 		id: 'patterns',

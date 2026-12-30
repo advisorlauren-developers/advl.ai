@@ -84,12 +84,34 @@
 	gap: var(--space-md);
 }
 
-/* The view switch holds icons; here its buttons hold words. */
+/* The theme switch: a few buttons in one frame; the pressed one is the current theme. */
+.ds-theme {
+	display: flex;
+	gap: 2px;
+	padding: 3px;
+	border: var(--border-width) solid var(--border);
+	border-radius: var(--radius-md);
+}
+
 .ds-theme button {
-	width: auto;
+	height: 36px;
 	padding: 0 10px;
+	border-radius: var(--radius-sm);
+	color: var(--fg-muted);
 	font-size: var(--text-sm);
 	font-weight: var(--weight-medium);
+	transition:
+		color var(--transition),
+		background var(--transition);
+}
+
+.ds-theme button:hover {
+	color: var(--fg);
+}
+
+.ds-theme button[aria-pressed='true'] {
+	background: var(--bg-muted);
+	color: var(--fg);
 }
 
 .ds-pager {
@@ -611,14 +633,6 @@
 .ds-logos img {
 	width: 96px;
 	height: 96px;
-}
-
-/* Cards: papers' drawn covers in each tone. */
-.ds-covers {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-	gap: var(--gutter);
-	width: 100%;
 }
 
 @media (max-width: 940px) {

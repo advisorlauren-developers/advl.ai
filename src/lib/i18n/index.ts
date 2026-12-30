@@ -39,7 +39,7 @@ export function formatDate(date: string): string {
 	});
 }
 
-/** Path of the current page in `locale`, such as "ko/newsroom/". Pass it to `resolve`. */
+/** Path of the current page in `locale`, such as "ko/insights/". Pass it to `resolve`. */
 export function pathInLocale(locale: Locale) {
 	// Take the base path and the current locale's prefix off the address and put the new prefix on.
 	const current = resolve(localePrefix(currentLocale()));

@@ -4,8 +4,8 @@ import { parseMarkdown, readContentPath } from './markdown.server.ts';
 import { pickLocale, requireMatchingTranslations } from './translations.server.ts';
 
 /**
- * One press article on the newsroom page, from `content/newsroom/<slug>/`. It links to the original
- * article. Each folder holds `cover.jpg` and an `<locale>.md` file per language, all front matter:
+ * One press article in the insights list, from `content/newsroom/<slug>/`. It links to the
+ * original article. Each folder holds an `<locale>.md` file per language, all front matter:
  *
  *     title: Renewable energy inspection model unveiled with KOSPO
  *     date: 2026-02-27
@@ -16,7 +16,8 @@ import { pickLocale, requireMatchingTranslations } from './translations.server.t
  *         link: https://www.newsis.com/view/NISX20260227_0003529420
  *
  * `coverage` is optional and may list any number of articles. Papers live apart, in
- * `content/publications/`.
+ * `content/publications/`. A folder may also hold the `cover.jpg` that the newsroom cards once
+ * showed; nothing reads it now, so it is not built into the site.
  */
 export type NewsItem = {
 	slug: string;
@@ -27,12 +28,10 @@ export type NewsItem = {
 	date: string;
 	/** Name of the outlet. */
 	source: string;
-	/** Leads the newsroom as a wide card. Without one, the newest item does. */
+	/** Marks the story to lead with, where a list has a lead. */
 	featured: boolean;
 	/** Address of the original article. */
 	link: string;
-	/** Address of the built cover photo. */
-	cover: string;
 	/** Other outlets' articles on the same news, from the `coverage` list in the front matter. */
 	coverage: { source: string; link: string }[];
 };
@@ -41,12 +40,6 @@ export type NewsItem = {
 const files = import.meta.glob<string>('/content/newsroom/*/*.md', {
 	eager: true,
 	query: '?raw',
-	import: 'default'
-});
-
-// Imported as assets, so the build copies each cover and returns its address.
-const covers = import.meta.glob<string>('/content/newsroom/*/cover.jpg', {
-	eager: true,
 	import: 'default'
 });
 
@@ -94,9 +87,6 @@ function parseItem(path: string, slug: string, locale: Locale, source: string): 
 		throw new Error(`${path}: list other outlets' articles under coverage in the front matter`);
 	}
 
-	const cover = covers[`/content/newsroom/${slug}/cover.jpg`];
-	if (!cover) throw new Error(`${path}: add the article's photo next to it as cover.jpg`);
-
 	const coverage = (lists.coverage ?? []).map((entry, index) => {
 		if (!entry.source || !entry.link) {
 			throw new Error(`${path}: coverage entry ${index + 1} needs a source and a link`);
@@ -117,7 +107,6 @@ function parseItem(path: string, slug: string, locale: Locale, source: string): 
 		source: fields.source,
 		featured: fields.featured === 'true',
 		link,
-		cover,
 		coverage
 	};
 }

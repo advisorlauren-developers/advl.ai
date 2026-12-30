@@ -3,6 +3,8 @@
 	import Eyebrow from './Eyebrow.svelte';
 
 	type Props = {
+		/** Names the block, where a link elsewhere jumps to it as to a section. */
+		id?: string;
 		/** Small label above the title, such as the part of the site the page is in. */
 		label?: string;
 		title: string;
@@ -10,21 +12,19 @@
 		tagline?: string;
 		/** Short paragraph under the title. */
 		description?: string;
-		/** Buttons or links under the text. */
-		actions?: Snippet;
 		/** A picture across the page's width under the text, such as `Media`. */
 		media?: Snippet;
 		/** Extra lines under the title, such as a date. */
 		children?: Snippet;
 	};
 
-	let { label, title, tagline, description, actions, media, children }: Props = $props();
+	let { id, label, title, tagline, description, media, children }: Props = $props();
 
 	// A title that is a whole sentence already ends in its own mark.
 	let closed = $derived(/[.?!]$/.test(title));
 </script>
 
-<header class="page-header">
+<header class="page-header" {id}>
 	<div class="page-header-text">
 		{#if label}<Eyebrow>{label}</Eyebrow>{/if}
 		<!-- The accent dot is decoration, so screen readers skip it. -->
@@ -34,7 +34,6 @@
 		{#if tagline}<p class="page-header-tagline">{tagline}</p>{/if}
 		{#if description}<p class="page-header-lede">{description}</p>{/if}
 		{@render children?.()}
-		{#if actions}<div class="page-header-actions">{@render actions()}</div>{/if}
 	</div>
 	{@render media?.()}
 </header>

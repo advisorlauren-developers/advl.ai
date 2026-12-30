@@ -1,0 +1,30 @@
+/*
+ * A part of a page shown in full as one of its sections: a product or a case study. The heading
+ * above it is the part's name; these are the blocks under that heading.
+ */
+
+/* The part's own headline, where it says more than the name. */
+.part-statement {
+	max-width: 24em;
+	margin-bottom: var(--space-md);
+	font-size: clamp(22px, 2vw, 42px);
+	font-weight: var(--weight-bold);
+	letter-spacing: var(--tracking-heading);
+	line-height: 1.25;
+	text-wrap: balance;
+}
+
+.part > .media {
+	margin-top: var(--space-xl);
+}
+
+/* The title of a block inside the part: its steps, then a closer look. */
+.part-title {
+	margin: clamp(40px, 4.2vw, 84px) 0 var(--space-lg);
+	font-size: clamp(21px, 1.75vw, 36px);
+}
+
+/* A step's title stays smaller than the title of its block. */
+.part .steps h4 {
+	font-size: clamp(19px, 1.45vw, 28px);
+}

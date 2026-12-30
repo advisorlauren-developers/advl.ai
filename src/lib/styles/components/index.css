@@ -11,15 +11,13 @@
 @import './typewriter.css';
 @import './section.css';
 @import './page-header.css';
-@import './page-nav.css';
 @import './card.css';
 @import './steps.css';
-@import './case.css';
+@import './use-case.css';
+@import './part.css';
 @import './story.css';
 @import './demo.css';
 @import './article.css';
-@import './news.css';
-@import './feed.css';
 @import './person.css';
 @import './timeline.css';
 @import './contact.css';

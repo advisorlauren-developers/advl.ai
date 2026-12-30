@@ -26,6 +26,7 @@ body {
 h1,
 h2,
 h3,
+h4,
 p,
 figure,
 ul {
@@ -34,7 +35,8 @@ ul {
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
 	font-weight: var(--weight-bold);
 	letter-spacing: var(--tracking-heading);
 	line-height: 1.18;

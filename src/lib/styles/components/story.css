@@ -45,6 +45,36 @@
 	margin-top: var(--space-lg);
 }
 
+/* Buttons over the list that narrow it to one kind; the pressed one is the current choice. */
+.story-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-sm);
+	margin-bottom: var(--space-lg);
+}
+
+.story-filters button {
+	min-height: var(--control-sm);
+	padding: 0 var(--space-md);
+	box-shadow: inset 0 0 0 var(--border-width) var(--border);
+	color: var(--fg-muted);
+	font-size: var(--text-sm);
+	font-weight: var(--weight-semibold);
+	transition:
+		background-color var(--transition),
+		color var(--transition);
+}
+
+.story-filters button:hover {
+	color: var(--fg);
+}
+
+.story-filters button[aria-pressed='true'] {
+	background: var(--bg-inverse);
+	box-shadow: none;
+	color: var(--fg-inverse);
+}
+
 @media (max-width: 700px) {
 	.stories li {
 		grid-template-columns: minmax(0, 1fr);

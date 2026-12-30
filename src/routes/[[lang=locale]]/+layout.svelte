@@ -6,6 +6,7 @@
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
+	import { pageAddress } from '#lib/content/address.ts';
 	import { isLocale, languages, localePrefix, setLocale, t } from '#lib/i18n/index.ts';
 	import type { LayoutProps } from './$types';
 
@@ -15,30 +16,42 @@
 	const year = new Date().getFullYear();
 
 	let home = $derived(resolve(localePrefix(data.locale)));
-	/** The open page's path after the locale, such as "physical-ai/edge/". */
+	/** The open page's address after the locale, such as "physical-ai/". */
 	let path = $derived(page.url.pathname.slice(home.length));
 
-	/** The header's menus, with the one the visitor is in and the open page marked. */
-	let groups = $derived(
-		data.navGroups.map(({ links, also = [], ...group }) => ({
-			...group,
-			links: links.map((link) => ({
-				href: `${home}${link.path}/`,
-				label: link.label,
-				note: link.note,
-				current: path === `${link.path}/`
-			})),
-			current: [...links.map((link) => link.path), ...also].some((item) => path === `${item}/`)
-		}))
-	);
+	/** A link of the header. One to a section never matches the open page, so only a page is marked. */
+	const headerLink = ({
+		path: to,
+		label,
+		note
+	}: {
+		path: string;
+		label: string;
+		note?: string;
+	}) => ({
+		href: `${home}${pageAddress(to)}`,
+		label,
+		note,
+		current: path === pageAddress(to)
+	});
 
-	let contactPage = $derived(`${home}contact/`);
+	/** The header's menus and links, with the open page marked. A menu's name leads to its page. */
+	let navItems = $derived(
+		data.navItems.map((item) =>
+			'links' in item
+				? { ...headerLink(item), id: item.id, links: item.links.map(headerLink) }
+				: headerLink(item)
+		)
+	);
 
 	/** Footer link columns, in order. */
 	let footerGroups = $derived([
 		{
 			title: t('footer.explore'),
-			links: data.footerLinks.map((link) => ({ href: `${home}${link.path}/`, label: link.label }))
+			links: data.footerLinks.map((link) => ({
+				href: `${home}${pageAddress(link.path)}`,
+				label: link.label
+			}))
 		},
 		{
 			title: t('footer.contact'),
@@ -89,15 +102,7 @@
 
 <a class="skip-link" href="#main">{t('site.skip')}</a>
 
-<SiteHeader
-	homeHref={home}
-	{groups}
-	links={[
-		{ href: contactPage, label: t('contact.label'), current: page.url.pathname === contactPage }
-	]}
-	navLabel={t('nav.label')}
-	menuLabel={t('nav.menu')}
->
+<SiteHeader homeHref={home} items={navItems} navLabel={t('nav.label')} menuLabel={t('nav.menu')}>
 	{#snippet tools()}
 		<LanguagePicker
 			{languages}

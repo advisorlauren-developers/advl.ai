@@ -109,8 +109,7 @@
 		</nav>
 
 		<div class="ds-tools">
-			<!-- The same frame as the newsroom's view switch, with words instead of icons. -->
-			<div class="view-switch ds-theme" role="group" aria-label="Theme">
+			<div class="ds-theme" role="group" aria-label="Theme">
 				{#each themes as option (option)}
 					<button type="button" aria-pressed={theme === option} onclick={() => (theme = option)}>
 						{option[0].toUpperCase() + option.slice(1)}

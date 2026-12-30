@@ -1,3 +1,12 @@
+/* The heading over a group of people, with a short paragraph about them. */
+.people-title {
+	margin: clamp(56px, 6vw, 120px) 0 var(--space-md);
+}
+
+.people-title + .body-text {
+	margin-bottom: var(--space-xl);
+}
+
 /* Grid of people, each with a portrait, a name, a role and a short bio. */
 .people {
 	display: grid;

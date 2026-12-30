@@ -38,15 +38,6 @@
 	white-space: pre-line;
 }
 
-/* The links at the end of a page: a short block under a rule. */
-.section.related {
-	padding-block: clamp(32px, 3.6vw, 72px);
-}
-
-.section.related .section-links {
-	margin-top: var(--space-sm);
-}
-
 /*
  * Split: the label and title keep to the left edge, and everything else sits in the wide column
  * to the right, in line with the rows of a timeline or a contact list.
@@ -90,8 +81,6 @@
 /* Links that follow a paragraph or a list need air above them. */
 .section .body-text + .link,
 .section .tiles + .link,
-.section .news-grid + .link,
-.section .paper-list + .link,
 .section .numbered-item + .link {
 	margin-top: var(--space-lg);
 }

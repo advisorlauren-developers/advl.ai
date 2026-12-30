@@ -22,7 +22,13 @@
 	letter-spacing: 0;
 }
 
-.steps h3 {
+/* Steps under a paragraph that introduces them need air above. */
+.body-text + .steps {
+	margin-top: var(--space-xl);
+}
+
+/* The heading's level follows the block the steps sit in. */
+.steps :is(h3, h4) {
 	margin: var(--space-lg) 0 var(--space-sm);
 	font-size: clamp(22px, 1.9vw, 38px);
 }
@@ -38,13 +44,4 @@
 
 .steps a:hover {
 	color: var(--accent-strong);
-}
-
-/* Items that are not steps of one process, such as a product's modules, carry no number. */
-.steps.unnumbered > li::before {
-	content: none;
-}
-
-.steps.unnumbered h3 {
-	margin-top: var(--space-sm);
 }

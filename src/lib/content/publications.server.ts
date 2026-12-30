@@ -10,7 +10,7 @@ export type PublicationKind = 'journal' | 'conference';
 export type CoverTone = 'dark' | 'light' | 'accent';
 
 /**
- * One paper on the publications page, from `content/publications/<slug>/`. It links to the paper
+ * One paper in the insights list, from `content/publications/<slug>/`. It links to the paper
  * or to the program that lists it. Each folder holds an `<locale>.md` file per language.
  */
 export type Publication = {

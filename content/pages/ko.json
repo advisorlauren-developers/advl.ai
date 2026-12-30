@@ -26,12 +26,7 @@
 			"label": "Application",
 			"title": "시험 조건과 결과를 연결합니다.",
 			"text": "기체 구성, 센서 기록, 소프트웨어 버전을 기준으로 동일한 시험을 다시 비교합니다."
-		},
-		"contact": {
-			"topic": "edge",
-			"label": "기체 통합 상담"
-		},
-		"related": ["physical-ai/edge", "physical-ai/studio", "physical-ai/command"]
+		}
 	},
 	"physical-ai/edge": {
 		"name": "LAUREN Edge",
@@ -44,7 +39,6 @@
 			"alt": "바다 위에서 함정을 향해 비행하는 드론"
 		},
 		"flow": {
-			"label": "LAUREN Edge",
 			"title": "기존 기체에 자율항법을 탑재합니다.",
 			"steps": [
 				{
@@ -62,15 +56,9 @@
 			]
 		},
 		"detail": {
-			"label": "Application",
 			"title": "기체 통합 전 확인할 사항",
 			"text": "기체와 비행제어기, 센서 인터페이스, 연산 자원, 운용 환경을 검토해 최초 탑재와 기종 변경 검증 범위를 정합니다."
-		},
-		"contact": {
-			"topic": "edge",
-			"label": "기체 통합 상담"
-		},
-		"related": ["use-cases/blade-inspection", "use-cases/shipboard-landing", "physical-ai/studio"]
+		}
 	},
 	"physical-ai/studio": {
 		"name": "LAUREN Studio",
@@ -79,7 +67,6 @@
 		"tagline": "Autonomy Development & Verification",
 		"lead": "한 번의 비행에서 발견한 문제를 반복 가능한 시험으로 바꿔 소프트웨어 변경이 성능에 미친 영향을 확인합니다.",
 		"flow": {
-			"label": "LAUREN Studio",
 			"title": "같은 조건에서 다시 시험합니다.",
 			"steps": [
 				{
@@ -97,15 +84,9 @@
 			]
 		},
 		"detail": {
-			"label": "Application",
 			"title": "시험 결과를 읽는 방법",
 			"text": "시험 입력, 예상 동작, 관측값과 판정 기준을 한 건으로 연결합니다. 시뮬레이션 결과와 실제 비행 결과는 구분합니다."
-		},
-		"contact": {
-			"topic": "studio",
-			"label": "검증 시나리오 상담"
-		},
-		"related": ["publications", "physical-ai/edge"]
+		}
 	},
 	"physical-ai/command": {
 		"name": "LAUREN Command",
@@ -114,7 +95,6 @@
 		"tagline": "Multi-System Mission Operations",
 		"lead": "운용자가 장비별 진행 상태와 현장 기록을 함께 검토하고 후속 조치를 결정하는 흐름을 설계합니다.",
 		"flow": {
-			"label": "LAUREN Command",
 			"title": "임무 결과를 다음 조치로 연결합니다.",
 			"steps": [
 				{
@@ -132,43 +112,28 @@
 			]
 		},
 		"detail": {
-			"label": "Application",
 			"title": "점검 결과 한 건의 흐름",
 			"text": "예를 들어 풍력 점검에서는 운용자가 촬영 구간을 확인한 뒤 해당 구간만 재점검할지 결정합니다."
-		},
-		"contact": {
-			"topic": "command",
-			"label": "운용 절차 상담"
-		},
-		"related": [
-			"use-cases/blade-inspection",
-			"use-cases/inspection-image-quality",
-			"physical-ai/edge"
-		]
+		}
 	},
 	"secure-ai": {
-		"name": "LAUREN AI Ops",
+		"name": "Secure AI",
 		"label": "Secure AI",
-		"title": "LAUREN AI Ops",
-		"tagline": "On-Premise Enterprise AI Platform",
-		"lead": "조직의 내부 데이터와 전문지식을 연결하고, 폐쇄망에서 업무용 AI 에이전트와 모델을 구축·운영하는 어드바이저로렌의 자체 AI 플랫폼입니다.",
-		"image": {
-			"file": "ai-ops.webp",
-			"alt": "흩어진 문서의 정보가 표 형태의 데이터로 정리되는 과정"
-		},
+		"title": "On-Premise AI",
+		"lead": "폐쇄망에서 문서 데이터를 추출하고, 업무 절차를 자동화하며, 내부 서버에서 AI 모델을 운영합니다.",
 		"flow": {
-			"label": "Three Modules",
-			"title": "업무에 맞춰 모듈을 살펴보세요",
+			"label": "Three Products",
+			"title": "업무에 맞춰 제품을 살펴보세요",
 			"steps": [
 				{
-					"title": "Knowledge",
+					"title": "Extract",
 					"text": "문서에서 항목을 추출하고 업무 용어와 근거를 연결합니다.",
-					"page": "secure-ai/knowledge"
+					"page": "secure-ai/extract"
 				},
 				{
-					"title": "Agent",
+					"title": "Flow",
 					"text": "조직의 업무 규칙에 맞춘 에이전트를 구축합니다.",
-					"page": "secure-ai/agent"
+					"page": "secure-ai/flow"
 				},
 				{
 					"title": "MLOps",
@@ -181,21 +146,19 @@
 			"label": "Application",
 			"title": "고객 내부 인프라에 맞춘 구축",
 			"text": "기존 업무시스템의 연결 권한, 서버 구성, 외부 통신 제한과 업데이트 절차를 확인해 설치 범위와 운영 책임을 협의합니다."
-		},
-		"contact": {
-			"topic": "ai-ops",
-			"label": "폐쇄망 구축 상담"
-		},
-		"related": ["secure-ai/knowledge", "secure-ai/agent", "secure-ai/mlops"]
+		}
 	},
-	"secure-ai/knowledge": {
-		"name": "Knowledge",
-		"label": "LAUREN AI Ops",
+	"secure-ai/extract": {
+		"name": "LAUREN Extract",
+		"label": "Secure AI",
 		"title": "기술 문서의 항목에서 원문 근거까지.",
-		"tagline": "Data Extractor · Ontology",
-		"lead": "Data Extractor로 기술 문서와 업무 기록을 구조화하고 온톨로지와 지식그래프로 관련 개념을 연결합니다.",
+		"tagline": "Document & Data Intelligence",
+		"lead": "기술 문서와 업무 기록에서 필요한 데이터를 추출하고 온톨로지와 지식그래프로 관련 개념을 연결합니다.",
+		"image": {
+			"file": "extract.webp",
+			"alt": "흩어진 문서의 정보가 표 형태의 데이터로 정리되는 과정"
+		},
 		"flow": {
-			"label": "Knowledge",
 			"title": "업무 흐름",
 			"steps": [
 				{
@@ -213,59 +176,45 @@
 			]
 		},
 		"detail": {
-			"label": "Application",
 			"title": "구축 범위",
 			"text": "문서 형식과 추출할 항목을 정하고, 업무별 용어와 관계를 반영할 범위를 협의합니다."
-		},
-		"contact": {
-			"topic": "knowledge",
-			"label": "문서 처리 상담"
-		},
-		"related": ["use-cases/technical-documents", "secure-ai/agent", "publications"]
+		}
 	},
-	"secure-ai/agent": {
-		"name": "Agent",
-		"label": "LAUREN AI Ops",
-		"title": "전문 업무에 맞춘 Domain Agent",
-		"tagline": "Domain Agent",
-		"lead": "로렌이 고객의 전문지식과 승인 절차를 반영해 자료를 찾고 분석하는 AI 에이전트를 구축합니다.",
+	"secure-ai/flow": {
+		"name": "LAUREN Flow",
+		"label": "Secure AI",
+		"title": "자료 조회부터 검토까지 업무를 연결합니다.",
+		"tagline": "Agentic Workflow & Automation",
+		"lead": "조직의 업무 절차에 맞춰 AI 에이전트가 허용된 자료를 찾고 분석 결과를 정리합니다. 담당자는 원문 근거를 확인해 후속 작업을 결정합니다.",
 		"flow": {
-			"label": "Agent",
 			"title": "업무 흐름",
 			"steps": [
 				{
-					"title": "업무 정의",
-					"text": "담당자가 확인할 질문과 결과 양식을 정합니다."
+					"title": "업무 요청",
+					"text": "필요한 입력과 결과 양식, 담당자 승인 단계를 정합니다."
 				},
 				{
-					"title": "시스템 연동",
-					"text": "권한이 허용된 문서와 업무시스템의 조회 범위를 설정합니다."
+					"title": "조회와 분석",
+					"text": "권한에 따라 내부 문서와 시스템을 조회하고 근거와 함께 결과를 정리합니다."
 				},
 				{
 					"title": "담당자 검토",
-					"text": "담당자가 근거를 확인하고 분석 결과의 사용 여부를 결정합니다."
+					"text": "원문과 결과를 대조한 뒤 다음 단계로 넘길지 판단합니다."
 				}
 			]
 		},
 		"detail": {
-			"label": "Application",
 			"title": "담당자의 승인 범위",
 			"text": "검색과 분석의 범위, 결과의 형식, 담당자가 확인한 뒤 처리할 작업을 구분합니다."
-		},
-		"contact": {
-			"topic": "agent",
-			"label": "업무 적용 상담"
-		},
-		"related": ["secure-ai/knowledge", "use-cases/technical-documents", "secure-ai/mlops"]
+		}
 	},
 	"secure-ai/mlops": {
-		"name": "MLOps",
-		"label": "LAUREN AI Ops",
+		"name": "LAUREN MLOps",
+		"label": "Secure AI",
 		"title": "내부 서버에서 모델을 평가하고 운영합니다.",
-		"tagline": "On-Premises MLOps",
+		"tagline": "On-Premise MLOps Platform",
 		"lead": "모델 버전과 평가 결과를 연결하고 고객 인프라에 맞춰 추론 서비스를 구성합니다.",
 		"flow": {
-			"label": "MLOps",
 			"title": "업무 흐름",
 			"steps": [
 				{
@@ -283,28 +232,20 @@
 			]
 		},
 		"detail": {
-			"label": "Application",
 			"title": "모델 교체 전 확인할 사항",
 			"text": "모델 형식과 실행 환경, 검증 데이터, 평가 기준을 확인하고 서비스 적용 절차를 정합니다."
-		},
-		"contact": {
-			"topic": "mlops",
-			"label": "모델 운영 상담"
-		},
-		"related": ["secure-ai", "secure-ai/agent", "secure-ai/knowledge"]
+		}
 	},
 	"use-cases/blade-inspection": {
 		"name": "풍력 블레이드 내부 점검",
 		"label": "Energy · Field Study",
 		"title": "풍력 블레이드 안에서 촬영한 위치를 어떻게 다시 찾을까요?",
 		"lead": "점검 담당자가 다시 확인할 구간을 좁히려면 촬영 영상에 위치 정보가 필요합니다.",
-		"field": "energy",
 		"image": {
 			"file": "blade-inspection.webp",
 			"alt": "풍력발전기 앞에서 설비를 점검하는 드론"
 		},
 		"flow": {
-			"label": "Case Study",
 			"title": "현장 과제와 접근 방법",
 			"steps": [
 				{
@@ -322,126 +263,11 @@
 			]
 		},
 		"detail": {
-			"label": "Review",
 			"title": "확인할 자료",
 			"text": "같은 시점의 촬영 장면과 경로 기록을 나란히 놓고 표시 위치와 실제 구조가 일치하는지 살펴봅니다."
-		},
-		"contact": {
-			"topic": "edge",
-			"label": "기체 통합 상담"
-		},
-		"related": ["physical-ai/edge", "physical-ai/studio", "physical-ai/command"]
+		}
 	},
-	"use-cases/shipboard-landing": {
-		"name": "함상 이착함 PoC",
-		"label": "Defense · PoC",
-		"title": "함상 자동 이착함 가능성 검토",
-		"lead": "움직이는 착륙 지점을 기준으로 상대 위치를 파악하는 문제를 다룬 개념 검증 사례입니다.",
-		"field": "defense",
-		"image": {
-			"file": "shipboard-landing.webp",
-			"alt": "해상에서 함정 착륙장에 접근하는 드론"
-		},
-		"flow": {
-			"label": "Case Study",
-			"title": "현장 과제와 접근 방법",
-			"steps": [
-				{
-					"title": "문제",
-					"text": "착륙 지점이 이동하면 기체와 착륙 지점의 관계도 바뀝니다."
-				},
-				{
-					"title": "검토 범위",
-					"text": "함상 환경에서 필요한 상대 위치 인식과 임무 소프트웨어의 적용 가능성을 검토했습니다."
-				},
-				{
-					"title": "시험 구분",
-					"text": "개별 기능 시험과 전체 비행 과정은 각각의 시험 조건과 결과로 판단합니다."
-				}
-			]
-		},
-		"detail": {
-			"label": "Review",
-			"title": "확인할 자료",
-			"text": "이 사례의 범위는 개념 검증입니다. 실제 운용 조건에 적용하려면 대상 기체와 시험 조건을 다시 확인해야 합니다."
-		},
-		"contact": {
-			"topic": "edge",
-			"label": "기체 통합 상담"
-		},
-		"related": ["physical-ai/edge", "physical-ai/studio"]
-	},
-	"use-cases/inspection-image-quality": {
-		"name": "점검 영상 품질 평가",
-		"label": "Industrial · Model Development",
-		"title": "다시 촬영해야 할 장면을 찾습니다.",
-		"lead": "점검 영상의 품질과 검수자 판단을 비교해 판독에 적합한 장면을 구분하는 모델을 개발했습니다.",
-		"field": "industrial",
-		"flow": {
-			"label": "Case Study",
-			"title": "현장 과제와 접근 방법",
-			"steps": [
-				{
-					"title": "입력",
-					"text": "촬영 환경이 다른 영상과 검수 기록을 준비합니다."
-				},
-				{
-					"title": "판단 기준",
-					"text": "판독에 영향을 주는 영상 품질과 검수 결과를 대조합니다."
-				},
-				{
-					"title": "활용",
-					"text": "담당자가 추가 촬영이 필요한 장면을 검토하는 데 활용할 수 있습니다."
-				}
-			]
-		},
-		"detail": {
-			"label": "Review",
-			"title": "확인할 자료",
-			"text": "같은 설비의 서로 다른 촬영본과 검수자 판단을 비교합니다. 촬영 품질과 설비 결함 여부는 따로 평가합니다."
-		},
-		"contact": {
-			"topic": "studio",
-			"label": "검증 시나리오 상담"
-		},
-		"related": ["physical-ai/command", "physical-ai/studio"]
-	},
-	"use-cases/technical-documents": {
-		"name": "폐쇄망 기술 문서 분석",
-		"label": "Secure AI · Workflow Example",
-		"title": "폐쇄망에서 기술 자료의 근거를 추적합니다.",
-		"lead": "기술교범을 검토하는 담당자가 필요한 항목과 출처를 함께 찾는 업무를 예로 듭니다.",
-		"field": "defense",
-		"flow": {
-			"label": "Case Study",
-			"title": "현장 과제와 접근 방법",
-			"steps": [
-				{
-					"title": "자료 준비",
-					"text": "조회 허용 범위와 필수 추출 항목을 정합니다."
-				},
-				{
-					"title": "업무 적용",
-					"text": "문서 용어와 관련 항목을 연결하고 질문에 맞는 근거를 찾습니다."
-				},
-				{
-					"title": "결과 검토",
-					"text": "담당자가 원문을 대조한 뒤 분석에 반영합니다."
-				}
-			]
-		},
-		"detail": {
-			"label": "Review",
-			"title": "확인할 자료",
-			"text": "예시 문서의 한 항목을 골라 추출값, 문서 위치, 업무 담당자의 최종 판단을 함께 대조합니다."
-		},
-		"contact": {
-			"topic": "knowledge",
-			"label": "문서 처리 상담"
-		},
-		"related": ["secure-ai", "secure-ai/knowledge", "secure-ai/agent"]
-	},
-	"vision": {
+	"company/vision": {
 		"name": "Vision",
 		"label": "Company",
 		"title": "사람과 무인체계가 함께 일하는 현장을 만듭니다.",
@@ -463,17 +289,36 @@
 					"text": "운용자가 결과와 한계를 이해하고 다음 조치를 결정하도록 돕습니다."
 				}
 			]
-		},
-		"related": ["physical-ai", "milestones", "team"]
+		}
 	},
-	"careers": {
+	"company/team": {
+		"name": "Team",
+		"label": "Team",
+		"title": "현장과 개발실을 오가는 팀",
+		"lead": "기체 통합, 소프트웨어 개발, 현장 시험을 맡은 사람들이 같은 기록을 보며 문제를 해결합니다.",
+		"flow": {
+			"steps": [
+				{
+					"title": "자율지능",
+					"text": "센서 정보와 기체 동작을 연결합니다."
+				},
+				{
+					"title": "시뮬레이션·검증",
+					"text": "실패가 발생한 조건을 재현하고 변경 결과를 평가합니다."
+				},
+				{
+					"title": "데이터·AI",
+					"text": "업무에 필요한 지식과 모델을 보안 환경에 통합합니다."
+				}
+			]
+		}
+	},
+	"company/careers": {
 		"name": "Careers",
-		"label": "Company",
+		"label": "Careers",
 		"title": "현장에서 답을 찾는 엔지니어링",
 		"lead": "기체에서 실행되는 코드와 검증 환경, 폐쇄망 AI를 함께 발전시킬 동료를 만납니다.",
 		"flow": {
-			"label": "Careers",
-			"title": "우리가 일하는 방식",
 			"steps": [
 				{
 					"title": "문제를 기록합니다",
@@ -492,7 +337,6 @@
 		"contact": {
 			"topic": "careers",
 			"label": "채용 문의"
-		},
-		"related": ["team"]
+		}
 	}
 }
